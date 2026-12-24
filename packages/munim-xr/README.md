@@ -20,7 +20,7 @@
 
 Native ARKit and ARCore sessions for Expo and React Native, powered by Nitro Modules.
 
-`munim-xr` provides a typed Nitro Hybrid View for world tracking, native camera rendering, plane detection, hit testing (including a native continuous hit test for reticles), anchors, camera poses, view/projection matrices and intrinsics, CPU camera images as `ArrayBuffer`s, light estimation, image tracking, depth frames, face tracking, 3D models, and snapshots on iOS and Android, plus body tracking, world maps, people occlusion, and LiDAR meshes on iOS.
+`munim-xr` provides a typed Nitro Hybrid View for world tracking, native camera rendering, plane detection, hit testing (including a native continuous hit test for reticles), anchors, camera poses, view/projection matrices and intrinsics, CPU camera images as `ArrayBuffer`s, light estimation, image tracking, depth frames, face tracking, 3D models, and snapshots on iOS and Android, plus body tracking, object detection and tracking, collaborative sessions, world maps, people occlusion, and LiDAR meshes on iOS. It also records video of the view, takes high-resolution captures, and places anchors by latitude and longitude (ARCore Geospatial, ARKit geo tracking); Cloud Anchors, Streetscape Geometry, Scene Semantics, and dataset recording and playback are available on Android.
 
 ## Install
 
@@ -57,6 +57,8 @@ npx expo prebuild
 npx expo run:ios
 # or: npx expo run:android
 ```
+
+Geospatial and Cloud Anchors need extra plugin options (`geospatial`, `arcoreApiKey` or `arcoreKeylessAuth`) and your own Google Cloud project; see [Google Cloud credentials](https://github.com/munimtechnologies/munim-xr#google-cloud-credentials-android).
 
 This package requires React Native's New Architecture and a native development build. It cannot run in Expo Go.
 

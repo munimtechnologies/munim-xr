@@ -17,11 +17,14 @@
 namespace margelo::nitro::munimxr { enum class XRAvailability; }
 // Forward declaration of `XRFeature` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRFeature; }
+// Forward declaration of `XRGeospatialAvailability` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRGeospatialAvailability; }
 
 #include <string>
 #include "XRAvailability.hpp"
 #include <NitroModules/Promise.hpp>
 #include "XRFeature.hpp"
+#include "XRGeospatialAvailability.hpp"
 
 namespace margelo::nitro::munimxr {
 
@@ -58,6 +61,7 @@ namespace margelo::nitro::munimxr {
       virtual bool isSupported() = 0;
       virtual std::shared_ptr<Promise<XRAvailability>> checkAvailability(XRFeature feature) = 0;
       virtual std::shared_ptr<Promise<bool>> requestInstall() = 0;
+      virtual std::shared_ptr<Promise<XRGeospatialAvailability>> checkGeospatialAvailability(double latitude, double longitude) = 0;
 
     protected:
       // Hybrid Setup

@@ -67,6 +67,19 @@ namespace margelo::nitro::munimxr::views {
     peopleOcclusion(nullable::fromRawValueOrNull<bool>("XRView", "peopleOcclusion", rawProps, sourceProps.peopleOcclusion)),
     continuousHitTest(nullable::fromRawValueOrNull<XRContinuousHitTest>("XRView", "continuousHitTest", rawProps, sourceProps.continuousHitTest)),
     instantPlacement(nullable::fromRawValueOrNull<bool>("XRView", "instantPlacement", rawProps, sourceProps.instantPlacement)),
+    maximumTrackedImages(nullable::fromRawValueOrNull<double>("XRView", "maximumTrackedImages", rawProps, sourceProps.maximumTrackedImages)),
+    estimateImageScale(nullable::fromRawValueOrNull<bool>("XRView", "estimateImageScale", rawProps, sourceProps.estimateImageScale)),
+    detectionObjects(nullable::fromRawValueOrNull<std::vector<XRDetectionObject>>("XRView", "detectionObjects", rawProps, sourceProps.detectionObjects)),
+    trackingObjects(nullable::fromRawValueOrNull<std::vector<XRDetectionObject>>("XRView", "trackingObjects", rawProps, sourceProps.trackingObjects)),
+    coachingOverlay(nullable::fromRawValueOrNull<XRCoachingGoal>("XRView", "coachingOverlay", rawProps, sourceProps.coachingOverlay)),
+    highResolutionCapture(nullable::fromRawValueOrNull<bool>("XRView", "highResolutionCapture", rawProps, sourceProps.highResolutionCapture)),
+    torch(nullable::fromRawValueOrNull<bool>("XRView", "torch", rawProps, sourceProps.torch)),
+    autoFocus(nullable::fromRawValueOrNull<bool>("XRView", "autoFocus", rawProps, sourceProps.autoFocus)),
+    geospatial(nullable::fromRawValueOrNull<bool>("XRView", "geospatial", rawProps, sourceProps.geospatial)),
+    streetscapeGeometry(nullable::fromRawValueOrNull<bool>("XRView", "streetscapeGeometry", rawProps, sourceProps.streetscapeGeometry)),
+    sceneSemantics(nullable::fromRawValueOrNull<bool>("XRView", "sceneSemantics", rawProps, sourceProps.sceneSemantics)),
+    cloudAnchors(nullable::fromRawValueOrNull<bool>("XRView", "cloudAnchors", rawProps, sourceProps.cloudAnchors)),
+    collaboration(nullable::fromRawValueOrNull<bool>("XRView", "collaboration", rawProps, sourceProps.collaboration)),
     onReady(nullable::fromRawValueOrNull<std::function<void()>>("XRView", "onReady", rawProps, sourceProps.onReady)),
     onFrame(nullable::fromRawValueOrNull<std::function<void(const XRFrame& /* frame */)>>("XRView", "onFrame", rawProps, sourceProps.onFrame)),
     onTrackingStateChange(nullable::fromRawValueOrNull<std::function<void(XRTrackingState /* state */)>>("XRView", "onTrackingStateChange", rawProps, sourceProps.onTrackingStateChange)),
@@ -86,6 +99,21 @@ namespace margelo::nitro::munimxr::views {
     onBodyUpdated(nullable::fromRawValueOrNull<std::function<void(const XRBody& /* body */)>>("XRView", "onBodyUpdated", rawProps, sourceProps.onBodyUpdated)),
     onBodyRemoved(nullable::fromRawValueOrNull<std::function<void(const std::string& /* bodyId */)>>("XRView", "onBodyRemoved", rawProps, sourceProps.onBodyRemoved)),
     onHitTestResult(nullable::fromRawValueOrNull<std::function<void(const std::vector<XRHitResult>& /* hits */)>>("XRView", "onHitTestResult", rawProps, sourceProps.onHitTestResult)),
+    onObjectAnchorAdded(nullable::fromRawValueOrNull<std::function<void(const XRObjectAnchor& /* anchor */)>>("XRView", "onObjectAnchorAdded", rawProps, sourceProps.onObjectAnchorAdded)),
+    onObjectAnchorUpdated(nullable::fromRawValueOrNull<std::function<void(const XRObjectAnchor& /* anchor */)>>("XRView", "onObjectAnchorUpdated", rawProps, sourceProps.onObjectAnchorUpdated)),
+    onObjectAnchorRemoved(nullable::fromRawValueOrNull<std::function<void(const std::string& /* anchorId */)>>("XRView", "onObjectAnchorRemoved", rawProps, sourceProps.onObjectAnchorRemoved)),
+    onCoachingOverlayChange(nullable::fromRawValueOrNull<std::function<void(bool /* active */)>>("XRView", "onCoachingOverlayChange", rawProps, sourceProps.onCoachingOverlayChange)),
+    onTrackedRaycastUpdate(nullable::fromRawValueOrNull<std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>>("XRView", "onTrackedRaycastUpdate", rawProps, sourceProps.onTrackedRaycastUpdate)),
+    onGeospatialStatusChange(nullable::fromRawValueOrNull<std::function<void(const XRGeospatialStatus& /* status */)>>("XRView", "onGeospatialStatusChange", rawProps, sourceProps.onGeospatialStatusChange)),
+    onStreetscapeGeometryAdded(nullable::fromRawValueOrNull<std::function<void(const XRStreetscapeGeometry& /* geometry */)>>("XRView", "onStreetscapeGeometryAdded", rawProps, sourceProps.onStreetscapeGeometryAdded)),
+    onStreetscapeGeometryUpdated(nullable::fromRawValueOrNull<std::function<void(const XRStreetscapeGeometry& /* geometry */)>>("XRView", "onStreetscapeGeometryUpdated", rawProps, sourceProps.onStreetscapeGeometryUpdated)),
+    onStreetscapeGeometryRemoved(nullable::fromRawValueOrNull<std::function<void(const std::string& /* geometryId */)>>("XRView", "onStreetscapeGeometryRemoved", rawProps, sourceProps.onStreetscapeGeometryRemoved)),
+    onCollaborationData(nullable::fromRawValueOrNull<std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>>("XRView", "onCollaborationData", rawProps, sourceProps.onCollaborationData)),
+    onParticipantAdded(nullable::fromRawValueOrNull<std::function<void(const XRAnchor& /* participant */)>>("XRView", "onParticipantAdded", rawProps, sourceProps.onParticipantAdded)),
+    onParticipantUpdated(nullable::fromRawValueOrNull<std::function<void(const XRAnchor& /* participant */)>>("XRView", "onParticipantUpdated", rawProps, sourceProps.onParticipantUpdated)),
+    onParticipantRemoved(nullable::fromRawValueOrNull<std::function<void(const std::string& /* participantId */)>>("XRView", "onParticipantRemoved", rawProps, sourceProps.onParticipantRemoved)),
+    onRemoteAnchorAdded(nullable::fromRawValueOrNull<std::function<void(const XRAnchor& /* anchor */)>>("XRView", "onRemoteAnchorAdded", rawProps, sourceProps.onRemoteAnchorAdded)),
+    onSessionPlaybackFinished(nullable::fromRawValueOrNull<std::function<void()>>("XRView", "onSessionPlaybackFinished", rawProps, sourceProps.onSessionPlaybackFinished)),
     onError(nullable::fromRawValueOrNull<std::function<void(const std::string& /* message */)>>("XRView", "onError", rawProps, sourceProps.onError)),
     hybridRef(nullable::fromRawValueOrNull<std::function<void(const std::shared_ptr<HybridXRViewSpec>& /* ref */)>>("XRView", "hybridRef", rawProps, sourceProps.hybridRef)) {
 #ifdef ANDROID
@@ -109,6 +137,19 @@ namespace margelo::nitro::munimxr::views {
       case hashString("peopleOcclusion"): return true;
       case hashString("continuousHitTest"): return true;
       case hashString("instantPlacement"): return true;
+      case hashString("maximumTrackedImages"): return true;
+      case hashString("estimateImageScale"): return true;
+      case hashString("detectionObjects"): return true;
+      case hashString("trackingObjects"): return true;
+      case hashString("coachingOverlay"): return true;
+      case hashString("highResolutionCapture"): return true;
+      case hashString("torch"): return true;
+      case hashString("autoFocus"): return true;
+      case hashString("geospatial"): return true;
+      case hashString("streetscapeGeometry"): return true;
+      case hashString("sceneSemantics"): return true;
+      case hashString("cloudAnchors"): return true;
+      case hashString("collaboration"): return true;
       case hashString("onReady"): return true;
       case hashString("onFrame"): return true;
       case hashString("onTrackingStateChange"): return true;
@@ -128,6 +169,21 @@ namespace margelo::nitro::munimxr::views {
       case hashString("onBodyUpdated"): return true;
       case hashString("onBodyRemoved"): return true;
       case hashString("onHitTestResult"): return true;
+      case hashString("onObjectAnchorAdded"): return true;
+      case hashString("onObjectAnchorUpdated"): return true;
+      case hashString("onObjectAnchorRemoved"): return true;
+      case hashString("onCoachingOverlayChange"): return true;
+      case hashString("onTrackedRaycastUpdate"): return true;
+      case hashString("onGeospatialStatusChange"): return true;
+      case hashString("onStreetscapeGeometryAdded"): return true;
+      case hashString("onStreetscapeGeometryUpdated"): return true;
+      case hashString("onStreetscapeGeometryRemoved"): return true;
+      case hashString("onCollaborationData"): return true;
+      case hashString("onParticipantAdded"): return true;
+      case hashString("onParticipantUpdated"): return true;
+      case hashString("onParticipantRemoved"): return true;
+      case hashString("onRemoteAnchorAdded"): return true;
+      case hashString("onSessionPlaybackFinished"): return true;
       case hashString("onError"): return true;
       case hashString("hybridRef"): return true;
       default: return false;

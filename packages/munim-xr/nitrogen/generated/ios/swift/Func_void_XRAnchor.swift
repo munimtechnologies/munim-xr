@@ -8,21 +8,21 @@
 import NitroModules
 
 /**
- * Wraps a Swift `(_ value: XRAnchor) -> Void` as a class.
+ * Wraps a Swift `(_ participant: XRAnchor) -> Void` as a class.
  * This class can be used from C++, e.g. to wrap the Swift closure as a `std::function`.
  */
 public final class Func_void_XRAnchor {
   public typealias bridge = margelo.nitro.munimxr.bridge.swift
 
-  private let closure: (_ value: XRAnchor) -> Void
+  private let closure: (_ participant: XRAnchor) -> Void
 
-  public init(_ closure: @escaping (_ value: XRAnchor) -> Void) {
+  public init(_ closure: @escaping (_ participant: XRAnchor) -> Void) {
     self.closure = closure
   }
 
   @inline(__always)
-  public func call(value: XRAnchor) -> Void {
-    self.closure(value)
+  public func call(participant: XRAnchor) -> Void {
+    self.closure(participant)
   }
 
   /**

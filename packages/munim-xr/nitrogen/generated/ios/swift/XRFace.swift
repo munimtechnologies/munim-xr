@@ -18,13 +18,49 @@ public extension XRFace {
   /**
    * Create a new instance of `XRFace`.
    */
-  init(id: String, tracking: Bool, pose: XRPose, vertexCount: Double, blendShapes: [XRBlendShape]) {
+  init(id: String, tracking: Bool, pose: XRPose, vertexCount: Double, blendShapes: [XRBlendShape], leftEyePose: XRPose?, rightEyePose: XRPose?, lookAtPoint: XRVector3?, noseTipPose: XRPose?, foreheadLeftPose: XRPose?, foreheadRightPose: XRPose?) {
     self.init(std.string(id), tracking, pose, vertexCount, { () -> bridge.std__vector_XRBlendShape_ in
       var __vector = bridge.create_std__vector_XRBlendShape_(blendShapes.count)
       for __item in blendShapes {
         __vector.push_back(__item)
       }
       return __vector
+    }(), { () -> bridge.std__optional_XRPose_ in
+      if let __unwrappedValue = leftEyePose {
+        return bridge.create_std__optional_XRPose_(__unwrappedValue)
+      } else {
+        return .init()
+      }
+    }(), { () -> bridge.std__optional_XRPose_ in
+      if let __unwrappedValue = rightEyePose {
+        return bridge.create_std__optional_XRPose_(__unwrappedValue)
+      } else {
+        return .init()
+      }
+    }(), { () -> bridge.std__optional_XRVector3_ in
+      if let __unwrappedValue = lookAtPoint {
+        return bridge.create_std__optional_XRVector3_(__unwrappedValue)
+      } else {
+        return .init()
+      }
+    }(), { () -> bridge.std__optional_XRPose_ in
+      if let __unwrappedValue = noseTipPose {
+        return bridge.create_std__optional_XRPose_(__unwrappedValue)
+      } else {
+        return .init()
+      }
+    }(), { () -> bridge.std__optional_XRPose_ in
+      if let __unwrappedValue = foreheadLeftPose {
+        return bridge.create_std__optional_XRPose_(__unwrappedValue)
+      } else {
+        return .init()
+      }
+    }(), { () -> bridge.std__optional_XRPose_ in
+      if let __unwrappedValue = foreheadRightPose {
+        return bridge.create_std__optional_XRPose_(__unwrappedValue)
+      } else {
+        return .init()
+      }
     }())
   }
 
@@ -51,5 +87,35 @@ public extension XRFace {
   @inline(__always)
   var blendShapes: [XRBlendShape] {
     return self.__blendShapes.map({ __item in __item })
+  }
+  
+  @inline(__always)
+  var leftEyePose: XRPose? {
+    return (bridge.has_value_std__optional_XRPose_(self.__leftEyePose) ? bridge.get_std__optional_XRPose_(self.__leftEyePose) : nil)
+  }
+  
+  @inline(__always)
+  var rightEyePose: XRPose? {
+    return (bridge.has_value_std__optional_XRPose_(self.__rightEyePose) ? bridge.get_std__optional_XRPose_(self.__rightEyePose) : nil)
+  }
+  
+  @inline(__always)
+  var lookAtPoint: XRVector3? {
+    return (bridge.has_value_std__optional_XRVector3_(self.__lookAtPoint) ? bridge.get_std__optional_XRVector3_(self.__lookAtPoint) : nil)
+  }
+  
+  @inline(__always)
+  var noseTipPose: XRPose? {
+    return (bridge.has_value_std__optional_XRPose_(self.__noseTipPose) ? bridge.get_std__optional_XRPose_(self.__noseTipPose) : nil)
+  }
+  
+  @inline(__always)
+  var foreheadLeftPose: XRPose? {
+    return (bridge.has_value_std__optional_XRPose_(self.__foreheadLeftPose) ? bridge.get_std__optional_XRPose_(self.__foreheadLeftPose) : nil)
+  }
+  
+  @inline(__always)
+  var foreheadRightPose: XRPose? {
+    return (bridge.has_value_std__optional_XRPose_(self.__foreheadRightPose) ? bridge.get_std__optional_XRPose_(self.__foreheadRightPose) : nil)
   }
 }

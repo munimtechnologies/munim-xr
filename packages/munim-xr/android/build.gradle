@@ -43,6 +43,7 @@ android {
 
   defaultConfig {
     minSdkVersion getExtOrIntegerDefault("minSdkVersion")
+    consumerProguardFiles "consumer-rules.pro"
     targetSdkVersion getExtOrIntegerDefault("targetSdkVersion")
     buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
 
@@ -140,5 +141,16 @@ dependencies {
   implementation project(":react-native-nitro-modules")
 
   // Google's native Android XR runtime.
-  implementation "com.google.ar:core:1.57.0"
+  implementation "com.google.ar:core:1.58.0"
+
+  // Optional, because most apps need neither. The Expo config plugin sets
+  // these gradle.properties; bare apps add them by hand (see the README).
+  // Geospatial: ARCore reads the fused location provider.
+  if (project.findProperty("munimXrGeospatial")?.toString() == "true") {
+    implementation "com.google.android.gms:play-services-location:21.4.0"
+  }
+  // Keyless authorization for Geospatial and Cloud Anchors.
+  if (project.findProperty("munimXrKeylessAuth")?.toString() == "true") {
+    implementation "com.google.android.gms:play-services-auth:22.0.0"
+  }
 }

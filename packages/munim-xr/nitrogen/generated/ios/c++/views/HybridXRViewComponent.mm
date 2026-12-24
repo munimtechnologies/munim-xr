@@ -182,6 +182,84 @@ using namespace margelo::nitro::munimxr::views;
           : !newViewProps.instantPlacement.hasSameValue(oldViewProps->instantPlacement)) {
       swiftPart.setInstantPlacement(newViewProps.instantPlacement.get());
     }
+    // maximumTrackedImages: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.maximumTrackedImages.isProvided()
+          : !newViewProps.maximumTrackedImages.hasSameValue(oldViewProps->maximumTrackedImages)) {
+      swiftPart.setMaximumTrackedImages(newViewProps.maximumTrackedImages.get());
+    }
+    // estimateImageScale: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.estimateImageScale.isProvided()
+          : !newViewProps.estimateImageScale.hasSameValue(oldViewProps->estimateImageScale)) {
+      swiftPart.setEstimateImageScale(newViewProps.estimateImageScale.get());
+    }
+    // detectionObjects: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.detectionObjects.isProvided()
+          : !newViewProps.detectionObjects.hasSameValue(oldViewProps->detectionObjects)) {
+      swiftPart.setDetectionObjects(newViewProps.detectionObjects.get());
+    }
+    // trackingObjects: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.trackingObjects.isProvided()
+          : !newViewProps.trackingObjects.hasSameValue(oldViewProps->trackingObjects)) {
+      swiftPart.setTrackingObjects(newViewProps.trackingObjects.get());
+    }
+    // coachingOverlay: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.coachingOverlay.isProvided()
+          : !newViewProps.coachingOverlay.hasSameValue(oldViewProps->coachingOverlay)) {
+      swiftPart.setCoachingOverlay(newViewProps.coachingOverlay.get());
+    }
+    // highResolutionCapture: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.highResolutionCapture.isProvided()
+          : !newViewProps.highResolutionCapture.hasSameValue(oldViewProps->highResolutionCapture)) {
+      swiftPart.setHighResolutionCapture(newViewProps.highResolutionCapture.get());
+    }
+    // torch: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.torch.isProvided()
+          : !newViewProps.torch.hasSameValue(oldViewProps->torch)) {
+      swiftPart.setTorch(newViewProps.torch.get());
+    }
+    // autoFocus: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.autoFocus.isProvided()
+          : !newViewProps.autoFocus.hasSameValue(oldViewProps->autoFocus)) {
+      swiftPart.setAutoFocus(newViewProps.autoFocus.get());
+    }
+    // geospatial: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.geospatial.isProvided()
+          : !newViewProps.geospatial.hasSameValue(oldViewProps->geospatial)) {
+      swiftPart.setGeospatial(newViewProps.geospatial.get());
+    }
+    // streetscapeGeometry: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.streetscapeGeometry.isProvided()
+          : !newViewProps.streetscapeGeometry.hasSameValue(oldViewProps->streetscapeGeometry)) {
+      swiftPart.setStreetscapeGeometry(newViewProps.streetscapeGeometry.get());
+    }
+    // sceneSemantics: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.sceneSemantics.isProvided()
+          : !newViewProps.sceneSemantics.hasSameValue(oldViewProps->sceneSemantics)) {
+      swiftPart.setSceneSemantics(newViewProps.sceneSemantics.get());
+    }
+    // cloudAnchors: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.cloudAnchors.isProvided()
+          : !newViewProps.cloudAnchors.hasSameValue(oldViewProps->cloudAnchors)) {
+      swiftPart.setCloudAnchors(newViewProps.cloudAnchors.get());
+    }
+    // collaboration: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.collaboration.isProvided()
+          : !newViewProps.collaboration.hasSameValue(oldViewProps->collaboration)) {
+      swiftPart.setCollaboration(newViewProps.collaboration.get());
+    }
     // onReady: optional
     if (oldViewProps == nullptr
           ? newViewProps.onReady.isProvided()
@@ -295,6 +373,96 @@ using namespace margelo::nitro::munimxr::views;
           ? newViewProps.onHitTestResult.isProvided()
           : !newViewProps.onHitTestResult.hasSameValue(oldViewProps->onHitTestResult)) {
       swiftPart.setOnHitTestResult(newViewProps.onHitTestResult.get());
+    }
+    // onObjectAnchorAdded: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.onObjectAnchorAdded.isProvided()
+          : !newViewProps.onObjectAnchorAdded.hasSameValue(oldViewProps->onObjectAnchorAdded)) {
+      swiftPart.setOnObjectAnchorAdded(newViewProps.onObjectAnchorAdded.get());
+    }
+    // onObjectAnchorUpdated: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.onObjectAnchorUpdated.isProvided()
+          : !newViewProps.onObjectAnchorUpdated.hasSameValue(oldViewProps->onObjectAnchorUpdated)) {
+      swiftPart.setOnObjectAnchorUpdated(newViewProps.onObjectAnchorUpdated.get());
+    }
+    // onObjectAnchorRemoved: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.onObjectAnchorRemoved.isProvided()
+          : !newViewProps.onObjectAnchorRemoved.hasSameValue(oldViewProps->onObjectAnchorRemoved)) {
+      swiftPart.setOnObjectAnchorRemoved(newViewProps.onObjectAnchorRemoved.get());
+    }
+    // onCoachingOverlayChange: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.onCoachingOverlayChange.isProvided()
+          : !newViewProps.onCoachingOverlayChange.hasSameValue(oldViewProps->onCoachingOverlayChange)) {
+      swiftPart.setOnCoachingOverlayChange(newViewProps.onCoachingOverlayChange.get());
+    }
+    // onTrackedRaycastUpdate: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.onTrackedRaycastUpdate.isProvided()
+          : !newViewProps.onTrackedRaycastUpdate.hasSameValue(oldViewProps->onTrackedRaycastUpdate)) {
+      swiftPart.setOnTrackedRaycastUpdate(newViewProps.onTrackedRaycastUpdate.get());
+    }
+    // onGeospatialStatusChange: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.onGeospatialStatusChange.isProvided()
+          : !newViewProps.onGeospatialStatusChange.hasSameValue(oldViewProps->onGeospatialStatusChange)) {
+      swiftPart.setOnGeospatialStatusChange(newViewProps.onGeospatialStatusChange.get());
+    }
+    // onStreetscapeGeometryAdded: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.onStreetscapeGeometryAdded.isProvided()
+          : !newViewProps.onStreetscapeGeometryAdded.hasSameValue(oldViewProps->onStreetscapeGeometryAdded)) {
+      swiftPart.setOnStreetscapeGeometryAdded(newViewProps.onStreetscapeGeometryAdded.get());
+    }
+    // onStreetscapeGeometryUpdated: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.onStreetscapeGeometryUpdated.isProvided()
+          : !newViewProps.onStreetscapeGeometryUpdated.hasSameValue(oldViewProps->onStreetscapeGeometryUpdated)) {
+      swiftPart.setOnStreetscapeGeometryUpdated(newViewProps.onStreetscapeGeometryUpdated.get());
+    }
+    // onStreetscapeGeometryRemoved: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.onStreetscapeGeometryRemoved.isProvided()
+          : !newViewProps.onStreetscapeGeometryRemoved.hasSameValue(oldViewProps->onStreetscapeGeometryRemoved)) {
+      swiftPart.setOnStreetscapeGeometryRemoved(newViewProps.onStreetscapeGeometryRemoved.get());
+    }
+    // onCollaborationData: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.onCollaborationData.isProvided()
+          : !newViewProps.onCollaborationData.hasSameValue(oldViewProps->onCollaborationData)) {
+      swiftPart.setOnCollaborationData(newViewProps.onCollaborationData.get());
+    }
+    // onParticipantAdded: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.onParticipantAdded.isProvided()
+          : !newViewProps.onParticipantAdded.hasSameValue(oldViewProps->onParticipantAdded)) {
+      swiftPart.setOnParticipantAdded(newViewProps.onParticipantAdded.get());
+    }
+    // onParticipantUpdated: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.onParticipantUpdated.isProvided()
+          : !newViewProps.onParticipantUpdated.hasSameValue(oldViewProps->onParticipantUpdated)) {
+      swiftPart.setOnParticipantUpdated(newViewProps.onParticipantUpdated.get());
+    }
+    // onParticipantRemoved: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.onParticipantRemoved.isProvided()
+          : !newViewProps.onParticipantRemoved.hasSameValue(oldViewProps->onParticipantRemoved)) {
+      swiftPart.setOnParticipantRemoved(newViewProps.onParticipantRemoved.get());
+    }
+    // onRemoteAnchorAdded: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.onRemoteAnchorAdded.isProvided()
+          : !newViewProps.onRemoteAnchorAdded.hasSameValue(oldViewProps->onRemoteAnchorAdded)) {
+      swiftPart.setOnRemoteAnchorAdded(newViewProps.onRemoteAnchorAdded.get());
+    }
+    // onSessionPlaybackFinished: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.onSessionPlaybackFinished.isProvided()
+          : !newViewProps.onSessionPlaybackFinished.hasSameValue(oldViewProps->onSessionPlaybackFinished)) {
+      swiftPart.setOnSessionPlaybackFinished(newViewProps.onSessionPlaybackFinished.get());
     }
     // onError: optional
     if (oldViewProps == nullptr

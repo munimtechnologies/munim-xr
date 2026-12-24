@@ -27,6 +27,10 @@ namespace margelo::nitro::munimxr { struct XRDetectionImage; }
 namespace margelo::nitro::munimxr { enum class XRSceneReconstruction; }
 // Forward declaration of `XRContinuousHitTest` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRContinuousHitTest; }
+// Forward declaration of `XRDetectionObject` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRDetectionObject; }
+// Forward declaration of `XRCoachingGoal` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRCoachingGoal; }
 // Forward declaration of `XRFrame` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRFrame; }
 // Forward declaration of `XRTrackingState` to properly resolve imports.
@@ -43,6 +47,12 @@ namespace margelo::nitro::munimxr { struct XRFace; }
 namespace margelo::nitro::munimxr { struct XRBody; }
 // Forward declaration of `XRHitResult` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRHitResult; }
+// Forward declaration of `XRObjectAnchor` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRObjectAnchor; }
+// Forward declaration of `XRGeospatialStatus` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRGeospatialStatus; }
+// Forward declaration of `XRStreetscapeGeometry` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRStreetscapeGeometry; }
 // Forward declaration of `XRAnchor` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRAnchor; }
 // Forward declaration of `XRPose` to properly resolve imports.
@@ -55,6 +65,22 @@ namespace margelo::nitro::munimxr { struct XRCameraImage; }
 namespace margelo::nitro::munimxr { struct XRDepthFrame; }
 // Forward declaration of `XRModelOptions` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRModelOptions; }
+// Forward declaration of `XRCapturedFrame` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRCapturedFrame; }
+// Forward declaration of `XRMeshGeometry` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRMeshGeometry; }
+// Forward declaration of `XRPointCloud` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRPointCloud; }
+// Forward declaration of `XRGeospatialPose` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRGeospatialPose; }
+// Forward declaration of `XRGeospatialAnchorOptions` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRGeospatialAnchorOptions; }
+// Forward declaration of `XRSemanticImage` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRSemanticImage; }
+// Forward declaration of `XRCloudAnchorQuality` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRCloudAnchorQuality; }
+// Forward declaration of `XRVideoRecording` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRVideoRecording; }
 
 #include "XRPlaneDetection.hpp"
 #include "XRSessionMode.hpp"
@@ -65,6 +91,8 @@ namespace margelo::nitro::munimxr { struct XRModelOptions; }
 #include <vector>
 #include "XRSceneReconstruction.hpp"
 #include "XRContinuousHitTest.hpp"
+#include "XRDetectionObject.hpp"
+#include "XRCoachingGoal.hpp"
 #include <functional>
 #include "XRFrame.hpp"
 #include "XRTrackingState.hpp"
@@ -75,13 +103,25 @@ namespace margelo::nitro::munimxr { struct XRModelOptions; }
 #include "XRFace.hpp"
 #include "XRBody.hpp"
 #include "XRHitResult.hpp"
-#include <NitroModules/Promise.hpp>
+#include "XRObjectAnchor.hpp"
+#include "XRGeospatialStatus.hpp"
+#include "XRStreetscapeGeometry.hpp"
+#include <NitroModules/ArrayBuffer.hpp>
 #include "XRAnchor.hpp"
+#include <NitroModules/Promise.hpp>
 #include "XRPose.hpp"
 #include "XRCamera.hpp"
 #include "XRCameraImage.hpp"
 #include "XRDepthFrame.hpp"
 #include "XRModelOptions.hpp"
+#include "XRCapturedFrame.hpp"
+#include "XRMeshGeometry.hpp"
+#include "XRPointCloud.hpp"
+#include "XRGeospatialPose.hpp"
+#include "XRGeospatialAnchorOptions.hpp"
+#include "XRSemanticImage.hpp"
+#include "XRCloudAnchorQuality.hpp"
+#include "XRVideoRecording.hpp"
 
 namespace margelo::nitro::munimxr {
 
@@ -138,6 +178,32 @@ namespace margelo::nitro::munimxr {
       virtual void setContinuousHitTest(const std::optional<XRContinuousHitTest>& continuousHitTest) = 0;
       virtual std::optional<bool> getInstantPlacement() = 0;
       virtual void setInstantPlacement(std::optional<bool> instantPlacement) = 0;
+      virtual std::optional<double> getMaximumTrackedImages() = 0;
+      virtual void setMaximumTrackedImages(std::optional<double> maximumTrackedImages) = 0;
+      virtual std::optional<bool> getEstimateImageScale() = 0;
+      virtual void setEstimateImageScale(std::optional<bool> estimateImageScale) = 0;
+      virtual std::optional<std::vector<XRDetectionObject>> getDetectionObjects() = 0;
+      virtual void setDetectionObjects(const std::optional<std::vector<XRDetectionObject>>& detectionObjects) = 0;
+      virtual std::optional<std::vector<XRDetectionObject>> getTrackingObjects() = 0;
+      virtual void setTrackingObjects(const std::optional<std::vector<XRDetectionObject>>& trackingObjects) = 0;
+      virtual std::optional<XRCoachingGoal> getCoachingOverlay() = 0;
+      virtual void setCoachingOverlay(std::optional<XRCoachingGoal> coachingOverlay) = 0;
+      virtual std::optional<bool> getHighResolutionCapture() = 0;
+      virtual void setHighResolutionCapture(std::optional<bool> highResolutionCapture) = 0;
+      virtual std::optional<bool> getTorch() = 0;
+      virtual void setTorch(std::optional<bool> torch) = 0;
+      virtual std::optional<bool> getAutoFocus() = 0;
+      virtual void setAutoFocus(std::optional<bool> autoFocus) = 0;
+      virtual std::optional<bool> getGeospatial() = 0;
+      virtual void setGeospatial(std::optional<bool> geospatial) = 0;
+      virtual std::optional<bool> getStreetscapeGeometry() = 0;
+      virtual void setStreetscapeGeometry(std::optional<bool> streetscapeGeometry) = 0;
+      virtual std::optional<bool> getSceneSemantics() = 0;
+      virtual void setSceneSemantics(std::optional<bool> sceneSemantics) = 0;
+      virtual std::optional<bool> getCloudAnchors() = 0;
+      virtual void setCloudAnchors(std::optional<bool> cloudAnchors) = 0;
+      virtual std::optional<bool> getCollaboration() = 0;
+      virtual void setCollaboration(std::optional<bool> collaboration) = 0;
       virtual std::optional<std::function<void()>> getOnReady() = 0;
       virtual void setOnReady(const std::optional<std::function<void()>>& onReady) = 0;
       virtual std::optional<std::function<void(const XRFrame& /* frame */)>> getOnFrame() = 0;
@@ -176,6 +242,36 @@ namespace margelo::nitro::munimxr {
       virtual void setOnBodyRemoved(const std::optional<std::function<void(const std::string& /* bodyId */)>>& onBodyRemoved) = 0;
       virtual std::optional<std::function<void(const std::vector<XRHitResult>& /* hits */)>> getOnHitTestResult() = 0;
       virtual void setOnHitTestResult(const std::optional<std::function<void(const std::vector<XRHitResult>& /* hits */)>>& onHitTestResult) = 0;
+      virtual std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>> getOnObjectAnchorAdded() = 0;
+      virtual void setOnObjectAnchorAdded(const std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>>& onObjectAnchorAdded) = 0;
+      virtual std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>> getOnObjectAnchorUpdated() = 0;
+      virtual void setOnObjectAnchorUpdated(const std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>>& onObjectAnchorUpdated) = 0;
+      virtual std::optional<std::function<void(const std::string& /* anchorId */)>> getOnObjectAnchorRemoved() = 0;
+      virtual void setOnObjectAnchorRemoved(const std::optional<std::function<void(const std::string& /* anchorId */)>>& onObjectAnchorRemoved) = 0;
+      virtual std::optional<std::function<void(bool /* active */)>> getOnCoachingOverlayChange() = 0;
+      virtual void setOnCoachingOverlayChange(const std::optional<std::function<void(bool /* active */)>>& onCoachingOverlayChange) = 0;
+      virtual std::optional<std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>> getOnTrackedRaycastUpdate() = 0;
+      virtual void setOnTrackedRaycastUpdate(const std::optional<std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>>& onTrackedRaycastUpdate) = 0;
+      virtual std::optional<std::function<void(const XRGeospatialStatus& /* status */)>> getOnGeospatialStatusChange() = 0;
+      virtual void setOnGeospatialStatusChange(const std::optional<std::function<void(const XRGeospatialStatus& /* status */)>>& onGeospatialStatusChange) = 0;
+      virtual std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>> getOnStreetscapeGeometryAdded() = 0;
+      virtual void setOnStreetscapeGeometryAdded(const std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>>& onStreetscapeGeometryAdded) = 0;
+      virtual std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>> getOnStreetscapeGeometryUpdated() = 0;
+      virtual void setOnStreetscapeGeometryUpdated(const std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>>& onStreetscapeGeometryUpdated) = 0;
+      virtual std::optional<std::function<void(const std::string& /* geometryId */)>> getOnStreetscapeGeometryRemoved() = 0;
+      virtual void setOnStreetscapeGeometryRemoved(const std::optional<std::function<void(const std::string& /* geometryId */)>>& onStreetscapeGeometryRemoved) = 0;
+      virtual std::optional<std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>> getOnCollaborationData() = 0;
+      virtual void setOnCollaborationData(const std::optional<std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>>& onCollaborationData) = 0;
+      virtual std::optional<std::function<void(const XRAnchor& /* participant */)>> getOnParticipantAdded() = 0;
+      virtual void setOnParticipantAdded(const std::optional<std::function<void(const XRAnchor& /* participant */)>>& onParticipantAdded) = 0;
+      virtual std::optional<std::function<void(const XRAnchor& /* participant */)>> getOnParticipantUpdated() = 0;
+      virtual void setOnParticipantUpdated(const std::optional<std::function<void(const XRAnchor& /* participant */)>>& onParticipantUpdated) = 0;
+      virtual std::optional<std::function<void(const std::string& /* participantId */)>> getOnParticipantRemoved() = 0;
+      virtual void setOnParticipantRemoved(const std::optional<std::function<void(const std::string& /* participantId */)>>& onParticipantRemoved) = 0;
+      virtual std::optional<std::function<void(const XRAnchor& /* anchor */)>> getOnRemoteAnchorAdded() = 0;
+      virtual void setOnRemoteAnchorAdded(const std::optional<std::function<void(const XRAnchor& /* anchor */)>>& onRemoteAnchorAdded) = 0;
+      virtual std::optional<std::function<void()>> getOnSessionPlaybackFinished() = 0;
+      virtual void setOnSessionPlaybackFinished(const std::optional<std::function<void()>>& onSessionPlaybackFinished) = 0;
       virtual std::optional<std::function<void(const std::string& /* message */)>> getOnError() = 0;
       virtual void setOnError(const std::optional<std::function<void(const std::string& /* message */)>>& onError) = 0;
 
@@ -199,6 +295,24 @@ namespace margelo::nitro::munimxr {
       virtual std::shared_ptr<Promise<std::string>> addModel(const XRModelOptions& options) = 0;
       virtual void removeModel(const std::string& modelId) = 0;
       virtual void setModelTransform(const std::string& modelId, const XRPose& pose, std::optional<double> scale) = 0;
+      virtual std::shared_ptr<Promise<std::string>> startTrackedRaycast(double normalizedX, double normalizedY) = 0;
+      virtual void stopTrackedRaycast(const std::string& raycastId) = 0;
+      virtual std::shared_ptr<Promise<XRCapturedFrame>> captureHighResolutionFrame() = 0;
+      virtual std::shared_ptr<Promise<XRMeshGeometry>> getMeshGeometry(const std::string& id) = 0;
+      virtual std::shared_ptr<Promise<XRPointCloud>> getPointCloud() = 0;
+      virtual std::shared_ptr<Promise<XRGeospatialPose>> getGeospatialPose() = 0;
+      virtual std::shared_ptr<Promise<XRAnchor>> createGeospatialAnchor(const XRGeospatialAnchorOptions& options) = 0;
+      virtual std::shared_ptr<Promise<XRSemanticImage>> getSemanticImage() = 0;
+      virtual std::shared_ptr<Promise<XRCloudAnchorQuality>> getCloudAnchorQuality(const XRPose& pose) = 0;
+      virtual std::shared_ptr<Promise<std::string>> hostCloudAnchor(const std::string& anchorId, double ttlDays) = 0;
+      virtual std::shared_ptr<Promise<XRAnchor>> resolveCloudAnchor(const std::string& cloudAnchorId) = 0;
+      virtual std::shared_ptr<Promise<void>> startVideoRecording() = 0;
+      virtual std::shared_ptr<Promise<XRVideoRecording>> stopVideoRecording() = 0;
+      virtual std::shared_ptr<Promise<void>> startSessionRecording() = 0;
+      virtual std::shared_ptr<Promise<std::string>> stopSessionRecording() = 0;
+      virtual std::shared_ptr<Promise<void>> startSessionPlayback(const std::string& path) = 0;
+      virtual std::shared_ptr<Promise<void>> stopSessionPlayback() = 0;
+      virtual void updateCollaborationData(const std::shared_ptr<ArrayBuffer>& data) = 0;
 
     protected:
       // Hybrid Setup

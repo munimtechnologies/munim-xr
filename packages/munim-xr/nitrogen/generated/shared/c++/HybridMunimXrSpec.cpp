@@ -19,6 +19,7 @@ namespace margelo::nitro::munimxr {
       prototype.registerHybridMethod("isSupported", &HybridMunimXrSpec::isSupported);
       prototype.registerHybridMethod("checkAvailability", &HybridMunimXrSpec::checkAvailability);
       prototype.registerHybridMethod("requestInstall", &HybridMunimXrSpec::requestInstall);
+      prototype.registerHybridMethod("checkGeospatialAvailability", &HybridMunimXrSpec::checkGeospatialAvailability);
     });
   }
 

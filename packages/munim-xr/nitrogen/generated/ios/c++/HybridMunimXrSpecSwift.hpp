@@ -16,11 +16,14 @@ namespace NitroMunimXr { class HybridMunimXrSpec_cxx; }
 namespace margelo::nitro::munimxr { enum class XRAvailability; }
 // Forward declaration of `XRFeature` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRFeature; }
+// Forward declaration of `XRGeospatialAvailability` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRGeospatialAvailability; }
 
 #include <string>
 #include "XRAvailability.hpp"
 #include <NitroModules/Promise.hpp>
 #include "XRFeature.hpp"
+#include "XRGeospatialAvailability.hpp"
 
 #include "NitroMunimXr-Swift-Cxx-Umbrella.hpp"
 
@@ -97,6 +100,14 @@ namespace margelo::nitro::munimxr {
     }
     inline std::shared_ptr<Promise<bool>> requestInstall() override {
       auto __result = _swiftPart.requestInstall();
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::shared_ptr<Promise<XRGeospatialAvailability>> checkGeospatialAvailability(double latitude, double longitude) override {
+      auto __result = _swiftPart.checkGeospatialAvailability(std::forward<decltype(latitude)>(latitude), std::forward<decltype(longitude)>(longitude));
       if (__result.hasError()) [[unlikely]] {
         std::rethrow_exception(__result.error());
       }

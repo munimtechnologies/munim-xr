@@ -3,8 +3,11 @@ package com.margelo.nitro.munimxr
 import android.Manifest
 import android.graphics.Bitmap
 import android.graphics.ImageFormat
-import android.media.Image
+import android.graphics.Rect
+import android.graphics.YuvImage
 import android.hardware.display.DisplayManager
+import android.media.Image
+import android.net.Uri
 import android.opengl.GLES11Ext
 import android.opengl.GLES20
 import android.opengl.GLSurfaceView
@@ -24,20 +27,31 @@ import com.google.ar.core.AugmentedFace
 import com.google.ar.core.AugmentedImage
 import com.google.ar.core.AugmentedImageDatabase
 import com.google.ar.core.Camera
+import com.google.ar.core.CameraConfig
+import com.google.ar.core.CameraConfigFilter
 import com.google.ar.core.CameraIntrinsics
 import com.google.ar.core.Config
 import com.google.ar.core.Coordinates2d
 import com.google.ar.core.DepthPoint
+import com.google.ar.core.Earth
 import com.google.ar.core.Frame
-import com.google.ar.core.InstantPlacementPoint
+import com.google.ar.core.Future
 import com.google.ar.core.LightEstimate
 import com.google.ar.core.Plane
+import com.google.ar.core.PlaybackStatus
 import com.google.ar.core.Point
 import com.google.ar.core.Pose
+import com.google.ar.core.RecordingConfig
+import com.google.ar.core.RecordingStatus
+import com.google.ar.core.SemanticLabel
 import com.google.ar.core.Session
+import com.google.ar.core.StreetscapeGeometry
+import com.google.ar.core.Trackable
 import com.google.ar.core.TrackingFailureReason
 import com.google.ar.core.TrackingState
 import com.google.ar.core.exceptions.DeadlineExceededException
+import com.google.ar.core.exceptions.FineLocationPermissionNotGrantedException
+import com.google.ar.core.exceptions.GooglePlayServicesLocationLibraryNotLinkedException
 import com.google.ar.core.exceptions.ImageInsufficientQualityException
 import com.google.ar.core.exceptions.NotYetAvailableException
 import com.google.ar.core.exceptions.UnsupportedConfigurationException
@@ -65,6 +79,7 @@ class HybridXRView(
 ) : HybridXRViewSpec(), GLSurfaceView.Renderer, LifecycleEventListener {
   override val view: GLSurfaceView = XRSurfaceView(context) { displayGeometryDirty = true }.apply {
     setEGLContextClientVersion(2)
+    setEGLConfigChooser(XRConfigChooser())
     preserveEGLContextOnPause = true
     setRenderer(this@HybridXRView)
     renderMode = GLSurfaceView.RENDERMODE_CONTINUOUSLY
@@ -92,6 +107,20 @@ class HybridXRView(
       field = value
     }
   override var instantPlacement: Boolean? = null
+  override var estimateImageScale: Boolean? = null
+  override var highResolutionCapture: Boolean? = null
+  override var torch: Boolean? = null
+  override var autoFocus: Boolean? = null
+  override var geospatial: Boolean? = null
+  override var streetscapeGeometry: Boolean? = null
+  override var sceneSemantics: Boolean? = null
+  override var cloudAnchors: Boolean? = null
+  // ARKit-only props; the ones that ask for something are reported on start.
+  override var maximumTrackedImages: Double? = null
+  override var detectionObjects: Array<XRDetectionObject>? = null
+  override var trackingObjects: Array<XRDetectionObject>? = null
+  override var coachingOverlay: XRCoachingGoal? = null
+  override var collaboration: Boolean? = null
   override var onReady: (() -> Unit)? = null
   override var onFrame: ((frame: XRFrame) -> Unit)? = null
   override var onTrackingStateChange: ((state: XRTrackingState) -> Unit)? = null
@@ -111,6 +140,21 @@ class HybridXRView(
   override var onBodyUpdated: ((body: XRBody) -> Unit)? = null
   override var onBodyRemoved: ((bodyId: String) -> Unit)? = null
   override var onHitTestResult: ((hits: Array<XRHitResult>) -> Unit)? = null
+  override var onObjectAnchorAdded: ((anchor: XRObjectAnchor) -> Unit)? = null
+  override var onObjectAnchorUpdated: ((anchor: XRObjectAnchor) -> Unit)? = null
+  override var onObjectAnchorRemoved: ((anchorId: String) -> Unit)? = null
+  override var onCoachingOverlayChange: ((active: Boolean) -> Unit)? = null
+  override var onTrackedRaycastUpdate: ((raycastId: String, hits: Array<XRHitResult>) -> Unit)? = null
+  override var onGeospatialStatusChange: ((status: XRGeospatialStatus) -> Unit)? = null
+  override var onStreetscapeGeometryAdded: ((geometry: XRStreetscapeGeometry) -> Unit)? = null
+  override var onStreetscapeGeometryUpdated: ((geometry: XRStreetscapeGeometry) -> Unit)? = null
+  override var onStreetscapeGeometryRemoved: ((geometryId: String) -> Unit)? = null
+  override var onCollaborationData: ((data: ArrayBuffer, critical: Boolean) -> Unit)? = null
+  override var onParticipantAdded: ((participant: XRAnchor) -> Unit)? = null
+  override var onParticipantUpdated: ((participant: XRAnchor) -> Unit)? = null
+  override var onParticipantRemoved: ((participantId: String) -> Unit)? = null
+  override var onRemoteAnchorAdded: ((anchor: XRAnchor) -> Unit)? = null
+  override var onSessionPlaybackFinished: (() -> Unit)? = null
   override var onError: ((message: String) -> Unit)? = null
 
   @Volatile private var session: Session? = null
@@ -146,6 +190,17 @@ class HybridXRView(
   private var lastTrackingState = XRTrackingState.UNAVAILABLE
   private var configuredKey: ConfigKey? = null
   @Volatile private var metersDepthAvailable = true
+  // What the running session was really configured with.
+  @Volatile private var geospatialActive = false
+  @Volatile private var streetscapeActive = false
+  @Volatile private var semanticsActive = false
+  @Volatile private var cloudAnchorsActive = false
+  /** Dataset the session plays instead of the live camera. UI thread writes. */
+  @Volatile private var playbackPath: String? = null
+  @Volatile private var recordingFile: File? = null
+  private var defaultCameraConfig: CameraConfig? = null
+  /** Requests to Google's servers that the session still has to answer. */
+  private val pendingTasks = Collections.synchronizedSet(HashSet<XRPendingTask>())
   // UI thread only.
   private var lastResumeUptime = 0L
   private var reconfigurePending = false
@@ -159,6 +214,13 @@ class HybridXRView(
   private val removedImages = Collections.newSetFromMap(IdentityHashMap<AugmentedImage, Boolean>())
   private val faceIds = IdentityHashMap<AugmentedFace, String>()
   private val removedFaces = Collections.newSetFromMap(IdentityHashMap<AugmentedFace, Boolean>())
+  private val streetscapeIds = IdentityHashMap<StreetscapeGeometry, String>()
+  private val removedStreetscapes = Collections.newSetFromMap(IdentityHashMap<StreetscapeGeometry, Boolean>())
+  private val trackedRaycasts = LinkedHashMap<String, TrackedRaycast>()
+  private var lastGeospatialCheck = 0.0
+  private var lastGeospatialStatus: XRGeospatialStatus? = null
+  private var videoRecorder: XRVideoRecorder? = null
+  private var playbackFinished = false
   private val updateThrottle = HashMap<String, ThrottleEntry>()
   private val nextTrackableId = AtomicLong(1)
   private var lastHitTestTime = 0.0
@@ -207,7 +269,10 @@ class HybridXRView(
 
   override fun afterUpdate() {
     if (detectionImagesChanged()) loadDetectionImagesAsync()
-    if (running && configuredKey != currentConfigKey()) reconfigureSession()
+    if (!running) return
+    val key = currentConfigKey()
+    if (configuredKey == key) return
+    if (configuredKey?.copy(torch = key.torch) == key) applyTorch(key) else reconfigureSession()
   }
 
   // region Lifecycle
@@ -247,6 +312,11 @@ class HybridXRView(
       closeSession()
       // The GL thread is paused now; the EGL context frees the GL buffers.
       models.clear()
+      videoRecorder?.let { recorder ->
+        videoRecorder = null
+        recorder.detach()
+        Thread { recorder.cancel() }.start()
+      }
     }
   }
 
@@ -343,20 +413,20 @@ class HybridXRView(
     }
     return hits.map { hit ->
       val trackable = hit.trackable
-      val type = when (trackable) {
-        is Plane -> XRHitType.PLANE
-        is DepthPoint -> XRHitType.DEPTH
-        is Point -> XRHitType.FEATURE_POINT
-        is InstantPlacementPoint -> XRHitType.ESTIMATED
-        else -> XRHitType.ESTIMATED
-      }
       XRHitResult(
-        type = type,
+        type = hitType(trackable),
         distance = hit.distance.toDouble(),
         pose = xrPose(hit.hitPose),
         planeId = (trackable as? Plane)?.let(::planeId),
       )
     }.toTypedArray()
+  }
+
+  private fun hitType(trackable: Trackable): XRHitType = when (trackable) {
+    is Plane -> XRHitType.PLANE
+    is DepthPoint -> XRHitType.DEPTH
+    is Point -> XRHitType.FEATURE_POINT
+    else -> XRHitType.ESTIMATED // InstantPlacementPoint
   }
 
   override fun createAnchor(pose: XRPose): Promise<XRAnchor> {
@@ -365,16 +435,20 @@ class HybridXRView(
     view.queueEvent {
       try {
         val activeSession = session ?: throw IllegalStateException("The XR session is not running.")
-        val nativeAnchor = activeSession.createAnchor(nativePose(pose))
-        val id = "anchor-${UUID.randomUUID()}"
-        anchors[id] = nativeAnchor
-        anchorSnapshot = anchorSnapshot + (id to AnchorState.of(nativeAnchor))
-        promise.resolve(xrAnchor(id, nativeAnchor))
+        promise.resolve(registerAnchor(activeSession.createAnchor(nativePose(pose))))
       } catch (error: Throwable) {
         promise.reject(error)
       }
     }
     return promise
+  }
+
+  /** GL thread. */
+  private fun registerAnchor(nativeAnchor: Anchor): XRAnchor {
+    val id = "anchor-${UUID.randomUUID()}"
+    anchors[id] = nativeAnchor
+    anchorSnapshot = anchorSnapshot + (id to AnchorState.of(nativeAnchor))
+    return xrAnchor(id, nativeAnchor)
   }
 
   override fun removeAnchor(anchorId: String) {
@@ -573,6 +647,584 @@ class HybridXRView(
     }
   }
 
+  // region Tracked raycasts
+
+  override fun startTrackedRaycast(normalizedX: Double, normalizedY: Double): Promise<String> {
+    require(normalizedX in 0.0..1.0 && normalizedY in 0.0..1.0) {
+      "Hit-test coordinates must be finite values between 0 and 1."
+    }
+    return onGlThread { promise ->
+      val frame = latestFrame ?: throw IllegalStateException(FRAME_NOT_READY)
+      check(frame.camera.trackingState == TrackingState.TRACKING) { "The camera is not tracking yet." }
+      // The ray stays where it was cast while the camera moves on.
+      val projection = FloatArray(16)
+      val viewTransform = FloatArray(16)
+      val combined = FloatArray(16)
+      val inverse = FloatArray(16)
+      frame.camera.getProjectionMatrix(projection, 0, 0.1f, 100f)
+      frame.camera.getViewMatrix(viewTransform, 0)
+      Matrix.multiplyMM(combined, 0, projection, 0, viewTransform, 0)
+      check(Matrix.invertM(inverse, 0, combined, 0)) { FRAME_NOT_READY }
+      val x = (normalizedX * 2 - 1).toFloat()
+      val y = (1 - normalizedY * 2).toFloat()
+      val near = unproject(inverse, x, y, -1f)
+      val far = unproject(inverse, x, y, 1f)
+      val direction = FloatArray(3) { far[it] - near[it] }
+      val length = sqrt(direction[0] * direction[0] + direction[1] * direction[1] + direction[2] * direction[2])
+      for (index in 0..2) direction[index] /= length
+      val id = "raycast-${UUID.randomUUID()}"
+      trackedRaycasts[id] = TrackedRaycast(near, direction)
+      promise.resolve(id)
+    }
+  }
+
+  private fun unproject(inverse: FloatArray, x: Float, y: Float, z: Float): FloatArray {
+    val point = FloatArray(4)
+    Matrix.multiplyMV(point, 0, inverse, 0, floatArrayOf(x, y, z, 1f), 0)
+    return floatArrayOf(point[0] / point[3], point[1] / point[3], point[2] / point[3])
+  }
+
+  override fun stopTrackedRaycast(raycastId: String) {
+    view.queueEvent { trackedRaycasts.remove(raycastId)?.anchor?.detach() }
+  }
+
+  /**
+   * GL thread. A hit is held by an anchor on what it hit, so it follows
+   * ARCore's refinements. Until the ray hits a plane it is cast again twice a
+   * second, because planes are found later than depth and feature points.
+   */
+  private fun deliverTrackedRaycasts(frame: Frame, now: Double) {
+    if (trackedRaycasts.isEmpty() || frame.camera.trackingState != TrackingState.TRACKING) return
+    val camera = frame.camera.pose
+    for ((id, raycast) in trackedRaycasts.entries.toList()) {
+      if (raycast.anchor?.trackingState == TrackingState.STOPPED) raycast.release()
+      if (raycast.type != XRHitType.PLANE && now - raycast.lastCast >= TRACKED_RAYCAST_INTERVAL_SECONDS) {
+        raycast.lastCast = now
+        val hits = frame.hitTest(raycast.origin, 0, raycast.direction, 0)
+        val hit = hits.firstOrNull { it.trackable is Plane } ?: hits.firstOrNull().takeIf { raycast.anchor == null }
+        if (hit != null) {
+          raycast.release()
+          raycast.anchor = hit.createAnchor()
+          raycast.type = hitType(hit.trackable)
+          raycast.planeId = (hit.trackable as? Plane)?.let(::planeId)
+        }
+      }
+      val callback = onTrackedRaycastUpdate ?: continue
+      val anchor = raycast.anchor
+      val type = raycast.type
+      val hits = if (anchor == null || type == null) {
+        emptyArray()
+      } else {
+        val pose = anchor.pose
+        val dx = (pose.tx() - camera.tx()).toDouble()
+        val dy = (pose.ty() - camera.ty()).toDouble()
+        val dz = (pose.tz() - camera.tz()).toDouble()
+        arrayOf(XRHitResult(type, sqrt(dx * dx + dy * dy + dz * dz), xrPose(pose), raycast.planeId))
+      }
+      val snapshot = HitSnapshot.of(hits.firstOrNull())
+      if (!snapshot.differs(raycast.snapshot)) continue
+      raycast.snapshot = snapshot
+      callback(id, hits)
+    }
+  }
+
+  // endregion
+
+  // region Camera capture, meshes, and point cloud
+
+  override fun captureHighResolutionFrame(): Promise<XRCapturedFrame> = onGlThread { promise ->
+    val frame = latestFrame ?: throw IllegalStateException(FRAME_NOT_READY)
+    val pose = xrPose(frame.camera.pose)
+    val intrinsics = xrIntrinsics(frame.camera.imageIntrinsics)
+    val timestamp = frame.timestamp / 1_000_000_000.0
+    try {
+      frame.acquireCameraImage().use { image ->
+        val width = image.width
+        val height = image.height
+        val pixels = nv21(image)
+        Thread {
+          try {
+            val file = outputFile("captures", "jpg", keep = 10)
+            FileOutputStream(file).use { output ->
+              check(YuvImage(pixels, ImageFormat.NV21, width, height, null).compressToJpeg(Rect(0, 0, width, height), 95, output)) {
+                "The camera image could not be encoded as JPEG."
+              }
+            }
+            promise.resolve(
+              XRCapturedFrame(file.absolutePath, timestamp, width.toDouble(), height.toDouble(), pose, intrinsics),
+            )
+          } catch (error: Throwable) {
+            promise.reject(error)
+          }
+        }.start()
+      }
+    } catch (_: NotYetAvailableException) {
+      throw IllegalStateException("No camera image is available yet.")
+    }
+  }
+
+  /** `YuvImage` wants the luma plane followed by interleaved V, U. */
+  private fun nv21(image: Image): ByteArray {
+    val width = image.width
+    val height = image.height
+    val output = ByteArray(width * height + (width / 2) * (height / 2) * 2)
+    val luma = image.planes[0]
+    val lumaBuffer = luma.buffer.duplicate()
+    for (y in 0 until height) {
+      lumaBuffer.position(y * luma.rowStride)
+      lumaBuffer.get(output, y * width, width)
+    }
+    val u = image.planes[1]
+    val v = image.planes[2]
+    var target = width * height
+    for (y in 0 until height / 2) {
+      for (x in 0 until width / 2) {
+        output[target++] = v.buffer.get(y * v.rowStride + x * v.pixelStride)
+        output[target++] = u.buffer.get(y * u.rowStride + x * u.pixelStride)
+      }
+    }
+    return output
+  }
+
+  override fun getMeshGeometry(id: String): Promise<XRMeshGeometry> = onGlThread { promise ->
+    val plane = planeIds.entries.firstOrNull { it.value == id }?.key
+    val face = faceIds.entries.firstOrNull { it.value == id }?.key
+    val streetscape = streetscapeIds.entries.firstOrNull { it.value == id }?.key
+    promise.resolve(
+      when {
+        plane != null -> planeMesh(id, plane)
+        face != null -> {
+          val source = face.meshTriangleIndices.duplicate()
+          source.rewind()
+          val indices = IntArray(source.remaining()) { source.get().toInt() and 0xFFFF }
+          meshGeometry(id, face.centerPose, face.meshVertices, indices, face.meshTextureCoordinates)
+        }
+        streetscape != null -> {
+          val mesh = streetscape.mesh
+          val source = mesh.indexList.duplicate()
+          source.rewind()
+          val indices = IntArray(source.remaining()).also { source.get(it) }
+          meshGeometry(id, streetscape.meshPose, mesh.vertexList, indices)
+        }
+        else -> throw IllegalArgumentException("No plane, face or streetscape geometry with id $id exists.")
+      },
+    )
+  }
+
+  /** ARCore planes are convex polygons (`x, z` pairs), so a fan covers them. */
+  private fun planeMesh(id: String, plane: Plane): XRMeshGeometry {
+    val polygon = plane.polygon?.duplicate()?.also { it.rewind() } ?: FloatBuffer.allocate(0)
+    val count = polygon.remaining() / 2
+    val vertices = FloatBuffer.allocate(count * 3)
+    repeat(count) {
+      vertices.put(polygon.get()).put(0f).put(polygon.get())
+    }
+    vertices.rewind()
+    val indices = IntArray(maxOf(count - 2, 0) * 3)
+    for (triangle in 0 until count - 2) {
+      indices[triangle * 3] = 0
+      indices[triangle * 3 + 1] = triangle + 1
+      indices[triangle * 3 + 2] = triangle + 2
+    }
+    return meshGeometry(id, plane.centerPose, vertices, indices)
+  }
+
+  private fun meshGeometry(
+    id: String,
+    pose: Pose,
+    vertices: FloatBuffer,
+    indices: IntArray,
+    textureCoordinates: FloatBuffer? = null,
+  ): XRMeshGeometry {
+    val indexBuffer = ArrayBuffer.allocate(indices.size * Int.SIZE_BYTES)
+    nativeOrder(indexBuffer).asIntBuffer().put(indices)
+    return XRMeshGeometry(
+      id = id,
+      pose = xrPose(pose),
+      vertexCount = (vertices.limit() / 3).toDouble(),
+      vertices = copyFloats(vertices),
+      faceCount = (indices.size / 3).toDouble(),
+      indices = indexBuffer,
+      textureCoordinates = textureCoordinates?.let(::copyFloats),
+    )
+  }
+
+  private fun nativeOrder(buffer: ArrayBuffer): ByteBuffer =
+    buffer.getBuffer(false).also { it.clear() }.order(ByteOrder.nativeOrder())
+
+  private fun copyFloats(source: FloatBuffer): ArrayBuffer {
+    val input = source.duplicate()
+    input.rewind()
+    val output = ArrayBuffer.allocate(input.remaining() * Float.SIZE_BYTES)
+    nativeOrder(output).asFloatBuffer().put(input)
+    return output
+  }
+
+  override fun getPointCloud(): Promise<XRPointCloud> = onGlThread { promise ->
+    val frame = latestFrame ?: throw IllegalStateException(FRAME_NOT_READY)
+    frame.acquirePointCloud().use { cloud ->
+      // x, y, z, confidence per point.
+      val source = cloud.points.duplicate()
+      source.rewind()
+      val count = source.remaining() / 4
+      val points = ArrayBuffer.allocate(count * 3 * Float.SIZE_BYTES)
+      val confidence = ArrayBuffer.allocate(count * Float.SIZE_BYTES)
+      val pointsOut = nativeOrder(points).asFloatBuffer()
+      val confidenceOut = nativeOrder(confidence).asFloatBuffer()
+      repeat(count) {
+        pointsOut.put(source.get()).put(source.get()).put(source.get())
+        confidenceOut.put(source.get())
+      }
+      promise.resolve(XRPointCloud(cloud.timestamp / 1_000_000_000.0, count.toDouble(), points, confidence))
+    }
+  }
+
+  // endregion
+
+  // region Geospatial, scene semantics, and Cloud Anchors
+
+  private fun <T> onGlThread(block: (Promise<T>) -> Unit): Promise<T> {
+    val promise = Promise<T>()
+    view.queueEvent {
+      try {
+        block(promise)
+      } catch (error: Throwable) {
+        promise.reject(error)
+      }
+    }
+    return promise
+  }
+
+  private fun requireSession(): Session =
+    session ?: throw IllegalStateException("The XR session is not running.")
+
+  private fun requireEarth(): Earth {
+    val earth = if (geospatialActive) requireSession().earth else null
+    checkNotNull(earth) { "Geospatial is off. Turn on geospatial, with the location permission granted." }
+    check(earth.earthState == Earth.EarthState.ENABLED) { "Geospatial is not available: ${earth.earthState}." }
+    return earth
+  }
+
+  override fun getGeospatialPose(): Promise<XRGeospatialPose> = onGlThread { promise ->
+    val earth = requireEarth()
+    check(earth.trackingState == TrackingState.TRACKING) { "Geospatial tracking is not localized yet." }
+    promise.resolve(XRGeospatialConversions.pose(earth.cameraGeospatialPose))
+  }
+
+  override fun createGeospatialAnchor(options: XRGeospatialAnchorOptions): Promise<XRAnchor> {
+    val latitude = options.latitude
+    val longitude = options.longitude
+    val altitude = options.altitude
+    require(latitude in -90.0..90.0 && longitude in -180.0..180.0 && altitude?.isFinite() != false) {
+      HybridMunimXr.INVALID_COORDINATE
+    }
+    val mode = options.altitudeMode ?: if (altitude == null) XRAltitudeMode.TERRAIN else XRAltitudeMode.ABSOLUTE
+    val q = options.orientation ?: XRQuaternion(0.0, 0.0, 0.0, 1.0)
+    val x = q.x.toFloat()
+    val y = q.y.toFloat()
+    val z = q.z.toFloat()
+    val w = q.w.toFloat()
+    return onGlThread { promise ->
+      val activeSession = requireSession()
+      val earth = requireEarth()
+      when (mode) {
+        XRAltitudeMode.ABSOLUTE -> {
+          requireNotNull(altitude) { "An absolute anchor needs an altitude." }
+          check(earth.trackingState == TrackingState.TRACKING) { "Geospatial tracking is not localized yet." }
+          promise.resolve(registerAnchor(earth.createAnchor(latitude, longitude, altitude, x, y, z, w)))
+        }
+        XRAltitudeMode.TERRAIN -> request(promise) { task ->
+          earth.resolveAnchorOnTerrainAsync(latitude, longitude, altitude ?: 0.0, x, y, z, w) { anchor, state ->
+            settleAnchor(task, promise, activeSession, anchor, XRGeospatialConversions.terrainAnchorError(state))
+          }
+        }
+        XRAltitudeMode.ROOFTOP -> request(promise) { task ->
+          earth.resolveAnchorOnRooftopAsync(latitude, longitude, altitude ?: 0.0, x, y, z, w) { anchor, state ->
+            settleAnchor(task, promise, activeSession, anchor, XRGeospatialConversions.rooftopAnchorError(state))
+          }
+        }
+      }
+    }
+  }
+
+  /** Starts a request to Google's servers that [closeSession] can cancel. */
+  private fun <T> request(promise: Promise<T>, start: (XRPendingTask) -> Future) {
+    val task = XRPendingTask(promise::reject)
+    pendingTasks.add(task)
+    try {
+      task.future = start(task)
+    } catch (error: Throwable) {
+      pendingTasks.remove(task)
+      task.finish { promise.reject(error) }
+    }
+  }
+
+  private fun settleAnchor(
+    task: XRPendingTask,
+    promise: Promise<XRAnchor>,
+    owner: Session,
+    anchor: Anchor?,
+    failure: String?,
+  ) {
+    pendingTasks.remove(task)
+    task.finish {
+      if (failure != null || anchor == null) {
+        anchor?.detach()
+        promise.reject(IllegalStateException(failure ?: "ARCore returned no anchor."))
+        return@finish
+      }
+      view.queueEvent {
+        if (session === owner) {
+          promise.resolve(registerAnchor(anchor))
+        } else {
+          promise.reject(IllegalStateException("The XR session was closed before the request finished."))
+        }
+      }
+    }
+  }
+
+  private fun cancelPendingTasks() {
+    val tasks = synchronized(pendingTasks) { pendingTasks.toList().also { pendingTasks.clear() } }
+    tasks.forEach { it.cancel() }
+  }
+
+  private fun requireCloudAnchors(): Session {
+    check(cloudAnchorsActive) { "Cloud Anchors are off. Set cloudAnchors (world mode) before using them." }
+    return requireSession()
+  }
+
+  override fun getCloudAnchorQuality(pose: XRPose): Promise<XRCloudAnchorQuality> {
+    validatePose(pose)
+    return onGlThread { promise ->
+      promise.resolve(
+        when (requireCloudAnchors().estimateFeatureMapQualityForHosting(nativePose(pose))) {
+          Session.FeatureMapQuality.GOOD -> XRCloudAnchorQuality.GOOD
+          Session.FeatureMapQuality.SUFFICIENT -> XRCloudAnchorQuality.SUFFICIENT
+          else -> XRCloudAnchorQuality.INSUFFICIENT
+        },
+      )
+    }
+  }
+
+  override fun hostCloudAnchor(anchorId: String, ttlDays: Double): Promise<String> {
+    require(ttlDays in 1.0..365.0) { "ttlDays must be between 1 and 365." }
+    return onGlThread { promise ->
+      val activeSession = requireCloudAnchors()
+      val anchor = anchors[anchorId] ?: throw IllegalArgumentException("No anchor with id $anchorId exists.")
+      request(promise) { task ->
+        activeSession.hostCloudAnchorAsync(anchor, ttlDays.toInt()) { cloudAnchorId, state ->
+          pendingTasks.remove(task)
+          task.finish {
+            val failure = XRGeospatialConversions.cloudAnchorError(state)
+            if (failure == null && cloudAnchorId != null) {
+              promise.resolve(cloudAnchorId)
+            } else {
+              promise.reject(IllegalStateException(failure ?: "ARCore returned no Cloud Anchor id."))
+            }
+          }
+        }
+      }
+    }
+  }
+
+  override fun resolveCloudAnchor(cloudAnchorId: String): Promise<XRAnchor> = onGlThread { promise ->
+    val activeSession = requireCloudAnchors()
+    request(promise) { task ->
+      activeSession.resolveCloudAnchorAsync(cloudAnchorId) { anchor, state ->
+        settleAnchor(task, promise, activeSession, anchor, XRGeospatialConversions.cloudAnchorError(state))
+      }
+    }
+  }
+
+  override fun getSemanticImage(): Promise<XRSemanticImage> = onGlThread { promise ->
+    check(semanticsActive) {
+      "Scene semantics are off. Set sceneSemantics (world mode) on a device that supports them."
+    }
+    val frame = latestFrame ?: throw IllegalStateException(FRAME_NOT_READY)
+    try {
+      frame.acquireSemanticImage().use { image ->
+        val width = image.width
+        val height = image.height
+        val plane = image.planes[0]
+        val labels = copyPlane(plane.buffer, plane.rowStride, plane.pixelStride, width, height, bytesPerPixel = 1)
+        val confidence = try {
+          frame.acquireSemanticConfidenceImage().use { confidenceImage ->
+            val source = confidenceImage.planes[0]
+            copyPlane(source.buffer, source.rowStride, source.pixelStride, width, height, bytesPerPixel = 1)
+              .takeIf { confidenceImage.width == width && confidenceImage.height == height }
+          }
+        } catch (_: NotYetAvailableException) {
+          null
+        }
+        promise.resolve(
+          XRSemanticImage(
+            timestamp = image.timestamp / 1_000_000_000.0,
+            width = width.toDouble(),
+            height = height.toDouble(),
+            labels = labels,
+            confidence = confidence,
+            fractions = SemanticLabel.values().map {
+              XRSemanticFraction(XRGeospatialConversions.label(it), frame.getSemanticLabelFraction(it).toDouble())
+            }.toTypedArray(),
+          ),
+        )
+      }
+    } catch (_: NotYetAvailableException) {
+      throw IllegalStateException("No semantic image is available yet.")
+    }
+  }
+
+  /** GL thread, twice a second at most. */
+  private fun deliverGeospatialStatus(activeSession: Session, now: Double) {
+    if (now - lastGeospatialCheck < 0.5) return
+    lastGeospatialCheck = now
+    val earth = activeSession.earth ?: return
+    reportGeospatialStatus(XRGeospatialConversions.status(earth))
+  }
+
+  private fun reportGeospatialStatus(status: XRGeospatialStatus) {
+    if (status == lastGeospatialStatus) return
+    lastGeospatialStatus = status
+    onGeospatialStatusChange?.invoke(status)
+  }
+
+  private fun deliverStreetscapeChanges(frame: Frame, now: Double) {
+    frame.getUpdatedTrackables(StreetscapeGeometry::class.java).forEach { geometry ->
+      val known = streetscapeIds.containsKey(geometry)
+      if (geometry.trackingState == TrackingState.STOPPED) {
+        if (known && removedStreetscapes.add(geometry)) {
+          val id = streetscapeIds.getValue(geometry)
+          updateThrottle.remove(id)
+          onStreetscapeGeometryRemoved?.invoke(id)
+        }
+        return@forEach
+      }
+      val id = streetscapeIds.getOrPut(geometry) { "streetscape-${nextTrackableId.getAndIncrement()}" }
+      if (known && onStreetscapeGeometryUpdated == null) return@forEach
+      val pose = xrPose(geometry.meshPose)
+      val tracking = geometry.trackingState == TrackingState.TRACKING
+      val signature = doubleArrayOf(if (tracking) 1.0 else 0.0) + poseSignature(pose)
+      if (known) {
+        if (!shouldEmitUpdate(id, signature, now, forceIndex = 0)) return@forEach
+      } else {
+        updateThrottle[id] = ThrottleEntry(now, signature)
+      }
+      val mesh = geometry.mesh
+      val value = XRStreetscapeGeometry(
+        id = id,
+        type = XRGeospatialConversions.type(geometry.type),
+        quality = XRGeospatialConversions.quality(geometry.quality),
+        tracking = tracking,
+        pose = pose,
+        vertexCount = (mesh.vertexListSize / 3).toDouble(),
+        faceCount = (mesh.indexListSize / 3).toDouble(),
+      )
+      if (known) onStreetscapeGeometryUpdated?.invoke(value) else onStreetscapeGeometryAdded?.invoke(value)
+    }
+  }
+
+  // endregion
+
+  // region Recording and playback
+
+  override fun startVideoRecording(): Promise<Unit> = onGlThread { promise ->
+    check(running) { "The XR session is not running." }
+    check(videoRecorder == null) { "A video recording is already running." }
+    val recorder = XRVideoRecorder(context, outputFile("videos", "mp4", keep = 5), surfaceWidth, surfaceHeight)
+    try {
+      recorder.attach()
+    } catch (error: Throwable) {
+      recorder.cancel()
+      throw error
+    }
+    videoRecorder = recorder
+    promise.resolve(Unit)
+  }
+
+  override fun stopVideoRecording(): Promise<XRVideoRecording> = onGlThread { promise ->
+    val recorder = checkNotNull(videoRecorder) { "No video recording is running." }
+    videoRecorder = null
+    recorder.detach()
+    // MediaRecorder.stop() waits for the encoder.
+    Thread {
+      try {
+        promise.resolve(recorder.finish())
+      } catch (error: Throwable) {
+        promise.reject(error)
+      }
+    }.start()
+  }
+
+  override fun startSessionRecording(): Promise<Unit> = onGlThread { promise ->
+    check(running) { "The XR session is not running." }
+    check(playbackPath == null) { "A dataset cannot be recorded while another one is played." }
+    val activeSession = requireSession()
+    check(activeSession.recordingStatus != RecordingStatus.OK) { "A session recording is already running." }
+    // Datasets are the app's to delete; they are never pruned.
+    val file = XRFiles.nextOutputFile(context.filesDir, "session-recordings", "mp4", keep = Int.MAX_VALUE)
+    activeSession.startRecording(
+      RecordingConfig(activeSession).setMp4DatasetUri(Uri.fromFile(file)).setAutoStopOnPause(true),
+    )
+    recordingFile = file
+    promise.resolve(Unit)
+  }
+
+  override fun stopSessionRecording(): Promise<String> = onGlThread { promise ->
+    val file = checkNotNull(recordingFile) { "No session recording is running." }
+    recordingFile = null
+    // Does nothing when pausing already ended the recording.
+    session?.stopRecording()
+    promise.resolve(file.absolutePath)
+  }
+
+  override fun startSessionPlayback(path: String): Promise<Unit> = restartSession {
+    playbackPath = path
+  }
+
+  override fun stopSessionPlayback(): Promise<Unit> = restartSession {
+    checkNotNull(playbackPath) { "No session dataset is playing." }
+    playbackPath = null
+  }
+
+  private fun restartSession(prepare: () -> Unit): Promise<Unit> {
+    val promise = Promise<Unit>()
+    context.runOnUiQueueThread {
+      try {
+        prepare()
+        closeSession()
+        startOnUiThread()
+        promise.resolve(Unit)
+      } catch (error: Throwable) {
+        // A dataset that cannot be played must not break the next start().
+        playbackPath = null
+        if (!running) closeSession()
+        promise.reject(error)
+      }
+    }
+    return promise
+  }
+
+  private fun checkPlayback(activeSession: Session) {
+    if (playbackPath == null || playbackFinished) return
+    when (activeSession.playbackStatus) {
+      PlaybackStatus.FINISHED -> {
+        playbackFinished = true
+        onSessionPlaybackFinished?.invoke()
+      }
+      PlaybackStatus.IO_ERROR -> {
+        playbackFinished = true
+        onError?.invoke("The session dataset could not be read to its end.")
+      }
+      else -> Unit
+    }
+  }
+
+  // endregion
+
+  override fun updateCollaborationData(data: ArrayBuffer) {
+    onError?.invoke("Collaborative sessions need ARKit; use Cloud Anchors on Android.")
+  }
+
   // region GLSurfaceView.Renderer
 
   override fun onSurfaceCreated(gl: GL10?, config: EGLConfig?) {
@@ -626,6 +1278,10 @@ class HybridXRView(
       }
       drawCameraBackground()
       if (models.isNotEmpty()) drawModels(frame)
+      videoRecorder?.capture(surfaceWidth, surfaceHeight) {
+        drawCameraBackground()
+        if (models.isNotEmpty()) drawModels(frame)
+      }
       snapshotAnchors()
       deliverFrame(frame)
       val now = System.nanoTime() / 1_000_000_000.0
@@ -633,6 +1289,10 @@ class HybridXRView(
       deliverPlaneChanges(frame, now)
       deliverImageChanges(frame, now)
       deliverFaceChanges(frame, now)
+      deliverTrackedRaycasts(frame, now)
+      if (geospatialActive) deliverGeospatialStatus(activeSession, now)
+      if (streetscapeActive) deliverStreetscapeChanges(frame, now)
+      checkPlayback(activeSession)
     } catch (error: Throwable) {
       running = false
       emitError(error)
@@ -657,11 +1317,19 @@ class HybridXRView(
     val requestedMode = mode ?: XRSessionMode.WORLD
     if (requestedMode == XRSessionMode.BODY) throw UnsupportedOperationException(BODY_UNSUPPORTED)
     if (session != null && sessionMode != requestedMode) closeSession()
+    val created = session == null
     val activeSession = session ?: createSession(activity, requestedMode).also {
       session = it
       sessionMode = requestedMode
     }
     configure(activeSession)
+    val dataset = playbackPath
+    if (created && dataset != null) {
+      // Only possible before the session's first resume().
+      val uri = Uri.parse(dataset)
+      activeSession.setPlaybackDatasetUri(if (uri.scheme == null) Uri.fromFile(File(dataset)) else uri)
+      playbackFinished = false
+    }
     if (cameraTextureId != 0) activeSession.setCameraTextureNames(intArrayOf(cameraTextureId))
     displayGeometryDirty = true
     activeSession.resume()
@@ -675,6 +1343,13 @@ class HybridXRView(
     if (peopleOcclusion == true) {
       onError?.invoke("peopleOcclusion is iOS-only (ARKit person segmentation) and is ignored on Android.")
     }
+    val arkitOnly = listOfNotNull(
+      "detectionObjects".takeIf { !detectionObjects.isNullOrEmpty() },
+      "trackingObjects".takeIf { !trackingObjects.isNullOrEmpty() },
+      "coachingOverlay".takeIf { (coachingOverlay ?: XRCoachingGoal.NONE) != XRCoachingGoal.NONE },
+      "collaboration".takeIf { collaboration == true },
+    )
+    for (name in arkitOnly) onError?.invoke("$name needs ARKit, is iOS-only, and is ignored on Android.")
   }
 
   private fun createSession(activity: android.app.Activity, sessionMode: XRSessionMode): Session {
@@ -687,6 +1362,7 @@ class HybridXRView(
 
   private fun configure(activeSession: Session) {
     val key = currentConfigKey()
+    applyCameraConfig(activeSession)
     val config = Config(activeSession)
     val face = sessionMode == XRSessionMode.FACE
     config.planeFindingMode = if (face) {
@@ -717,6 +1393,9 @@ class HybridXRView(
     } else {
       Config.InstantPlacementMode.DISABLED
     }
+    autoFocus?.let { config.focusMode = if (it) Config.FocusMode.AUTO else Config.FocusMode.FIXED }
+    config.flashMode = torchMode(activeSession, key.torch)
+    if (!face) configureCloudFeatures(activeSession, config)
     if (!face) {
       val images = synchronized(imageLock) { loadedImages }
       if (images.isNotEmpty()) config.augmentedImageDatabase = buildImageDatabase(activeSession, images)
@@ -745,6 +1424,13 @@ class HybridXRView(
       try {
         activeSession.configure(config)
         break
+      } catch (error: FineLocationPermissionNotGrantedException) {
+        disableGeospatial(config, error, XRGeospatialReason.LOCATION_PERMISSION_NEEDED,
+          "geospatial needs the ACCESS_FINE_LOCATION permission; continuing without it. Ask for it before start().")
+      } catch (error: GooglePlayServicesLocationLibraryNotLinkedException) {
+        disableGeospatial(config, error, XRGeospatialReason.INTERNAL_ERROR,
+          "geospatial needs play-services-location: set the config plugin's geospatial option, or " +
+            "munimXrGeospatial=true in gradle.properties. Continuing without it.")
       } catch (error: UnsupportedConfigurationException) {
         val next = remaining.indexOfFirst { (applies, _) -> applies(config) }
         if (next < 0) throw error
@@ -755,13 +1441,110 @@ class HybridXRView(
     configuredKey = key
     instantPlacementActive = config.instantPlacementMode != Config.InstantPlacementMode.DISABLED
     hdrLightActive = config.lightEstimationMode == Config.LightEstimationMode.ENVIRONMENTAL_HDR
+    geospatialActive = config.geospatialMode == Config.GeospatialMode.ENABLED
+    streetscapeActive = config.streetscapeGeometryMode == Config.StreetscapeGeometryMode.ENABLED
+    semanticsActive = config.semanticMode == Config.SemanticMode.ENABLED
+    cloudAnchorsActive = config.cloudAnchorMode == Config.CloudAnchorMode.ENABLED
+  }
+
+  /** Session paused. `highResolutionCapture` picks the largest CPU image. */
+  private fun applyCameraConfig(activeSession: Session) {
+    // A dataset brings its own camera config.
+    if (playbackPath != null) return
+    val current = activeSession.cameraConfig
+    val default = defaultCameraConfig ?: current.also { defaultCameraConfig = it }
+    val wanted = if (highResolutionCapture == true) {
+      activeSession.getSupportedCameraConfigs(
+        CameraConfigFilter(activeSession).setFacingDirection(default.facingDirection),
+      ).filter { it.cameraId == default.cameraId }.maxWithOrNull(
+        // Otherwise as close to ARCore's default as possible.
+        compareBy(
+          { it.imageSize.width.toLong() * it.imageSize.height },
+          { it.depthSensorUsage == default.depthSensorUsage },
+          { it.fpsRange == default.fpsRange },
+        ),
+      ) ?: default
+    } else {
+      default
+    }
+    if (wanted.imageSize == current.imageSize) return
+    try {
+      activeSession.cameraConfig = wanted
+      // The camera texture's size may have changed with it.
+      textureBoundSession = null
+      displayGeometryDirty = true
+    } catch (error: Throwable) {
+      emitError(error)
+    }
+  }
+
+  private fun torchMode(activeSession: Session, wanted: Boolean): Config.FlashMode {
+    if (!wanted) return Config.FlashMode.OFF
+    if (HybridMunimXr.hasFlash(context, activeSession)) return Config.FlashMode.TORCH
+    onError?.invoke("The active camera has no light that can be turned on.")
+    return Config.FlashMode.OFF
+  }
+
+  /** The light can change while the session runs, without pausing the camera. */
+  private fun applyTorch(key: ConfigKey) {
+    configuredKey = key
+    view.queueEvent {
+      try {
+        val activeSession = session ?: return@queueEvent
+        val config = activeSession.config
+        config.flashMode = torchMode(activeSession, key.torch)
+        activeSession.configure(config)
+      } catch (error: Throwable) {
+        emitError(error)
+      }
+    }
+  }
+
+  private fun configureCloudFeatures(activeSession: Session, config: Config) {
+    if (geospatial == true) {
+      if (activeSession.isGeospatialModeSupported(Config.GeospatialMode.ENABLED)) {
+        config.geospatialMode = Config.GeospatialMode.ENABLED
+      } else {
+        onError?.invoke("This device does not support the ARCore Geospatial API; continuing without geospatial.")
+      }
+    }
+    if (streetscapeGeometry == true) {
+      if (config.geospatialMode == Config.GeospatialMode.ENABLED) {
+        config.streetscapeGeometryMode = Config.StreetscapeGeometryMode.ENABLED
+      } else {
+        onError?.invoke("streetscapeGeometry needs geospatial; continuing without it.")
+      }
+    }
+    if (sceneSemantics == true) {
+      if (activeSession.isSemanticModeSupported(Config.SemanticMode.ENABLED)) {
+        config.semanticMode = Config.SemanticMode.ENABLED
+      } else {
+        onError?.invoke("This device does not support ARCore Scene Semantics; continuing without them.")
+      }
+    }
+    if (cloudAnchors == true) config.cloudAnchorMode = Config.CloudAnchorMode.ENABLED
+  }
+
+  private fun disableGeospatial(config: Config, error: Exception, reason: XRGeospatialReason, message: String) {
+    if (config.geospatialMode == Config.GeospatialMode.DISABLED) throw error
+    config.geospatialMode = Config.GeospatialMode.DISABLED
+    config.streetscapeGeometryMode = Config.StreetscapeGeometryMode.DISABLED
+    onError?.invoke(message)
+    reportGeospatialStatus(
+      XRGeospatialStatus(XRGeospatialState.NOT_AVAILABLE, XRGeospatialAccuracy.UNDETERMINED, reason),
+    )
   }
 
   private fun buildImageDatabase(activeSession: Session, images: List<LoadedImage>): AugmentedImageDatabase {
     val database = AugmentedImageDatabase(activeSession)
     for (image in images) {
       try {
-        database.addImage(image.name, image.bitmap, image.physicalWidthMeters.toFloat())
+        if (estimateImageScale == true) {
+          // Without a width, ARCore estimates the size while tracking.
+          database.addImage(image.name, image.bitmap)
+        } else {
+          database.addImage(image.name, image.bitmap, image.physicalWidthMeters.toFloat())
+        }
       } catch (error: ImageInsufficientQualityException) {
         onError?.invoke("Detection image \"${image.name}\" was skipped: not enough visual features to track.")
       } catch (error: Throwable) {
@@ -779,6 +1562,14 @@ class HybridXRView(
     lightEstimationMode = lightEstimationMode ?: XRLightEstimationMode.AMBIENT_INTENSITY,
     instantPlacement = instantPlacement == true,
     imagesVersion = synchronized(imageLock) { imagesVersion },
+    estimateImageScale = estimateImageScale == true,
+    highResolutionCapture = highResolutionCapture == true,
+    torch = torch == true && mode != XRSessionMode.FACE,
+    autoFocus = autoFocus,
+    geospatial = geospatial == true,
+    streetscapeGeometry = streetscapeGeometry == true,
+    sceneSemantics = sceneSemantics == true,
+    cloudAnchors = cloudAnchors == true,
   )
 
   private fun reconfigureSession() {
@@ -810,6 +1601,8 @@ class HybridXRView(
         bodyModeReported = false
         if (sessionMode != (mode ?: XRSessionMode.WORLD)) {
           // Front/rear camera switches need a new Session with a different feature set.
+          // A dataset belongs to one camera, so playback ends here.
+          playbackPath = null
           closeSession()
           startOnUiThread()
           return@runOnUiQueueThread
@@ -845,6 +1638,18 @@ class HybridXRView(
     removedImages.clear()
     faceIds.clear()
     removedFaces.clear()
+    streetscapeIds.clear()
+    removedStreetscapes.clear()
+    trackedRaycasts.clear()
+    cancelPendingTasks()
+    lastGeospatialCheck = 0.0
+    lastGeospatialStatus = null
+    geospatialActive = false
+    streetscapeActive = false
+    semanticsActive = false
+    cloudAnchorsActive = false
+    defaultCameraConfig = null
+    playbackFinished = false
     updateThrottle.clear()
     lastHitTestTime = 0.0
     // Earlier hits belong to the closed session: tell JS they are gone.
@@ -1032,6 +1837,10 @@ class HybridXRView(
         val tracked = face.trackingState == TrackingState.TRACKING && face !in removedFaces
         return if (tracked) face.centerPose else null
       }
+      id.startsWith("streetscape-") -> streetscapeIds.entries.firstOrNull { it.value == id }?.key?.let { geometry ->
+        val tracked = geometry.trackingState == TrackingState.TRACKING && geometry !in removedStreetscapes
+        return if (tracked) geometry.meshPose else null
+      }
       else -> anchors[id]?.let { anchor ->
         return if (anchor.trackingState == TrackingState.TRACKING) anchor.pose else null
       }
@@ -1043,6 +1852,7 @@ class HybridXRView(
     id.startsWith("image-") -> imageIds.containsValue(id)
     id.startsWith("plane-") -> planeIds.containsValue(id)
     id.startsWith("face-") -> faceIds.containsValue(id)
+    id.startsWith("streetscape-") -> streetscapeIds.containsValue(id)
     else -> anchors.containsKey(id)
   }
 
@@ -1404,6 +2214,11 @@ class HybridXRView(
         image.trackingMethod == AugmentedImage.TrackingMethod.FULL_TRACKING,
       pose = xrPose(image.centerPose),
       extent = XRVector3(image.extentX.toDouble(), 0.0, image.extentZ.toDouble()),
+      trackingMethod = when (image.trackingMethod) {
+        AugmentedImage.TrackingMethod.FULL_TRACKING -> XRImageTrackingMethod.FULL
+        AugmentedImage.TrackingMethod.LAST_KNOWN_POSE -> XRImageTrackingMethod.LAST_KNOWN_POSE
+        else -> XRImageTrackingMethod.NOT_TRACKING
+      },
     )
   }
 
@@ -1414,6 +2229,12 @@ class HybridXRView(
       pose = xrPose(face.centerPose),
       vertexCount = (face.meshVertices.limit() / 3).toDouble(),
       blendShapes = emptyArray(),
+      leftEyePose = null,
+      rightEyePose = null,
+      lookAtPoint = null,
+      noseTipPose = xrPose(face.getRegionPose(AugmentedFace.RegionType.NOSE_TIP)),
+      foreheadLeftPose = xrPose(face.getRegionPose(AugmentedFace.RegionType.FOREHEAD_LEFT)),
+      foreheadRightPose = xrPose(face.getRegionPose(AugmentedFace.RegionType.FOREHEAD_RIGHT)),
     )
   }
 
@@ -1517,7 +2338,31 @@ class HybridXRView(
     val lightEstimationMode: XRLightEstimationMode,
     val instantPlacement: Boolean,
     val imagesVersion: Int,
+    val estimateImageScale: Boolean,
+    val highResolutionCapture: Boolean,
+    val torch: Boolean,
+    val autoFocus: Boolean?,
+    val geospatial: Boolean,
+    val streetscapeGeometry: Boolean,
+    val sceneSemantics: Boolean,
+    val cloudAnchors: Boolean,
   )
+
+  /** A ray in world space and the anchor that holds its current hit. GL thread. */
+  private class TrackedRaycast(val origin: FloatArray, val direction: FloatArray) {
+    var anchor: Anchor? = null
+    var type: XRHitType? = null
+    var planeId: String? = null
+    var lastCast = 0.0
+    var snapshot = HitSnapshot.NOT_FOUND
+
+    fun release() {
+      anchor?.detach()
+      anchor = null
+      type = null
+      planeId = null
+    }
+  }
 
   private data class ImageSpec(val name: String, val uri: String, val physicalWidthMeters: Double)
 
@@ -1564,6 +2409,7 @@ class HybridXRView(
     private const val DEFAULT_TRACKABLE_UPDATE_HZ = 10.0
     private const val RESUME_SETTLE_MS = 1000L
     private const val INSTANT_PLACEMENT_DISTANCE_METERS = 1.0f
+    private const val TRACKED_RAYCAST_INTERVAL_SECONDS = 0.5
     private const val MODEL_NEAR_METERS = 0.01f
     private const val MODEL_FAR_METERS = 100f
     private const val FRAME_NOT_READY = "No XR frame is available yet. Start the view and wait for onReady."

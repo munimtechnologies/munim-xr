@@ -58,6 +58,7 @@ namespace margelo::nitro::munimxr {
     bool isSupported() override;
     std::shared_ptr<Promise<XRAvailability>> checkAvailability(XRFeature feature) override;
     std::shared_ptr<Promise<bool>> requestInstall() override;
+    std::shared_ptr<Promise<XRGeospatialAvailability>> checkGeospatialAvailability(double latitude, double longitude) override;
 
   private:
     jni::global_ref<JHybridMunimXrSpec::JavaPart> _javaPart;

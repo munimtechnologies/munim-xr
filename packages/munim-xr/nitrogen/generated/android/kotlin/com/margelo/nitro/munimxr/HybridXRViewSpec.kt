@@ -11,6 +11,7 @@ import androidx.annotation.Keep
 import com.facebook.jni.HybridData
 import com.facebook.proguard.annotations.DoNotStrip
 import dalvik.annotation.optimization.FastNative
+import com.margelo.nitro.core.ArrayBuffer
 import com.margelo.nitro.core.Promise
 import com.margelo.nitro.core.HybridObject
 import com.margelo.nitro.views.HybridView
@@ -111,6 +112,84 @@ abstract class HybridXRViewSpec: HybridView() {
   @set:DoNotStrip
   @set:Keep
   abstract var instantPlacement: Boolean?
+  
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var maximumTrackedImages: Double?
+  
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var estimateImageScale: Boolean?
+  
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var detectionObjects: Array<XRDetectionObject>?
+  
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var trackingObjects: Array<XRDetectionObject>?
+  
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var coachingOverlay: XRCoachingGoal?
+  
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var highResolutionCapture: Boolean?
+  
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var torch: Boolean?
+  
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var autoFocus: Boolean?
+  
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var geospatial: Boolean?
+  
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var streetscapeGeometry: Boolean?
+  
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var sceneSemantics: Boolean?
+  
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var cloudAnchors: Boolean?
+  
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var collaboration: Boolean?
   
   abstract var onReady: (() -> Unit)?
   
@@ -378,6 +457,216 @@ abstract class HybridXRViewSpec: HybridView() {
       onHitTestResult = value?.let { it }
     }
   
+  abstract var onObjectAnchorAdded: ((anchor: XRObjectAnchor) -> Unit)?
+  
+  private var onObjectAnchorAdded_cxx: Func_void_XRObjectAnchor?
+    @Keep
+    @DoNotStrip
+    get() {
+      return onObjectAnchorAdded?.let { Func_void_XRObjectAnchor_java(it) }
+    }
+    @Keep
+    @DoNotStrip
+    set(value) {
+      onObjectAnchorAdded = value?.let { it }
+    }
+  
+  abstract var onObjectAnchorUpdated: ((anchor: XRObjectAnchor) -> Unit)?
+  
+  private var onObjectAnchorUpdated_cxx: Func_void_XRObjectAnchor?
+    @Keep
+    @DoNotStrip
+    get() {
+      return onObjectAnchorUpdated?.let { Func_void_XRObjectAnchor_java(it) }
+    }
+    @Keep
+    @DoNotStrip
+    set(value) {
+      onObjectAnchorUpdated = value?.let { it }
+    }
+  
+  abstract var onObjectAnchorRemoved: ((anchorId: String) -> Unit)?
+  
+  private var onObjectAnchorRemoved_cxx: Func_void_std__string?
+    @Keep
+    @DoNotStrip
+    get() {
+      return onObjectAnchorRemoved?.let { Func_void_std__string_java(it) }
+    }
+    @Keep
+    @DoNotStrip
+    set(value) {
+      onObjectAnchorRemoved = value?.let { it }
+    }
+  
+  abstract var onCoachingOverlayChange: ((active: Boolean) -> Unit)?
+  
+  private var onCoachingOverlayChange_cxx: Func_void_bool?
+    @Keep
+    @DoNotStrip
+    get() {
+      return onCoachingOverlayChange?.let { Func_void_bool_java(it) }
+    }
+    @Keep
+    @DoNotStrip
+    set(value) {
+      onCoachingOverlayChange = value?.let { it }
+    }
+  
+  abstract var onTrackedRaycastUpdate: ((raycastId: String, hits: Array<XRHitResult>) -> Unit)?
+  
+  private var onTrackedRaycastUpdate_cxx: Func_void_std__string_std__vector_XRHitResult_?
+    @Keep
+    @DoNotStrip
+    get() {
+      return onTrackedRaycastUpdate?.let { Func_void_std__string_std__vector_XRHitResult__java(it) }
+    }
+    @Keep
+    @DoNotStrip
+    set(value) {
+      onTrackedRaycastUpdate = value?.let { it }
+    }
+  
+  abstract var onGeospatialStatusChange: ((status: XRGeospatialStatus) -> Unit)?
+  
+  private var onGeospatialStatusChange_cxx: Func_void_XRGeospatialStatus?
+    @Keep
+    @DoNotStrip
+    get() {
+      return onGeospatialStatusChange?.let { Func_void_XRGeospatialStatus_java(it) }
+    }
+    @Keep
+    @DoNotStrip
+    set(value) {
+      onGeospatialStatusChange = value?.let { it }
+    }
+  
+  abstract var onStreetscapeGeometryAdded: ((geometry: XRStreetscapeGeometry) -> Unit)?
+  
+  private var onStreetscapeGeometryAdded_cxx: Func_void_XRStreetscapeGeometry?
+    @Keep
+    @DoNotStrip
+    get() {
+      return onStreetscapeGeometryAdded?.let { Func_void_XRStreetscapeGeometry_java(it) }
+    }
+    @Keep
+    @DoNotStrip
+    set(value) {
+      onStreetscapeGeometryAdded = value?.let { it }
+    }
+  
+  abstract var onStreetscapeGeometryUpdated: ((geometry: XRStreetscapeGeometry) -> Unit)?
+  
+  private var onStreetscapeGeometryUpdated_cxx: Func_void_XRStreetscapeGeometry?
+    @Keep
+    @DoNotStrip
+    get() {
+      return onStreetscapeGeometryUpdated?.let { Func_void_XRStreetscapeGeometry_java(it) }
+    }
+    @Keep
+    @DoNotStrip
+    set(value) {
+      onStreetscapeGeometryUpdated = value?.let { it }
+    }
+  
+  abstract var onStreetscapeGeometryRemoved: ((geometryId: String) -> Unit)?
+  
+  private var onStreetscapeGeometryRemoved_cxx: Func_void_std__string?
+    @Keep
+    @DoNotStrip
+    get() {
+      return onStreetscapeGeometryRemoved?.let { Func_void_std__string_java(it) }
+    }
+    @Keep
+    @DoNotStrip
+    set(value) {
+      onStreetscapeGeometryRemoved = value?.let { it }
+    }
+  
+  abstract var onCollaborationData: ((data: ArrayBuffer, critical: Boolean) -> Unit)?
+  
+  private var onCollaborationData_cxx: Func_void_std__shared_ptr_ArrayBuffer__bool?
+    @Keep
+    @DoNotStrip
+    get() {
+      return onCollaborationData?.let { Func_void_std__shared_ptr_ArrayBuffer__bool_java(it) }
+    }
+    @Keep
+    @DoNotStrip
+    set(value) {
+      onCollaborationData = value?.let { it }
+    }
+  
+  abstract var onParticipantAdded: ((participant: XRAnchor) -> Unit)?
+  
+  private var onParticipantAdded_cxx: Func_void_XRAnchor?
+    @Keep
+    @DoNotStrip
+    get() {
+      return onParticipantAdded?.let { Func_void_XRAnchor_java(it) }
+    }
+    @Keep
+    @DoNotStrip
+    set(value) {
+      onParticipantAdded = value?.let { it }
+    }
+  
+  abstract var onParticipantUpdated: ((participant: XRAnchor) -> Unit)?
+  
+  private var onParticipantUpdated_cxx: Func_void_XRAnchor?
+    @Keep
+    @DoNotStrip
+    get() {
+      return onParticipantUpdated?.let { Func_void_XRAnchor_java(it) }
+    }
+    @Keep
+    @DoNotStrip
+    set(value) {
+      onParticipantUpdated = value?.let { it }
+    }
+  
+  abstract var onParticipantRemoved: ((participantId: String) -> Unit)?
+  
+  private var onParticipantRemoved_cxx: Func_void_std__string?
+    @Keep
+    @DoNotStrip
+    get() {
+      return onParticipantRemoved?.let { Func_void_std__string_java(it) }
+    }
+    @Keep
+    @DoNotStrip
+    set(value) {
+      onParticipantRemoved = value?.let { it }
+    }
+  
+  abstract var onRemoteAnchorAdded: ((anchor: XRAnchor) -> Unit)?
+  
+  private var onRemoteAnchorAdded_cxx: Func_void_XRAnchor?
+    @Keep
+    @DoNotStrip
+    get() {
+      return onRemoteAnchorAdded?.let { Func_void_XRAnchor_java(it) }
+    }
+    @Keep
+    @DoNotStrip
+    set(value) {
+      onRemoteAnchorAdded = value?.let { it }
+    }
+  
+  abstract var onSessionPlaybackFinished: (() -> Unit)?
+  
+  private var onSessionPlaybackFinished_cxx: Func_void?
+    @Keep
+    @DoNotStrip
+    get() {
+      return onSessionPlaybackFinished?.let { Func_void_java(it) }
+    }
+    @Keep
+    @DoNotStrip
+    set(value) {
+      onSessionPlaybackFinished = value?.let { it }
+    }
+  
   abstract var onError: ((message: String) -> Unit)?
   
   private var onError_cxx: Func_void_std__string?
@@ -464,6 +753,78 @@ abstract class HybridXRViewSpec: HybridView() {
   @DoNotStrip
   @Keep
   abstract fun setModelTransform(modelId: String, pose: XRPose, scale: Double?): Unit
+  
+  @DoNotStrip
+  @Keep
+  abstract fun startTrackedRaycast(normalizedX: Double, normalizedY: Double): Promise<String>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun stopTrackedRaycast(raycastId: String): Unit
+  
+  @DoNotStrip
+  @Keep
+  abstract fun captureHighResolutionFrame(): Promise<XRCapturedFrame>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun getMeshGeometry(id: String): Promise<XRMeshGeometry>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun getPointCloud(): Promise<XRPointCloud>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun getGeospatialPose(): Promise<XRGeospatialPose>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun createGeospatialAnchor(options: XRGeospatialAnchorOptions): Promise<XRAnchor>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun getSemanticImage(): Promise<XRSemanticImage>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun getCloudAnchorQuality(pose: XRPose): Promise<XRCloudAnchorQuality>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun hostCloudAnchor(anchorId: String, ttlDays: Double): Promise<String>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun resolveCloudAnchor(cloudAnchorId: String): Promise<XRAnchor>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun startVideoRecording(): Promise<Unit>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun stopVideoRecording(): Promise<XRVideoRecording>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun startSessionRecording(): Promise<Unit>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun stopSessionRecording(): Promise<String>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun startSessionPlayback(path: String): Promise<Unit>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun stopSessionPlayback(): Promise<Unit>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun updateCollaborationData(data: ArrayBuffer): Unit
 
   // Default implementation of `HybridObject.toString()`
   override fun toString(): String {

@@ -15,6 +15,7 @@
     "android/build.gradle",
     "android/gradle.properties",
     "android/fix-prefab.gradle",
+    "android/consumer-rules.pro",
     "android/CMakeLists.txt",
     "android/src",
     "cpp",

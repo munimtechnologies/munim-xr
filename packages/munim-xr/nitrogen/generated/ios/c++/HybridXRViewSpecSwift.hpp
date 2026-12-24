@@ -26,6 +26,10 @@ namespace margelo::nitro::munimxr { struct XRDetectionImage; }
 namespace margelo::nitro::munimxr { enum class XRSceneReconstruction; }
 // Forward declaration of `XRContinuousHitTest` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRContinuousHitTest; }
+// Forward declaration of `XRDetectionObject` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRDetectionObject; }
+// Forward declaration of `XRCoachingGoal` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRCoachingGoal; }
 // Forward declaration of `XRFrame` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRFrame; }
 // Forward declaration of `XRTrackingState` to properly resolve imports.
@@ -46,6 +50,8 @@ namespace margelo::nitro::munimxr { enum class XRPlaneAlignment; }
 namespace margelo::nitro::munimxr { enum class XRPlaneClassification; }
 // Forward declaration of `XRImageAnchor` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRImageAnchor; }
+// Forward declaration of `XRImageTrackingMethod` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRImageTrackingMethod; }
 // Forward declaration of `XRMeshAnchor` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRMeshAnchor; }
 // Forward declaration of `XRMeshClassificationCount` to properly resolve imports.
@@ -64,6 +70,24 @@ namespace margelo::nitro::munimxr { struct XRBodyJoint; }
 namespace margelo::nitro::munimxr { struct XRHitResult; }
 // Forward declaration of `XRHitType` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRHitType; }
+// Forward declaration of `XRObjectAnchor` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRObjectAnchor; }
+// Forward declaration of `XRGeospatialStatus` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRGeospatialStatus; }
+// Forward declaration of `XRGeospatialState` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRGeospatialState; }
+// Forward declaration of `XRGeospatialAccuracy` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRGeospatialAccuracy; }
+// Forward declaration of `XRGeospatialReason` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRGeospatialReason; }
+// Forward declaration of `XRStreetscapeGeometry` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRStreetscapeGeometry; }
+// Forward declaration of `XRStreetscapeGeometryType` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRStreetscapeGeometryType; }
+// Forward declaration of `XRStreetscapeGeometryQuality` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRStreetscapeGeometryQuality; }
+// Forward declaration of `ArrayBufferHolder` to properly resolve imports.
+namespace NitroModules { class ArrayBufferHolder; }
 // Forward declaration of `XRAnchor` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRAnchor; }
 // Forward declaration of `XRCamera` to properly resolve imports.
@@ -76,14 +100,34 @@ namespace margelo::nitro::munimxr { struct XRCameraIntrinsics; }
 namespace margelo::nitro::munimxr { enum class XRWorldMappingStatus; }
 // Forward declaration of `XRCameraImage` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRCameraImage; }
-// Forward declaration of `ArrayBufferHolder` to properly resolve imports.
-namespace NitroModules { class ArrayBufferHolder; }
 // Forward declaration of `XRDepthFrame` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRDepthFrame; }
 // Forward declaration of `XRDepthFormat` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRDepthFormat; }
 // Forward declaration of `XRModelOptions` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRModelOptions; }
+// Forward declaration of `XRCapturedFrame` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRCapturedFrame; }
+// Forward declaration of `XRMeshGeometry` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRMeshGeometry; }
+// Forward declaration of `XRPointCloud` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRPointCloud; }
+// Forward declaration of `XRGeospatialPose` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRGeospatialPose; }
+// Forward declaration of `XRGeospatialAnchorOptions` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRGeospatialAnchorOptions; }
+// Forward declaration of `XRAltitudeMode` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRAltitudeMode; }
+// Forward declaration of `XRSemanticImage` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRSemanticImage; }
+// Forward declaration of `XRSemanticFraction` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRSemanticFraction; }
+// Forward declaration of `XRSemanticLabel` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRSemanticLabel; }
+// Forward declaration of `XRCloudAnchorQuality` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRCloudAnchorQuality; }
+// Forward declaration of `XRVideoRecording` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRVideoRecording; }
 
 #include "XRPlaneDetection.hpp"
 #include "XRSessionMode.hpp"
@@ -95,6 +139,8 @@ namespace margelo::nitro::munimxr { struct XRModelOptions; }
 #include <string>
 #include "XRSceneReconstruction.hpp"
 #include "XRContinuousHitTest.hpp"
+#include "XRDetectionObject.hpp"
+#include "XRCoachingGoal.hpp"
 #include <functional>
 #include "XRFrame.hpp"
 #include "XRTrackingState.hpp"
@@ -106,6 +152,7 @@ namespace margelo::nitro::munimxr { struct XRModelOptions; }
 #include "XRPlaneAlignment.hpp"
 #include "XRPlaneClassification.hpp"
 #include "XRImageAnchor.hpp"
+#include "XRImageTrackingMethod.hpp"
 #include "XRMeshAnchor.hpp"
 #include "XRMeshClassificationCount.hpp"
 #include "XRMeshClassification.hpp"
@@ -115,18 +162,37 @@ namespace margelo::nitro::munimxr { struct XRModelOptions; }
 #include "XRBodyJoint.hpp"
 #include "XRHitResult.hpp"
 #include "XRHitType.hpp"
-#include <NitroModules/Promise.hpp>
+#include "XRObjectAnchor.hpp"
+#include "XRGeospatialStatus.hpp"
+#include "XRGeospatialState.hpp"
+#include "XRGeospatialAccuracy.hpp"
+#include "XRGeospatialReason.hpp"
+#include "XRStreetscapeGeometry.hpp"
+#include "XRStreetscapeGeometryType.hpp"
+#include "XRStreetscapeGeometryQuality.hpp"
+#include <NitroModules/ArrayBuffer.hpp>
+#include <NitroModules/ArrayBufferHolder.hpp>
 #include "XRAnchor.hpp"
+#include <NitroModules/Promise.hpp>
 #include "XRCamera.hpp"
 #include "XRTrackingStateReason.hpp"
 #include "XRCameraIntrinsics.hpp"
 #include "XRWorldMappingStatus.hpp"
 #include "XRCameraImage.hpp"
-#include <NitroModules/ArrayBuffer.hpp>
-#include <NitroModules/ArrayBufferHolder.hpp>
 #include "XRDepthFrame.hpp"
 #include "XRDepthFormat.hpp"
 #include "XRModelOptions.hpp"
+#include "XRCapturedFrame.hpp"
+#include "XRMeshGeometry.hpp"
+#include "XRPointCloud.hpp"
+#include "XRGeospatialPose.hpp"
+#include "XRGeospatialAnchorOptions.hpp"
+#include "XRAltitudeMode.hpp"
+#include "XRSemanticImage.hpp"
+#include "XRSemanticFraction.hpp"
+#include "XRSemanticLabel.hpp"
+#include "XRCloudAnchorQuality.hpp"
+#include "XRVideoRecording.hpp"
 
 #include "NitroMunimXr-Swift-Cxx-Umbrella.hpp"
 
@@ -269,6 +335,97 @@ namespace margelo::nitro::munimxr {
     inline void setInstantPlacement(std::optional<bool> instantPlacement) noexcept override {
       _swiftPart.setInstantPlacement(instantPlacement);
     }
+    inline std::optional<double> getMaximumTrackedImages() noexcept override {
+      auto __result = _swiftPart.getMaximumTrackedImages();
+      return __result;
+    }
+    inline void setMaximumTrackedImages(std::optional<double> maximumTrackedImages) noexcept override {
+      _swiftPart.setMaximumTrackedImages(maximumTrackedImages);
+    }
+    inline std::optional<bool> getEstimateImageScale() noexcept override {
+      auto __result = _swiftPart.getEstimateImageScale();
+      return __result;
+    }
+    inline void setEstimateImageScale(std::optional<bool> estimateImageScale) noexcept override {
+      _swiftPart.setEstimateImageScale(estimateImageScale);
+    }
+    inline std::optional<std::vector<XRDetectionObject>> getDetectionObjects() noexcept override {
+      auto __result = _swiftPart.getDetectionObjects();
+      return __result;
+    }
+    inline void setDetectionObjects(const std::optional<std::vector<XRDetectionObject>>& detectionObjects) noexcept override {
+      _swiftPart.setDetectionObjects(detectionObjects);
+    }
+    inline std::optional<std::vector<XRDetectionObject>> getTrackingObjects() noexcept override {
+      auto __result = _swiftPart.getTrackingObjects();
+      return __result;
+    }
+    inline void setTrackingObjects(const std::optional<std::vector<XRDetectionObject>>& trackingObjects) noexcept override {
+      _swiftPart.setTrackingObjects(trackingObjects);
+    }
+    inline std::optional<XRCoachingGoal> getCoachingOverlay() noexcept override {
+      auto __result = _swiftPart.getCoachingOverlay();
+      return __result;
+    }
+    inline void setCoachingOverlay(std::optional<XRCoachingGoal> coachingOverlay) noexcept override {
+      _swiftPart.setCoachingOverlay(coachingOverlay);
+    }
+    inline std::optional<bool> getHighResolutionCapture() noexcept override {
+      auto __result = _swiftPart.getHighResolutionCapture();
+      return __result;
+    }
+    inline void setHighResolutionCapture(std::optional<bool> highResolutionCapture) noexcept override {
+      _swiftPart.setHighResolutionCapture(highResolutionCapture);
+    }
+    inline std::optional<bool> getTorch() noexcept override {
+      auto __result = _swiftPart.getTorch();
+      return __result;
+    }
+    inline void setTorch(std::optional<bool> torch) noexcept override {
+      _swiftPart.setTorch(torch);
+    }
+    inline std::optional<bool> getAutoFocus() noexcept override {
+      auto __result = _swiftPart.getAutoFocus();
+      return __result;
+    }
+    inline void setAutoFocus(std::optional<bool> autoFocus) noexcept override {
+      _swiftPart.setAutoFocus(autoFocus);
+    }
+    inline std::optional<bool> getGeospatial() noexcept override {
+      auto __result = _swiftPart.getGeospatial();
+      return __result;
+    }
+    inline void setGeospatial(std::optional<bool> geospatial) noexcept override {
+      _swiftPart.setGeospatial(geospatial);
+    }
+    inline std::optional<bool> getStreetscapeGeometry() noexcept override {
+      auto __result = _swiftPart.getStreetscapeGeometry();
+      return __result;
+    }
+    inline void setStreetscapeGeometry(std::optional<bool> streetscapeGeometry) noexcept override {
+      _swiftPart.setStreetscapeGeometry(streetscapeGeometry);
+    }
+    inline std::optional<bool> getSceneSemantics() noexcept override {
+      auto __result = _swiftPart.getSceneSemantics();
+      return __result;
+    }
+    inline void setSceneSemantics(std::optional<bool> sceneSemantics) noexcept override {
+      _swiftPart.setSceneSemantics(sceneSemantics);
+    }
+    inline std::optional<bool> getCloudAnchors() noexcept override {
+      auto __result = _swiftPart.getCloudAnchors();
+      return __result;
+    }
+    inline void setCloudAnchors(std::optional<bool> cloudAnchors) noexcept override {
+      _swiftPart.setCloudAnchors(cloudAnchors);
+    }
+    inline std::optional<bool> getCollaboration() noexcept override {
+      auto __result = _swiftPart.getCollaboration();
+      return __result;
+    }
+    inline void setCollaboration(std::optional<bool> collaboration) noexcept override {
+      _swiftPart.setCollaboration(collaboration);
+    }
     inline std::optional<std::function<void()>> getOnReady() noexcept override {
       auto __result = _swiftPart.getOnReady();
       return __result;
@@ -401,6 +558,111 @@ namespace margelo::nitro::munimxr {
     }
     inline void setOnHitTestResult(const std::optional<std::function<void(const std::vector<XRHitResult>& /* hits */)>>& onHitTestResult) noexcept override {
       _swiftPart.setOnHitTestResult(onHitTestResult);
+    }
+    inline std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>> getOnObjectAnchorAdded() noexcept override {
+      auto __result = _swiftPart.getOnObjectAnchorAdded();
+      return __result;
+    }
+    inline void setOnObjectAnchorAdded(const std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>>& onObjectAnchorAdded) noexcept override {
+      _swiftPart.setOnObjectAnchorAdded(onObjectAnchorAdded);
+    }
+    inline std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>> getOnObjectAnchorUpdated() noexcept override {
+      auto __result = _swiftPart.getOnObjectAnchorUpdated();
+      return __result;
+    }
+    inline void setOnObjectAnchorUpdated(const std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>>& onObjectAnchorUpdated) noexcept override {
+      _swiftPart.setOnObjectAnchorUpdated(onObjectAnchorUpdated);
+    }
+    inline std::optional<std::function<void(const std::string& /* anchorId */)>> getOnObjectAnchorRemoved() noexcept override {
+      auto __result = _swiftPart.getOnObjectAnchorRemoved();
+      return __result;
+    }
+    inline void setOnObjectAnchorRemoved(const std::optional<std::function<void(const std::string& /* anchorId */)>>& onObjectAnchorRemoved) noexcept override {
+      _swiftPart.setOnObjectAnchorRemoved(onObjectAnchorRemoved);
+    }
+    inline std::optional<std::function<void(bool /* active */)>> getOnCoachingOverlayChange() noexcept override {
+      auto __result = _swiftPart.getOnCoachingOverlayChange();
+      return __result;
+    }
+    inline void setOnCoachingOverlayChange(const std::optional<std::function<void(bool /* active */)>>& onCoachingOverlayChange) noexcept override {
+      _swiftPart.setOnCoachingOverlayChange(onCoachingOverlayChange);
+    }
+    inline std::optional<std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>> getOnTrackedRaycastUpdate() noexcept override {
+      auto __result = _swiftPart.getOnTrackedRaycastUpdate();
+      return __result;
+    }
+    inline void setOnTrackedRaycastUpdate(const std::optional<std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>>& onTrackedRaycastUpdate) noexcept override {
+      _swiftPart.setOnTrackedRaycastUpdate(onTrackedRaycastUpdate);
+    }
+    inline std::optional<std::function<void(const XRGeospatialStatus& /* status */)>> getOnGeospatialStatusChange() noexcept override {
+      auto __result = _swiftPart.getOnGeospatialStatusChange();
+      return __result;
+    }
+    inline void setOnGeospatialStatusChange(const std::optional<std::function<void(const XRGeospatialStatus& /* status */)>>& onGeospatialStatusChange) noexcept override {
+      _swiftPart.setOnGeospatialStatusChange(onGeospatialStatusChange);
+    }
+    inline std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>> getOnStreetscapeGeometryAdded() noexcept override {
+      auto __result = _swiftPart.getOnStreetscapeGeometryAdded();
+      return __result;
+    }
+    inline void setOnStreetscapeGeometryAdded(const std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>>& onStreetscapeGeometryAdded) noexcept override {
+      _swiftPart.setOnStreetscapeGeometryAdded(onStreetscapeGeometryAdded);
+    }
+    inline std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>> getOnStreetscapeGeometryUpdated() noexcept override {
+      auto __result = _swiftPart.getOnStreetscapeGeometryUpdated();
+      return __result;
+    }
+    inline void setOnStreetscapeGeometryUpdated(const std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>>& onStreetscapeGeometryUpdated) noexcept override {
+      _swiftPart.setOnStreetscapeGeometryUpdated(onStreetscapeGeometryUpdated);
+    }
+    inline std::optional<std::function<void(const std::string& /* geometryId */)>> getOnStreetscapeGeometryRemoved() noexcept override {
+      auto __result = _swiftPart.getOnStreetscapeGeometryRemoved();
+      return __result;
+    }
+    inline void setOnStreetscapeGeometryRemoved(const std::optional<std::function<void(const std::string& /* geometryId */)>>& onStreetscapeGeometryRemoved) noexcept override {
+      _swiftPart.setOnStreetscapeGeometryRemoved(onStreetscapeGeometryRemoved);
+    }
+    inline std::optional<std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>> getOnCollaborationData() noexcept override {
+      auto __result = _swiftPart.getOnCollaborationData();
+      return __result;
+    }
+    inline void setOnCollaborationData(const std::optional<std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>>& onCollaborationData) noexcept override {
+      _swiftPart.setOnCollaborationData(onCollaborationData);
+    }
+    inline std::optional<std::function<void(const XRAnchor& /* participant */)>> getOnParticipantAdded() noexcept override {
+      auto __result = _swiftPart.getOnParticipantAdded();
+      return __result;
+    }
+    inline void setOnParticipantAdded(const std::optional<std::function<void(const XRAnchor& /* participant */)>>& onParticipantAdded) noexcept override {
+      _swiftPart.setOnParticipantAdded(onParticipantAdded);
+    }
+    inline std::optional<std::function<void(const XRAnchor& /* participant */)>> getOnParticipantUpdated() noexcept override {
+      auto __result = _swiftPart.getOnParticipantUpdated();
+      return __result;
+    }
+    inline void setOnParticipantUpdated(const std::optional<std::function<void(const XRAnchor& /* participant */)>>& onParticipantUpdated) noexcept override {
+      _swiftPart.setOnParticipantUpdated(onParticipantUpdated);
+    }
+    inline std::optional<std::function<void(const std::string& /* participantId */)>> getOnParticipantRemoved() noexcept override {
+      auto __result = _swiftPart.getOnParticipantRemoved();
+      return __result;
+    }
+    inline void setOnParticipantRemoved(const std::optional<std::function<void(const std::string& /* participantId */)>>& onParticipantRemoved) noexcept override {
+      _swiftPart.setOnParticipantRemoved(onParticipantRemoved);
+    }
+    inline std::optional<std::function<void(const XRAnchor& /* anchor */)>> getOnRemoteAnchorAdded() noexcept override {
+      auto __result = _swiftPart.getOnRemoteAnchorAdded();
+      return __result;
+    }
+    inline void setOnRemoteAnchorAdded(const std::optional<std::function<void(const XRAnchor& /* anchor */)>>& onRemoteAnchorAdded) noexcept override {
+      _swiftPart.setOnRemoteAnchorAdded(onRemoteAnchorAdded);
+    }
+    inline std::optional<std::function<void()>> getOnSessionPlaybackFinished() noexcept override {
+      auto __result = _swiftPart.getOnSessionPlaybackFinished();
+      return __result;
+    }
+    inline void setOnSessionPlaybackFinished(const std::optional<std::function<void()>>& onSessionPlaybackFinished) noexcept override {
+      _swiftPart.setOnSessionPlaybackFinished(onSessionPlaybackFinished);
     }
     inline std::optional<std::function<void(const std::string& /* message */)>> getOnError() noexcept override {
       auto __result = _swiftPart.getOnError();
@@ -544,6 +806,146 @@ namespace margelo::nitro::munimxr {
     }
     inline void setModelTransform(const std::string& modelId, const XRPose& pose, std::optional<double> scale) override {
       auto __result = _swiftPart.setModelTransform(modelId, std::forward<decltype(pose)>(pose), scale);
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+    }
+    inline std::shared_ptr<Promise<std::string>> startTrackedRaycast(double normalizedX, double normalizedY) override {
+      auto __result = _swiftPart.startTrackedRaycast(std::forward<decltype(normalizedX)>(normalizedX), std::forward<decltype(normalizedY)>(normalizedY));
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline void stopTrackedRaycast(const std::string& raycastId) override {
+      auto __result = _swiftPart.stopTrackedRaycast(raycastId);
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+    }
+    inline std::shared_ptr<Promise<XRCapturedFrame>> captureHighResolutionFrame() override {
+      auto __result = _swiftPart.captureHighResolutionFrame();
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::shared_ptr<Promise<XRMeshGeometry>> getMeshGeometry(const std::string& id) override {
+      auto __result = _swiftPart.getMeshGeometry(id);
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::shared_ptr<Promise<XRPointCloud>> getPointCloud() override {
+      auto __result = _swiftPart.getPointCloud();
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::shared_ptr<Promise<XRGeospatialPose>> getGeospatialPose() override {
+      auto __result = _swiftPart.getGeospatialPose();
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::shared_ptr<Promise<XRAnchor>> createGeospatialAnchor(const XRGeospatialAnchorOptions& options) override {
+      auto __result = _swiftPart.createGeospatialAnchor(std::forward<decltype(options)>(options));
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::shared_ptr<Promise<XRSemanticImage>> getSemanticImage() override {
+      auto __result = _swiftPart.getSemanticImage();
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::shared_ptr<Promise<XRCloudAnchorQuality>> getCloudAnchorQuality(const XRPose& pose) override {
+      auto __result = _swiftPart.getCloudAnchorQuality(std::forward<decltype(pose)>(pose));
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::shared_ptr<Promise<std::string>> hostCloudAnchor(const std::string& anchorId, double ttlDays) override {
+      auto __result = _swiftPart.hostCloudAnchor(anchorId, std::forward<decltype(ttlDays)>(ttlDays));
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::shared_ptr<Promise<XRAnchor>> resolveCloudAnchor(const std::string& cloudAnchorId) override {
+      auto __result = _swiftPart.resolveCloudAnchor(cloudAnchorId);
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::shared_ptr<Promise<void>> startVideoRecording() override {
+      auto __result = _swiftPart.startVideoRecording();
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::shared_ptr<Promise<XRVideoRecording>> stopVideoRecording() override {
+      auto __result = _swiftPart.stopVideoRecording();
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::shared_ptr<Promise<void>> startSessionRecording() override {
+      auto __result = _swiftPart.startSessionRecording();
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::shared_ptr<Promise<std::string>> stopSessionRecording() override {
+      auto __result = _swiftPart.stopSessionRecording();
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::shared_ptr<Promise<void>> startSessionPlayback(const std::string& path) override {
+      auto __result = _swiftPart.startSessionPlayback(path);
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::shared_ptr<Promise<void>> stopSessionPlayback() override {
+      auto __result = _swiftPart.stopSessionPlayback();
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline void updateCollaborationData(const std::shared_ptr<ArrayBuffer>& data) override {
+      auto __result = _swiftPart.updateCollaborationData(ArrayBufferHolder(data));
       if (__result.hasError()) [[unlikely]] {
         std::rethrow_exception(__result.error());
       }

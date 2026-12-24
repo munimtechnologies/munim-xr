@@ -39,6 +39,14 @@ namespace margelo::nitro::munimxr::bridge::swift {
     };
   }
   
+  // pragma MARK: std::function<void(XRGeospatialAvailability /* result */)>
+  Func_void_XRGeospatialAvailability create_Func_void_XRGeospatialAvailability(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMunimXr::Func_void_XRGeospatialAvailability::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](XRGeospatialAvailability result) mutable -> void {
+      swiftClosure.call(static_cast<int>(result));
+    };
+  }
+  
   // pragma MARK: std::shared_ptr<HybridMunimXrSpec>
   std::shared_ptr<HybridMunimXrSpec> create_std__shared_ptr_HybridMunimXrSpec_(void* NON_NULL swiftUnsafePointer) noexcept {
     NitroMunimXr::HybridMunimXrSpec_cxx swiftPart = NitroMunimXr::HybridMunimXrSpec_cxx::fromUnsafe(swiftUnsafePointer);
@@ -135,11 +143,51 @@ namespace margelo::nitro::munimxr::bridge::swift {
     };
   }
   
-  // pragma MARK: std::function<void(const XRAnchor& /* result */)>
+  // pragma MARK: std::function<void(const XRObjectAnchor& /* anchor */)>
+  Func_void_XRObjectAnchor create_Func_void_XRObjectAnchor(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMunimXr::Func_void_XRObjectAnchor::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const XRObjectAnchor& anchor) mutable -> void {
+      swiftClosure.call(anchor);
+    };
+  }
+  
+  // pragma MARK: std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>
+  Func_void_std__string_std__vector_XRHitResult_ create_Func_void_std__string_std__vector_XRHitResult_(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMunimXr::Func_void_std__string_std__vector_XRHitResult_::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const std::string& raycastId, const std::vector<XRHitResult>& hits) mutable -> void {
+      swiftClosure.call(raycastId, hits);
+    };
+  }
+  
+  // pragma MARK: std::function<void(const XRGeospatialStatus& /* status */)>
+  Func_void_XRGeospatialStatus create_Func_void_XRGeospatialStatus(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMunimXr::Func_void_XRGeospatialStatus::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const XRGeospatialStatus& status) mutable -> void {
+      swiftClosure.call(status);
+    };
+  }
+  
+  // pragma MARK: std::function<void(const XRStreetscapeGeometry& /* geometry */)>
+  Func_void_XRStreetscapeGeometry create_Func_void_XRStreetscapeGeometry(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMunimXr::Func_void_XRStreetscapeGeometry::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const XRStreetscapeGeometry& geometry) mutable -> void {
+      swiftClosure.call(geometry);
+    };
+  }
+  
+  // pragma MARK: std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>
+  Func_void_std__shared_ptr_ArrayBuffer__bool create_Func_void_std__shared_ptr_ArrayBuffer__bool(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMunimXr::Func_void_std__shared_ptr_ArrayBuffer__bool::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const std::shared_ptr<ArrayBuffer>& data, bool critical) mutable -> void {
+      swiftClosure.call(ArrayBufferHolder(data), critical);
+    };
+  }
+  
+  // pragma MARK: std::function<void(const XRAnchor& /* participant */)>
   Func_void_XRAnchor create_Func_void_XRAnchor(void* NON_NULL swiftClosureWrapper) noexcept {
     auto swiftClosure = NitroMunimXr::Func_void_XRAnchor::fromUnsafe(swiftClosureWrapper);
-    return [swiftClosure = std::move(swiftClosure)](const XRAnchor& result) mutable -> void {
-      swiftClosure.call(result);
+    return [swiftClosure = std::move(swiftClosure)](const XRAnchor& participant) mutable -> void {
+      swiftClosure.call(participant);
     };
   }
   
@@ -163,6 +211,62 @@ namespace margelo::nitro::munimxr::bridge::swift {
   Func_void_XRDepthFrame create_Func_void_XRDepthFrame(void* NON_NULL swiftClosureWrapper) noexcept {
     auto swiftClosure = NitroMunimXr::Func_void_XRDepthFrame::fromUnsafe(swiftClosureWrapper);
     return [swiftClosure = std::move(swiftClosure)](const XRDepthFrame& result) mutable -> void {
+      swiftClosure.call(result);
+    };
+  }
+  
+  // pragma MARK: std::function<void(const XRCapturedFrame& /* result */)>
+  Func_void_XRCapturedFrame create_Func_void_XRCapturedFrame(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMunimXr::Func_void_XRCapturedFrame::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const XRCapturedFrame& result) mutable -> void {
+      swiftClosure.call(result);
+    };
+  }
+  
+  // pragma MARK: std::function<void(const XRMeshGeometry& /* result */)>
+  Func_void_XRMeshGeometry create_Func_void_XRMeshGeometry(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMunimXr::Func_void_XRMeshGeometry::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const XRMeshGeometry& result) mutable -> void {
+      swiftClosure.call(result);
+    };
+  }
+  
+  // pragma MARK: std::function<void(const XRPointCloud& /* result */)>
+  Func_void_XRPointCloud create_Func_void_XRPointCloud(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMunimXr::Func_void_XRPointCloud::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const XRPointCloud& result) mutable -> void {
+      swiftClosure.call(result);
+    };
+  }
+  
+  // pragma MARK: std::function<void(const XRGeospatialPose& /* result */)>
+  Func_void_XRGeospatialPose create_Func_void_XRGeospatialPose(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMunimXr::Func_void_XRGeospatialPose::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const XRGeospatialPose& result) mutable -> void {
+      swiftClosure.call(result);
+    };
+  }
+  
+  // pragma MARK: std::function<void(const XRSemanticImage& /* result */)>
+  Func_void_XRSemanticImage create_Func_void_XRSemanticImage(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMunimXr::Func_void_XRSemanticImage::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const XRSemanticImage& result) mutable -> void {
+      swiftClosure.call(result);
+    };
+  }
+  
+  // pragma MARK: std::function<void(XRCloudAnchorQuality /* result */)>
+  Func_void_XRCloudAnchorQuality create_Func_void_XRCloudAnchorQuality(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMunimXr::Func_void_XRCloudAnchorQuality::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](XRCloudAnchorQuality result) mutable -> void {
+      swiftClosure.call(static_cast<int>(result));
+    };
+  }
+  
+  // pragma MARK: std::function<void(const XRVideoRecording& /* result */)>
+  Func_void_XRVideoRecording create_Func_void_XRVideoRecording(void* NON_NULL swiftClosureWrapper) noexcept {
+    auto swiftClosure = NitroMunimXr::Func_void_XRVideoRecording::fromUnsafe(swiftClosureWrapper);
+    return [swiftClosure = std::move(swiftClosure)](const XRVideoRecording& result) mutable -> void {
       swiftClosure.call(result);
     };
   }

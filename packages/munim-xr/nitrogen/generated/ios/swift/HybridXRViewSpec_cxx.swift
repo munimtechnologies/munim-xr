@@ -376,6 +376,323 @@ open class HybridXRViewSpec_cxx {
     }
   }
   
+  public final var maximumTrackedImages: bridge.std__optional_double_ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_double_ in
+        if let __unwrappedValue = self.__implementation.maximumTrackedImages {
+          return bridge.create_std__optional_double_(__unwrappedValue)
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.maximumTrackedImages = { () -> Double? in
+        if bridge.has_value_std__optional_double_(newValue) {
+          let __unwrapped = bridge.get_std__optional_double_(newValue)
+          return __unwrapped
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var estimateImageScale: bridge.std__optional_bool_ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_bool_ in
+        if let __unwrappedValue = self.__implementation.estimateImageScale {
+          return bridge.create_std__optional_bool_(__unwrappedValue)
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.estimateImageScale = { () -> Bool? in
+        if bridge.has_value_std__optional_bool_(newValue) {
+          let __unwrapped = bridge.get_std__optional_bool_(newValue)
+          return __unwrapped
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var detectionObjects: bridge.std__optional_std__vector_XRDetectionObject__ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_std__vector_XRDetectionObject__ in
+        if let __unwrappedValue = self.__implementation.detectionObjects {
+          return bridge.create_std__optional_std__vector_XRDetectionObject__({ () -> bridge.std__vector_XRDetectionObject_ in
+            var __vector = bridge.create_std__vector_XRDetectionObject_(__unwrappedValue.count)
+            for __item in __unwrappedValue {
+              __vector.push_back(__item)
+            }
+            return __vector
+          }())
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.detectionObjects = { () -> [XRDetectionObject]? in
+        if bridge.has_value_std__optional_std__vector_XRDetectionObject__(newValue) {
+          let __unwrapped = bridge.get_std__optional_std__vector_XRDetectionObject__(newValue)
+          return __unwrapped.map({ __item in __item })
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var trackingObjects: bridge.std__optional_std__vector_XRDetectionObject__ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_std__vector_XRDetectionObject__ in
+        if let __unwrappedValue = self.__implementation.trackingObjects {
+          return bridge.create_std__optional_std__vector_XRDetectionObject__({ () -> bridge.std__vector_XRDetectionObject_ in
+            var __vector = bridge.create_std__vector_XRDetectionObject_(__unwrappedValue.count)
+            for __item in __unwrappedValue {
+              __vector.push_back(__item)
+            }
+            return __vector
+          }())
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.trackingObjects = { () -> [XRDetectionObject]? in
+        if bridge.has_value_std__optional_std__vector_XRDetectionObject__(newValue) {
+          let __unwrapped = bridge.get_std__optional_std__vector_XRDetectionObject__(newValue)
+          return __unwrapped.map({ __item in __item })
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var coachingOverlay: bridge.std__optional_XRCoachingGoal_ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_XRCoachingGoal_ in
+        if let __unwrappedValue = self.__implementation.coachingOverlay {
+          return bridge.create_std__optional_XRCoachingGoal_(__unwrappedValue)
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.coachingOverlay = (bridge.has_value_std__optional_XRCoachingGoal_(newValue) ? bridge.get_std__optional_XRCoachingGoal_(newValue) : nil)
+    }
+  }
+  
+  public final var highResolutionCapture: bridge.std__optional_bool_ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_bool_ in
+        if let __unwrappedValue = self.__implementation.highResolutionCapture {
+          return bridge.create_std__optional_bool_(__unwrappedValue)
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.highResolutionCapture = { () -> Bool? in
+        if bridge.has_value_std__optional_bool_(newValue) {
+          let __unwrapped = bridge.get_std__optional_bool_(newValue)
+          return __unwrapped
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var torch: bridge.std__optional_bool_ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_bool_ in
+        if let __unwrappedValue = self.__implementation.torch {
+          return bridge.create_std__optional_bool_(__unwrappedValue)
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.torch = { () -> Bool? in
+        if bridge.has_value_std__optional_bool_(newValue) {
+          let __unwrapped = bridge.get_std__optional_bool_(newValue)
+          return __unwrapped
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var autoFocus: bridge.std__optional_bool_ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_bool_ in
+        if let __unwrappedValue = self.__implementation.autoFocus {
+          return bridge.create_std__optional_bool_(__unwrappedValue)
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.autoFocus = { () -> Bool? in
+        if bridge.has_value_std__optional_bool_(newValue) {
+          let __unwrapped = bridge.get_std__optional_bool_(newValue)
+          return __unwrapped
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var geospatial: bridge.std__optional_bool_ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_bool_ in
+        if let __unwrappedValue = self.__implementation.geospatial {
+          return bridge.create_std__optional_bool_(__unwrappedValue)
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.geospatial = { () -> Bool? in
+        if bridge.has_value_std__optional_bool_(newValue) {
+          let __unwrapped = bridge.get_std__optional_bool_(newValue)
+          return __unwrapped
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var streetscapeGeometry: bridge.std__optional_bool_ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_bool_ in
+        if let __unwrappedValue = self.__implementation.streetscapeGeometry {
+          return bridge.create_std__optional_bool_(__unwrappedValue)
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.streetscapeGeometry = { () -> Bool? in
+        if bridge.has_value_std__optional_bool_(newValue) {
+          let __unwrapped = bridge.get_std__optional_bool_(newValue)
+          return __unwrapped
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var sceneSemantics: bridge.std__optional_bool_ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_bool_ in
+        if let __unwrappedValue = self.__implementation.sceneSemantics {
+          return bridge.create_std__optional_bool_(__unwrappedValue)
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.sceneSemantics = { () -> Bool? in
+        if bridge.has_value_std__optional_bool_(newValue) {
+          let __unwrapped = bridge.get_std__optional_bool_(newValue)
+          return __unwrapped
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var cloudAnchors: bridge.std__optional_bool_ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_bool_ in
+        if let __unwrappedValue = self.__implementation.cloudAnchors {
+          return bridge.create_std__optional_bool_(__unwrappedValue)
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.cloudAnchors = { () -> Bool? in
+        if bridge.has_value_std__optional_bool_(newValue) {
+          let __unwrapped = bridge.get_std__optional_bool_(newValue)
+          return __unwrapped
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var collaboration: bridge.std__optional_bool_ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_bool_ in
+        if let __unwrappedValue = self.__implementation.collaboration {
+          return bridge.create_std__optional_bool_(__unwrappedValue)
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.collaboration = { () -> Bool? in
+        if bridge.has_value_std__optional_bool_(newValue) {
+          let __unwrapped = bridge.get_std__optional_bool_(newValue)
+          return __unwrapped
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
   public final var onReady: bridge.std__optional_std__function_void____ {
     @inline(__always)
     get {
@@ -990,6 +1307,492 @@ open class HybridXRViewSpec_cxx {
     }
   }
   
+  public final var onObjectAnchorAdded: bridge.std__optional_std__function_void_const_XRObjectAnchor_____anchor______ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_std__function_void_const_XRObjectAnchor_____anchor______ in
+        if let __unwrappedValue = self.__implementation.onObjectAnchorAdded {
+          return bridge.create_std__optional_std__function_void_const_XRObjectAnchor_____anchor______({ () -> bridge.Func_void_XRObjectAnchor in
+            let __closureWrapper = Func_void_XRObjectAnchor(__unwrappedValue)
+            return bridge.create_Func_void_XRObjectAnchor(__closureWrapper.toUnsafe())
+          }())
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.onObjectAnchorAdded = { () -> ((_ anchor: XRObjectAnchor) -> Void)? in
+        if bridge.has_value_std__optional_std__function_void_const_XRObjectAnchor_____anchor______(newValue) {
+          let __unwrapped = bridge.get_std__optional_std__function_void_const_XRObjectAnchor_____anchor______(newValue)
+          return { () -> (XRObjectAnchor) -> Void in
+            let __wrappedFunction = bridge.wrap_Func_void_XRObjectAnchor(__unwrapped)
+            return { (__anchor: XRObjectAnchor) -> Void in
+              __wrappedFunction.call(__anchor)
+            }
+          }()
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var onObjectAnchorUpdated: bridge.std__optional_std__function_void_const_XRObjectAnchor_____anchor______ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_std__function_void_const_XRObjectAnchor_____anchor______ in
+        if let __unwrappedValue = self.__implementation.onObjectAnchorUpdated {
+          return bridge.create_std__optional_std__function_void_const_XRObjectAnchor_____anchor______({ () -> bridge.Func_void_XRObjectAnchor in
+            let __closureWrapper = Func_void_XRObjectAnchor(__unwrappedValue)
+            return bridge.create_Func_void_XRObjectAnchor(__closureWrapper.toUnsafe())
+          }())
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.onObjectAnchorUpdated = { () -> ((_ anchor: XRObjectAnchor) -> Void)? in
+        if bridge.has_value_std__optional_std__function_void_const_XRObjectAnchor_____anchor______(newValue) {
+          let __unwrapped = bridge.get_std__optional_std__function_void_const_XRObjectAnchor_____anchor______(newValue)
+          return { () -> (XRObjectAnchor) -> Void in
+            let __wrappedFunction = bridge.wrap_Func_void_XRObjectAnchor(__unwrapped)
+            return { (__anchor: XRObjectAnchor) -> Void in
+              __wrappedFunction.call(__anchor)
+            }
+          }()
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var onObjectAnchorRemoved: bridge.std__optional_std__function_void_const_std__string_____anchorId______ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_std__function_void_const_std__string_____anchorId______ in
+        if let __unwrappedValue = self.__implementation.onObjectAnchorRemoved {
+          return bridge.create_std__optional_std__function_void_const_std__string_____anchorId______({ () -> bridge.Func_void_std__string in
+            let __closureWrapper = Func_void_std__string(__unwrappedValue)
+            return bridge.create_Func_void_std__string(__closureWrapper.toUnsafe())
+          }())
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.onObjectAnchorRemoved = { () -> ((_ anchorId: String) -> Void)? in
+        if bridge.has_value_std__optional_std__function_void_const_std__string_____anchorId______(newValue) {
+          let __unwrapped = bridge.get_std__optional_std__function_void_const_std__string_____anchorId______(newValue)
+          return { () -> (String) -> Void in
+            let __wrappedFunction = bridge.wrap_Func_void_std__string(__unwrapped)
+            return { (__anchorId: String) -> Void in
+              __wrappedFunction.call(std.string(__anchorId))
+            }
+          }()
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var onCoachingOverlayChange: bridge.std__optional_std__function_void_bool____active______ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_std__function_void_bool____active______ in
+        if let __unwrappedValue = self.__implementation.onCoachingOverlayChange {
+          return bridge.create_std__optional_std__function_void_bool____active______({ () -> bridge.Func_void_bool in
+            let __closureWrapper = Func_void_bool(__unwrappedValue)
+            return bridge.create_Func_void_bool(__closureWrapper.toUnsafe())
+          }())
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.onCoachingOverlayChange = { () -> ((_ active: Bool) -> Void)? in
+        if bridge.has_value_std__optional_std__function_void_bool____active______(newValue) {
+          let __unwrapped = bridge.get_std__optional_std__function_void_bool____active______(newValue)
+          return { () -> (Bool) -> Void in
+            let __wrappedFunction = bridge.wrap_Func_void_bool(__unwrapped)
+            return { (__active: Bool) -> Void in
+              __wrappedFunction.call(__active)
+            }
+          }()
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var onTrackedRaycastUpdate: bridge.std__optional_std__function_void_const_std__string_____raycastId_____const_std__vector_XRHitResult______hits______ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_std__function_void_const_std__string_____raycastId_____const_std__vector_XRHitResult______hits______ in
+        if let __unwrappedValue = self.__implementation.onTrackedRaycastUpdate {
+          return bridge.create_std__optional_std__function_void_const_std__string_____raycastId_____const_std__vector_XRHitResult______hits______({ () -> bridge.Func_void_std__string_std__vector_XRHitResult_ in
+            let __closureWrapper = Func_void_std__string_std__vector_XRHitResult_(__unwrappedValue)
+            return bridge.create_Func_void_std__string_std__vector_XRHitResult_(__closureWrapper.toUnsafe())
+          }())
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.onTrackedRaycastUpdate = { () -> ((_ raycastId: String, _ hits: [XRHitResult]) -> Void)? in
+        if bridge.has_value_std__optional_std__function_void_const_std__string_____raycastId_____const_std__vector_XRHitResult______hits______(newValue) {
+          let __unwrapped = bridge.get_std__optional_std__function_void_const_std__string_____raycastId_____const_std__vector_XRHitResult______hits______(newValue)
+          return { () -> (String, [XRHitResult]) -> Void in
+            let __wrappedFunction = bridge.wrap_Func_void_std__string_std__vector_XRHitResult_(__unwrapped)
+            return { (__raycastId: String, __hits: [XRHitResult]) -> Void in
+              __wrappedFunction.call(std.string(__raycastId), { () -> bridge.std__vector_XRHitResult_ in
+                var __vector = bridge.create_std__vector_XRHitResult_(__hits.count)
+                for __item in __hits {
+                  __vector.push_back(__item)
+                }
+                return __vector
+              }())
+            }
+          }()
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var onGeospatialStatusChange: bridge.std__optional_std__function_void_const_XRGeospatialStatus_____status______ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_std__function_void_const_XRGeospatialStatus_____status______ in
+        if let __unwrappedValue = self.__implementation.onGeospatialStatusChange {
+          return bridge.create_std__optional_std__function_void_const_XRGeospatialStatus_____status______({ () -> bridge.Func_void_XRGeospatialStatus in
+            let __closureWrapper = Func_void_XRGeospatialStatus(__unwrappedValue)
+            return bridge.create_Func_void_XRGeospatialStatus(__closureWrapper.toUnsafe())
+          }())
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.onGeospatialStatusChange = { () -> ((_ status: XRGeospatialStatus) -> Void)? in
+        if bridge.has_value_std__optional_std__function_void_const_XRGeospatialStatus_____status______(newValue) {
+          let __unwrapped = bridge.get_std__optional_std__function_void_const_XRGeospatialStatus_____status______(newValue)
+          return { () -> (XRGeospatialStatus) -> Void in
+            let __wrappedFunction = bridge.wrap_Func_void_XRGeospatialStatus(__unwrapped)
+            return { (__status: XRGeospatialStatus) -> Void in
+              __wrappedFunction.call(__status)
+            }
+          }()
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var onStreetscapeGeometryAdded: bridge.std__optional_std__function_void_const_XRStreetscapeGeometry_____geometry______ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_std__function_void_const_XRStreetscapeGeometry_____geometry______ in
+        if let __unwrappedValue = self.__implementation.onStreetscapeGeometryAdded {
+          return bridge.create_std__optional_std__function_void_const_XRStreetscapeGeometry_____geometry______({ () -> bridge.Func_void_XRStreetscapeGeometry in
+            let __closureWrapper = Func_void_XRStreetscapeGeometry(__unwrappedValue)
+            return bridge.create_Func_void_XRStreetscapeGeometry(__closureWrapper.toUnsafe())
+          }())
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.onStreetscapeGeometryAdded = { () -> ((_ geometry: XRStreetscapeGeometry) -> Void)? in
+        if bridge.has_value_std__optional_std__function_void_const_XRStreetscapeGeometry_____geometry______(newValue) {
+          let __unwrapped = bridge.get_std__optional_std__function_void_const_XRStreetscapeGeometry_____geometry______(newValue)
+          return { () -> (XRStreetscapeGeometry) -> Void in
+            let __wrappedFunction = bridge.wrap_Func_void_XRStreetscapeGeometry(__unwrapped)
+            return { (__geometry: XRStreetscapeGeometry) -> Void in
+              __wrappedFunction.call(__geometry)
+            }
+          }()
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var onStreetscapeGeometryUpdated: bridge.std__optional_std__function_void_const_XRStreetscapeGeometry_____geometry______ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_std__function_void_const_XRStreetscapeGeometry_____geometry______ in
+        if let __unwrappedValue = self.__implementation.onStreetscapeGeometryUpdated {
+          return bridge.create_std__optional_std__function_void_const_XRStreetscapeGeometry_____geometry______({ () -> bridge.Func_void_XRStreetscapeGeometry in
+            let __closureWrapper = Func_void_XRStreetscapeGeometry(__unwrappedValue)
+            return bridge.create_Func_void_XRStreetscapeGeometry(__closureWrapper.toUnsafe())
+          }())
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.onStreetscapeGeometryUpdated = { () -> ((_ geometry: XRStreetscapeGeometry) -> Void)? in
+        if bridge.has_value_std__optional_std__function_void_const_XRStreetscapeGeometry_____geometry______(newValue) {
+          let __unwrapped = bridge.get_std__optional_std__function_void_const_XRStreetscapeGeometry_____geometry______(newValue)
+          return { () -> (XRStreetscapeGeometry) -> Void in
+            let __wrappedFunction = bridge.wrap_Func_void_XRStreetscapeGeometry(__unwrapped)
+            return { (__geometry: XRStreetscapeGeometry) -> Void in
+              __wrappedFunction.call(__geometry)
+            }
+          }()
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var onStreetscapeGeometryRemoved: bridge.std__optional_std__function_void_const_std__string_____geometryId______ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_std__function_void_const_std__string_____geometryId______ in
+        if let __unwrappedValue = self.__implementation.onStreetscapeGeometryRemoved {
+          return bridge.create_std__optional_std__function_void_const_std__string_____geometryId______({ () -> bridge.Func_void_std__string in
+            let __closureWrapper = Func_void_std__string(__unwrappedValue)
+            return bridge.create_Func_void_std__string(__closureWrapper.toUnsafe())
+          }())
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.onStreetscapeGeometryRemoved = { () -> ((_ geometryId: String) -> Void)? in
+        if bridge.has_value_std__optional_std__function_void_const_std__string_____geometryId______(newValue) {
+          let __unwrapped = bridge.get_std__optional_std__function_void_const_std__string_____geometryId______(newValue)
+          return { () -> (String) -> Void in
+            let __wrappedFunction = bridge.wrap_Func_void_std__string(__unwrapped)
+            return { (__geometryId: String) -> Void in
+              __wrappedFunction.call(std.string(__geometryId))
+            }
+          }()
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var onCollaborationData: bridge.std__optional_std__function_void_const_std__shared_ptr_ArrayBuffer______data_____bool____critical______ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_std__function_void_const_std__shared_ptr_ArrayBuffer______data_____bool____critical______ in
+        if let __unwrappedValue = self.__implementation.onCollaborationData {
+          return bridge.create_std__optional_std__function_void_const_std__shared_ptr_ArrayBuffer______data_____bool____critical______({ () -> bridge.Func_void_std__shared_ptr_ArrayBuffer__bool in
+            let __closureWrapper = Func_void_std__shared_ptr_ArrayBuffer__bool(__unwrappedValue)
+            return bridge.create_Func_void_std__shared_ptr_ArrayBuffer__bool(__closureWrapper.toUnsafe())
+          }())
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.onCollaborationData = { () -> ((_ data: ArrayBuffer, _ critical: Bool) -> Void)? in
+        if bridge.has_value_std__optional_std__function_void_const_std__shared_ptr_ArrayBuffer______data_____bool____critical______(newValue) {
+          let __unwrapped = bridge.get_std__optional_std__function_void_const_std__shared_ptr_ArrayBuffer______data_____bool____critical______(newValue)
+          return { () -> (ArrayBuffer, Bool) -> Void in
+            let __wrappedFunction = bridge.wrap_Func_void_std__shared_ptr_ArrayBuffer__bool(__unwrapped)
+            return { (__data: ArrayBuffer, __critical: Bool) -> Void in
+              __wrappedFunction.call(__data, __critical)
+            }
+          }()
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var onParticipantAdded: bridge.std__optional_std__function_void_const_XRAnchor_____participant______ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_std__function_void_const_XRAnchor_____participant______ in
+        if let __unwrappedValue = self.__implementation.onParticipantAdded {
+          return bridge.create_std__optional_std__function_void_const_XRAnchor_____participant______({ () -> bridge.Func_void_XRAnchor in
+            let __closureWrapper = Func_void_XRAnchor(__unwrappedValue)
+            return bridge.create_Func_void_XRAnchor(__closureWrapper.toUnsafe())
+          }())
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.onParticipantAdded = { () -> ((_ participant: XRAnchor) -> Void)? in
+        if bridge.has_value_std__optional_std__function_void_const_XRAnchor_____participant______(newValue) {
+          let __unwrapped = bridge.get_std__optional_std__function_void_const_XRAnchor_____participant______(newValue)
+          return { () -> (XRAnchor) -> Void in
+            let __wrappedFunction = bridge.wrap_Func_void_XRAnchor(__unwrapped)
+            return { (__participant: XRAnchor) -> Void in
+              __wrappedFunction.call(__participant)
+            }
+          }()
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var onParticipantUpdated: bridge.std__optional_std__function_void_const_XRAnchor_____participant______ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_std__function_void_const_XRAnchor_____participant______ in
+        if let __unwrappedValue = self.__implementation.onParticipantUpdated {
+          return bridge.create_std__optional_std__function_void_const_XRAnchor_____participant______({ () -> bridge.Func_void_XRAnchor in
+            let __closureWrapper = Func_void_XRAnchor(__unwrappedValue)
+            return bridge.create_Func_void_XRAnchor(__closureWrapper.toUnsafe())
+          }())
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.onParticipantUpdated = { () -> ((_ participant: XRAnchor) -> Void)? in
+        if bridge.has_value_std__optional_std__function_void_const_XRAnchor_____participant______(newValue) {
+          let __unwrapped = bridge.get_std__optional_std__function_void_const_XRAnchor_____participant______(newValue)
+          return { () -> (XRAnchor) -> Void in
+            let __wrappedFunction = bridge.wrap_Func_void_XRAnchor(__unwrapped)
+            return { (__participant: XRAnchor) -> Void in
+              __wrappedFunction.call(__participant)
+            }
+          }()
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var onParticipantRemoved: bridge.std__optional_std__function_void_const_std__string_____participantId______ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_std__function_void_const_std__string_____participantId______ in
+        if let __unwrappedValue = self.__implementation.onParticipantRemoved {
+          return bridge.create_std__optional_std__function_void_const_std__string_____participantId______({ () -> bridge.Func_void_std__string in
+            let __closureWrapper = Func_void_std__string(__unwrappedValue)
+            return bridge.create_Func_void_std__string(__closureWrapper.toUnsafe())
+          }())
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.onParticipantRemoved = { () -> ((_ participantId: String) -> Void)? in
+        if bridge.has_value_std__optional_std__function_void_const_std__string_____participantId______(newValue) {
+          let __unwrapped = bridge.get_std__optional_std__function_void_const_std__string_____participantId______(newValue)
+          return { () -> (String) -> Void in
+            let __wrappedFunction = bridge.wrap_Func_void_std__string(__unwrapped)
+            return { (__participantId: String) -> Void in
+              __wrappedFunction.call(std.string(__participantId))
+            }
+          }()
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var onRemoteAnchorAdded: bridge.std__optional_std__function_void_const_XRAnchor_____anchor______ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_std__function_void_const_XRAnchor_____anchor______ in
+        if let __unwrappedValue = self.__implementation.onRemoteAnchorAdded {
+          return bridge.create_std__optional_std__function_void_const_XRAnchor_____anchor______({ () -> bridge.Func_void_XRAnchor in
+            let __closureWrapper = Func_void_XRAnchor(__unwrappedValue)
+            return bridge.create_Func_void_XRAnchor(__closureWrapper.toUnsafe())
+          }())
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.onRemoteAnchorAdded = { () -> ((_ anchor: XRAnchor) -> Void)? in
+        if bridge.has_value_std__optional_std__function_void_const_XRAnchor_____anchor______(newValue) {
+          let __unwrapped = bridge.get_std__optional_std__function_void_const_XRAnchor_____anchor______(newValue)
+          return { () -> (XRAnchor) -> Void in
+            let __wrappedFunction = bridge.wrap_Func_void_XRAnchor(__unwrapped)
+            return { (__anchor: XRAnchor) -> Void in
+              __wrappedFunction.call(__anchor)
+            }
+          }()
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
+  public final var onSessionPlaybackFinished: bridge.std__optional_std__function_void____ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_std__function_void____ in
+        if let __unwrappedValue = self.__implementation.onSessionPlaybackFinished {
+          return bridge.create_std__optional_std__function_void____({ () -> bridge.Func_void in
+            let __closureWrapper = Func_void(__unwrappedValue)
+            return bridge.create_Func_void(__closureWrapper.toUnsafe())
+          }())
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.onSessionPlaybackFinished = { () -> (() -> Void)? in
+        if bridge.has_value_std__optional_std__function_void____(newValue) {
+          let __unwrapped = bridge.get_std__optional_std__function_void____(newValue)
+          return { () -> () -> Void in
+            let __wrappedFunction = bridge.wrap_Func_void(__unwrapped)
+            return { () -> Void in
+              __wrappedFunction.call()
+            }
+          }()
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
   public final var onError: bridge.std__optional_std__function_void_const_std__string_____message______ {
     @inline(__always)
     get {
@@ -1337,6 +2140,332 @@ open class HybridXRViewSpec_cxx {
           return nil
         }
       }())
+      return bridge.create_Result_void_()
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_void_(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func startTrackedRaycast(normalizedX: Double, normalizedY: Double) -> bridge.Result_std__shared_ptr_Promise_std__string___ {
+    do {
+      let __result = try self.__implementation.startTrackedRaycast(normalizedX: normalizedX, normalizedY: normalizedY)
+      let __resultCpp = { () -> bridge.std__shared_ptr_Promise_std__string__ in
+        let __promise = bridge.create_std__shared_ptr_Promise_std__string__()
+        let __promiseHolder = bridge.wrap_std__shared_ptr_Promise_std__string__(__promise)
+        __result
+          .then({ __result in __promiseHolder.resolve(std.string(__result)) })
+          .catch({ __error in __promiseHolder.reject(__error.toCpp()) })
+        return __promise
+      }()
+      return bridge.create_Result_std__shared_ptr_Promise_std__string___(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__shared_ptr_Promise_std__string___(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func stopTrackedRaycast(raycastId: std.string) -> bridge.Result_void_ {
+    do {
+      try self.__implementation.stopTrackedRaycast(raycastId: String(raycastId))
+      return bridge.create_Result_void_()
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_void_(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func captureHighResolutionFrame() -> bridge.Result_std__shared_ptr_Promise_XRCapturedFrame___ {
+    do {
+      let __result = try self.__implementation.captureHighResolutionFrame()
+      let __resultCpp = { () -> bridge.std__shared_ptr_Promise_XRCapturedFrame__ in
+        let __promise = bridge.create_std__shared_ptr_Promise_XRCapturedFrame__()
+        let __promiseHolder = bridge.wrap_std__shared_ptr_Promise_XRCapturedFrame__(__promise)
+        __result
+          .then({ __result in __promiseHolder.resolve(__result) })
+          .catch({ __error in __promiseHolder.reject(__error.toCpp()) })
+        return __promise
+      }()
+      return bridge.create_Result_std__shared_ptr_Promise_XRCapturedFrame___(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__shared_ptr_Promise_XRCapturedFrame___(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func getMeshGeometry(id: std.string) -> bridge.Result_std__shared_ptr_Promise_XRMeshGeometry___ {
+    do {
+      let __result = try self.__implementation.getMeshGeometry(id: String(id))
+      let __resultCpp = { () -> bridge.std__shared_ptr_Promise_XRMeshGeometry__ in
+        let __promise = bridge.create_std__shared_ptr_Promise_XRMeshGeometry__()
+        let __promiseHolder = bridge.wrap_std__shared_ptr_Promise_XRMeshGeometry__(__promise)
+        __result
+          .then({ __result in __promiseHolder.resolve(__result) })
+          .catch({ __error in __promiseHolder.reject(__error.toCpp()) })
+        return __promise
+      }()
+      return bridge.create_Result_std__shared_ptr_Promise_XRMeshGeometry___(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__shared_ptr_Promise_XRMeshGeometry___(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func getPointCloud() -> bridge.Result_std__shared_ptr_Promise_XRPointCloud___ {
+    do {
+      let __result = try self.__implementation.getPointCloud()
+      let __resultCpp = { () -> bridge.std__shared_ptr_Promise_XRPointCloud__ in
+        let __promise = bridge.create_std__shared_ptr_Promise_XRPointCloud__()
+        let __promiseHolder = bridge.wrap_std__shared_ptr_Promise_XRPointCloud__(__promise)
+        __result
+          .then({ __result in __promiseHolder.resolve(__result) })
+          .catch({ __error in __promiseHolder.reject(__error.toCpp()) })
+        return __promise
+      }()
+      return bridge.create_Result_std__shared_ptr_Promise_XRPointCloud___(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__shared_ptr_Promise_XRPointCloud___(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func getGeospatialPose() -> bridge.Result_std__shared_ptr_Promise_XRGeospatialPose___ {
+    do {
+      let __result = try self.__implementation.getGeospatialPose()
+      let __resultCpp = { () -> bridge.std__shared_ptr_Promise_XRGeospatialPose__ in
+        let __promise = bridge.create_std__shared_ptr_Promise_XRGeospatialPose__()
+        let __promiseHolder = bridge.wrap_std__shared_ptr_Promise_XRGeospatialPose__(__promise)
+        __result
+          .then({ __result in __promiseHolder.resolve(__result) })
+          .catch({ __error in __promiseHolder.reject(__error.toCpp()) })
+        return __promise
+      }()
+      return bridge.create_Result_std__shared_ptr_Promise_XRGeospatialPose___(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__shared_ptr_Promise_XRGeospatialPose___(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func createGeospatialAnchor(options: XRGeospatialAnchorOptions) -> bridge.Result_std__shared_ptr_Promise_XRAnchor___ {
+    do {
+      let __result = try self.__implementation.createGeospatialAnchor(options: options)
+      let __resultCpp = { () -> bridge.std__shared_ptr_Promise_XRAnchor__ in
+        let __promise = bridge.create_std__shared_ptr_Promise_XRAnchor__()
+        let __promiseHolder = bridge.wrap_std__shared_ptr_Promise_XRAnchor__(__promise)
+        __result
+          .then({ __result in __promiseHolder.resolve(__result) })
+          .catch({ __error in __promiseHolder.reject(__error.toCpp()) })
+        return __promise
+      }()
+      return bridge.create_Result_std__shared_ptr_Promise_XRAnchor___(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__shared_ptr_Promise_XRAnchor___(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func getSemanticImage() -> bridge.Result_std__shared_ptr_Promise_XRSemanticImage___ {
+    do {
+      let __result = try self.__implementation.getSemanticImage()
+      let __resultCpp = { () -> bridge.std__shared_ptr_Promise_XRSemanticImage__ in
+        let __promise = bridge.create_std__shared_ptr_Promise_XRSemanticImage__()
+        let __promiseHolder = bridge.wrap_std__shared_ptr_Promise_XRSemanticImage__(__promise)
+        __result
+          .then({ __result in __promiseHolder.resolve(__result) })
+          .catch({ __error in __promiseHolder.reject(__error.toCpp()) })
+        return __promise
+      }()
+      return bridge.create_Result_std__shared_ptr_Promise_XRSemanticImage___(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__shared_ptr_Promise_XRSemanticImage___(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func getCloudAnchorQuality(pose: XRPose) -> bridge.Result_std__shared_ptr_Promise_XRCloudAnchorQuality___ {
+    do {
+      let __result = try self.__implementation.getCloudAnchorQuality(pose: pose)
+      let __resultCpp = { () -> bridge.std__shared_ptr_Promise_XRCloudAnchorQuality__ in
+        let __promise = bridge.create_std__shared_ptr_Promise_XRCloudAnchorQuality__()
+        let __promiseHolder = bridge.wrap_std__shared_ptr_Promise_XRCloudAnchorQuality__(__promise)
+        __result
+          .then({ __result in __promiseHolder.resolve(__result) })
+          .catch({ __error in __promiseHolder.reject(__error.toCpp()) })
+        return __promise
+      }()
+      return bridge.create_Result_std__shared_ptr_Promise_XRCloudAnchorQuality___(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__shared_ptr_Promise_XRCloudAnchorQuality___(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func hostCloudAnchor(anchorId: std.string, ttlDays: Double) -> bridge.Result_std__shared_ptr_Promise_std__string___ {
+    do {
+      let __result = try self.__implementation.hostCloudAnchor(anchorId: String(anchorId), ttlDays: ttlDays)
+      let __resultCpp = { () -> bridge.std__shared_ptr_Promise_std__string__ in
+        let __promise = bridge.create_std__shared_ptr_Promise_std__string__()
+        let __promiseHolder = bridge.wrap_std__shared_ptr_Promise_std__string__(__promise)
+        __result
+          .then({ __result in __promiseHolder.resolve(std.string(__result)) })
+          .catch({ __error in __promiseHolder.reject(__error.toCpp()) })
+        return __promise
+      }()
+      return bridge.create_Result_std__shared_ptr_Promise_std__string___(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__shared_ptr_Promise_std__string___(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func resolveCloudAnchor(cloudAnchorId: std.string) -> bridge.Result_std__shared_ptr_Promise_XRAnchor___ {
+    do {
+      let __result = try self.__implementation.resolveCloudAnchor(cloudAnchorId: String(cloudAnchorId))
+      let __resultCpp = { () -> bridge.std__shared_ptr_Promise_XRAnchor__ in
+        let __promise = bridge.create_std__shared_ptr_Promise_XRAnchor__()
+        let __promiseHolder = bridge.wrap_std__shared_ptr_Promise_XRAnchor__(__promise)
+        __result
+          .then({ __result in __promiseHolder.resolve(__result) })
+          .catch({ __error in __promiseHolder.reject(__error.toCpp()) })
+        return __promise
+      }()
+      return bridge.create_Result_std__shared_ptr_Promise_XRAnchor___(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__shared_ptr_Promise_XRAnchor___(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func startVideoRecording() -> bridge.Result_std__shared_ptr_Promise_void___ {
+    do {
+      let __result = try self.__implementation.startVideoRecording()
+      let __resultCpp = { () -> bridge.std__shared_ptr_Promise_void__ in
+        let __promise = bridge.create_std__shared_ptr_Promise_void__()
+        let __promiseHolder = bridge.wrap_std__shared_ptr_Promise_void__(__promise)
+        __result
+          .then({ __result in __promiseHolder.resolve() })
+          .catch({ __error in __promiseHolder.reject(__error.toCpp()) })
+        return __promise
+      }()
+      return bridge.create_Result_std__shared_ptr_Promise_void___(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__shared_ptr_Promise_void___(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func stopVideoRecording() -> bridge.Result_std__shared_ptr_Promise_XRVideoRecording___ {
+    do {
+      let __result = try self.__implementation.stopVideoRecording()
+      let __resultCpp = { () -> bridge.std__shared_ptr_Promise_XRVideoRecording__ in
+        let __promise = bridge.create_std__shared_ptr_Promise_XRVideoRecording__()
+        let __promiseHolder = bridge.wrap_std__shared_ptr_Promise_XRVideoRecording__(__promise)
+        __result
+          .then({ __result in __promiseHolder.resolve(__result) })
+          .catch({ __error in __promiseHolder.reject(__error.toCpp()) })
+        return __promise
+      }()
+      return bridge.create_Result_std__shared_ptr_Promise_XRVideoRecording___(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__shared_ptr_Promise_XRVideoRecording___(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func startSessionRecording() -> bridge.Result_std__shared_ptr_Promise_void___ {
+    do {
+      let __result = try self.__implementation.startSessionRecording()
+      let __resultCpp = { () -> bridge.std__shared_ptr_Promise_void__ in
+        let __promise = bridge.create_std__shared_ptr_Promise_void__()
+        let __promiseHolder = bridge.wrap_std__shared_ptr_Promise_void__(__promise)
+        __result
+          .then({ __result in __promiseHolder.resolve() })
+          .catch({ __error in __promiseHolder.reject(__error.toCpp()) })
+        return __promise
+      }()
+      return bridge.create_Result_std__shared_ptr_Promise_void___(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__shared_ptr_Promise_void___(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func stopSessionRecording() -> bridge.Result_std__shared_ptr_Promise_std__string___ {
+    do {
+      let __result = try self.__implementation.stopSessionRecording()
+      let __resultCpp = { () -> bridge.std__shared_ptr_Promise_std__string__ in
+        let __promise = bridge.create_std__shared_ptr_Promise_std__string__()
+        let __promiseHolder = bridge.wrap_std__shared_ptr_Promise_std__string__(__promise)
+        __result
+          .then({ __result in __promiseHolder.resolve(std.string(__result)) })
+          .catch({ __error in __promiseHolder.reject(__error.toCpp()) })
+        return __promise
+      }()
+      return bridge.create_Result_std__shared_ptr_Promise_std__string___(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__shared_ptr_Promise_std__string___(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func startSessionPlayback(path: std.string) -> bridge.Result_std__shared_ptr_Promise_void___ {
+    do {
+      let __result = try self.__implementation.startSessionPlayback(path: String(path))
+      let __resultCpp = { () -> bridge.std__shared_ptr_Promise_void__ in
+        let __promise = bridge.create_std__shared_ptr_Promise_void__()
+        let __promiseHolder = bridge.wrap_std__shared_ptr_Promise_void__(__promise)
+        __result
+          .then({ __result in __promiseHolder.resolve() })
+          .catch({ __error in __promiseHolder.reject(__error.toCpp()) })
+        return __promise
+      }()
+      return bridge.create_Result_std__shared_ptr_Promise_void___(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__shared_ptr_Promise_void___(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func stopSessionPlayback() -> bridge.Result_std__shared_ptr_Promise_void___ {
+    do {
+      let __result = try self.__implementation.stopSessionPlayback()
+      let __resultCpp = { () -> bridge.std__shared_ptr_Promise_void__ in
+        let __promise = bridge.create_std__shared_ptr_Promise_void__()
+        let __promiseHolder = bridge.wrap_std__shared_ptr_Promise_void__(__promise)
+        __result
+          .then({ __result in __promiseHolder.resolve() })
+          .catch({ __error in __promiseHolder.reject(__error.toCpp()) })
+        return __promise
+      }()
+      return bridge.create_Result_std__shared_ptr_Promise_void___(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__shared_ptr_Promise_void___(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func updateCollaborationData(data: ArrayBuffer) -> bridge.Result_void_ {
+    do {
+      try self.__implementation.updateCollaborationData(data: data)
       return bridge.create_Result_void_()
     } catch (let __error) {
       let __exceptionPtr = __error.toCpp()

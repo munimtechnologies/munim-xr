@@ -24,6 +24,7 @@
 #include <vector>
 #include "XRBlendShape.hpp"
 #include "JXRBlendShape.hpp"
+#include <optional>
 
 namespace margelo::nitro::munimxr {
 

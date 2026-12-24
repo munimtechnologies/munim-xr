@@ -17,6 +17,7 @@ public protocol HybridMunimXrSpec_protocol: HybridObject {
   func isSupported() throws -> Bool
   func checkAvailability(feature: XRFeature) throws -> Promise<XRAvailability>
   func requestInstall() throws -> Promise<Bool>
+  func checkGeospatialAvailability(latitude: Double, longitude: Double) throws -> Promise<XRGeospatialAvailability>
 }
 
 public extension HybridMunimXrSpec_protocol {

@@ -24,6 +24,19 @@ public protocol HybridXRViewSpec_protocol: HybridObject, HybridView {
   var peopleOcclusion: Bool? { get set }
   var continuousHitTest: XRContinuousHitTest? { get set }
   var instantPlacement: Bool? { get set }
+  var maximumTrackedImages: Double? { get set }
+  var estimateImageScale: Bool? { get set }
+  var detectionObjects: [XRDetectionObject]? { get set }
+  var trackingObjects: [XRDetectionObject]? { get set }
+  var coachingOverlay: XRCoachingGoal? { get set }
+  var highResolutionCapture: Bool? { get set }
+  var torch: Bool? { get set }
+  var autoFocus: Bool? { get set }
+  var geospatial: Bool? { get set }
+  var streetscapeGeometry: Bool? { get set }
+  var sceneSemantics: Bool? { get set }
+  var cloudAnchors: Bool? { get set }
+  var collaboration: Bool? { get set }
   var onReady: (() -> Void)? { get set }
   var onFrame: ((_ frame: XRFrame) -> Void)? { get set }
   var onTrackingStateChange: ((_ state: XRTrackingState) -> Void)? { get set }
@@ -43,6 +56,21 @@ public protocol HybridXRViewSpec_protocol: HybridObject, HybridView {
   var onBodyUpdated: ((_ body: XRBody) -> Void)? { get set }
   var onBodyRemoved: ((_ bodyId: String) -> Void)? { get set }
   var onHitTestResult: ((_ hits: [XRHitResult]) -> Void)? { get set }
+  var onObjectAnchorAdded: ((_ anchor: XRObjectAnchor) -> Void)? { get set }
+  var onObjectAnchorUpdated: ((_ anchor: XRObjectAnchor) -> Void)? { get set }
+  var onObjectAnchorRemoved: ((_ anchorId: String) -> Void)? { get set }
+  var onCoachingOverlayChange: ((_ active: Bool) -> Void)? { get set }
+  var onTrackedRaycastUpdate: ((_ raycastId: String, _ hits: [XRHitResult]) -> Void)? { get set }
+  var onGeospatialStatusChange: ((_ status: XRGeospatialStatus) -> Void)? { get set }
+  var onStreetscapeGeometryAdded: ((_ geometry: XRStreetscapeGeometry) -> Void)? { get set }
+  var onStreetscapeGeometryUpdated: ((_ geometry: XRStreetscapeGeometry) -> Void)? { get set }
+  var onStreetscapeGeometryRemoved: ((_ geometryId: String) -> Void)? { get set }
+  var onCollaborationData: ((_ data: ArrayBuffer, _ critical: Bool) -> Void)? { get set }
+  var onParticipantAdded: ((_ participant: XRAnchor) -> Void)? { get set }
+  var onParticipantUpdated: ((_ participant: XRAnchor) -> Void)? { get set }
+  var onParticipantRemoved: ((_ participantId: String) -> Void)? { get set }
+  var onRemoteAnchorAdded: ((_ anchor: XRAnchor) -> Void)? { get set }
+  var onSessionPlaybackFinished: (() -> Void)? { get set }
   var onError: ((_ message: String) -> Void)? { get set }
 
   // Methods
@@ -64,6 +92,24 @@ public protocol HybridXRViewSpec_protocol: HybridObject, HybridView {
   func addModel(options: XRModelOptions) throws -> Promise<String>
   func removeModel(modelId: String) throws -> Void
   func setModelTransform(modelId: String, pose: XRPose, scale: Double?) throws -> Void
+  func startTrackedRaycast(normalizedX: Double, normalizedY: Double) throws -> Promise<String>
+  func stopTrackedRaycast(raycastId: String) throws -> Void
+  func captureHighResolutionFrame() throws -> Promise<XRCapturedFrame>
+  func getMeshGeometry(id: String) throws -> Promise<XRMeshGeometry>
+  func getPointCloud() throws -> Promise<XRPointCloud>
+  func getGeospatialPose() throws -> Promise<XRGeospatialPose>
+  func createGeospatialAnchor(options: XRGeospatialAnchorOptions) throws -> Promise<XRAnchor>
+  func getSemanticImage() throws -> Promise<XRSemanticImage>
+  func getCloudAnchorQuality(pose: XRPose) throws -> Promise<XRCloudAnchorQuality>
+  func hostCloudAnchor(anchorId: String, ttlDays: Double) throws -> Promise<String>
+  func resolveCloudAnchor(cloudAnchorId: String) throws -> Promise<XRAnchor>
+  func startVideoRecording() throws -> Promise<Void>
+  func stopVideoRecording() throws -> Promise<XRVideoRecording>
+  func startSessionRecording() throws -> Promise<Void>
+  func stopSessionRecording() throws -> Promise<String>
+  func startSessionPlayback(path: String) throws -> Promise<Void>
+  func stopSessionPlayback() throws -> Promise<Void>
+  func updateCollaborationData(data: ArrayBuffer) throws -> Void
 }
 
 public extension HybridXRViewSpec_protocol {

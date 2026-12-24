@@ -47,6 +47,71 @@ export type XRTrackingStateReason =
 export type XRWorldMappingStatus =
   'not-available' | 'limited' | 'extending' | 'mapped'
 
+/** How well the last pose of a detected image is known. */
+export type XRImageTrackingMethod = 'full' | 'last-known-pose' | 'not-tracking'
+/**
+ * What the iOS coaching overlay guides the user towards. `geo-tracking` needs
+ * the `geospatial` prop.
+ */
+export type XRCoachingGoal =
+  | 'none'
+  | 'tracking'
+  | 'horizontal-plane'
+  | 'vertical-plane'
+  | 'any-plane'
+  | 'geo-tracking'
+/**
+ * `localized` means geospatial poses and anchors are usable; `localizing`
+ * means the device is still matching its surroundings.
+ */
+export type XRGeospatialState =
+  'not-available' | 'initializing' | 'localizing' | 'localized'
+/**
+ * Android: `high` is within 2 m and 5 degrees, `medium` within 10 m and 15
+ * degrees, `low` anything worse. iOS: ARKit's own rating.
+ */
+export type XRGeospatialAccuracy = 'undetermined' | 'low' | 'medium' | 'high'
+/** Why geospatial tracking is not `localized`. */
+export type XRGeospatialReason =
+  | 'none'
+  | 'location-not-supported'
+  | 'location-permission-needed'
+  | 'not-authorized'
+  | 'resource-exhausted'
+  | 'update-required'
+  | 'world-tracking-unstable'
+  | 'waiting-for-location'
+  | 'waiting-for-availability-check'
+  | 'geo-data-not-loaded'
+  | 'device-pointed-too-low'
+  | 'visual-localization-failed'
+  | 'internal-error'
+/**
+ * What `altitude` is measured from. `absolute`: WGS84 ellipsoid on Android,
+ * sea level on iOS. `terrain`: the ground. `rooftop` (Android only): the top
+ * of the building at that position.
+ */
+export type XRAltitudeMode = 'absolute' | 'terrain' | 'rooftop'
+export type XRStreetscapeGeometryType = 'terrain' | 'building'
+/** Building level of detail: `lod-1` is an extruded footprint, `lod-2` has roof shapes. */
+export type XRStreetscapeGeometryQuality =
+  'none' | 'building-lod-1' | 'building-lod-2'
+/** In the order of the byte values in `XRSemanticImage.labels` (0 to 11). */
+export type XRSemanticLabel =
+  | 'unlabeled'
+  | 'sky'
+  | 'building'
+  | 'tree'
+  | 'road'
+  | 'sidewalk'
+  | 'terrain'
+  | 'structure'
+  | 'object'
+  | 'vehicle'
+  | 'person'
+  | 'water'
+export type XRCloudAnchorQuality = 'insufficient' | 'sufficient' | 'good'
+
 export interface XRVector3 {
   x: number
   y: number
@@ -146,6 +211,36 @@ export interface XRImageAnchor {
   pose: XRPose
   /** Estimated width (`x`) and height (`z`) of the image, in meters. */
   extent: XRVector3
+  /**
+   * `full`: seen in the current camera image. `last-known-pose`: out of view,
+   * the pose assumes it has not moved.
+   */
+  trackingMethod: XRImageTrackingMethod
+}
+
+export interface XRDetectionObject {
+  /** Unique name reported back in `XRObjectAnchor.name`. */
+  name: string
+  /**
+   * `file://` path, absolute path, or `http(s)://` URL of a reference object:
+   * `.arobject` (iOS 12+, `detectionObjects` only) or `.referenceobject`
+   * (iOS 27+). One session cannot mix the two formats.
+   */
+  uri: string
+}
+
+export interface XRObjectAnchor {
+  id: string
+  name: string
+  /** `.arobject` files: always true, because ARKit does not report it. */
+  tracking: boolean
+  pose: XRPose
+  /** Center of the object relative to `pose`, in meters. */
+  center: XRVector3
+  /** Width, height and depth of the object, in meters. */
+  extent: XRVector3
+  /** iOS 27+ `.referenceobject` files: path of the USDZ model inside the file. */
+  modelPath?: string
 }
 
 export interface XRMeshClassificationCount {
@@ -172,8 +267,134 @@ export interface XRFace {
   tracking: boolean
   pose: XRPose
   vertexCount: number
-  /** iOS only: a subset of ARKit blend shapes (0 to 1). Empty on Android. */
+  /** iOS only: all 52 ARKit blend shapes (0 to 1). Empty on Android. */
   blendShapes: XRBlendShape[]
+  /** iOS only: eye poses in world space. */
+  leftEyePose?: XRPose
+  rightEyePose?: XRPose
+  /** iOS only: estimated point in world space the eyes look at. */
+  lookAtPoint?: XRVector3
+  /** Android only: face region poses in world space. */
+  noseTipPose?: XRPose
+  foreheadLeftPose?: XRPose
+  foreheadRightPose?: XRPose
+}
+
+/** Triangle mesh of a trackable, from `getMeshGeometry()`. */
+export interface XRMeshGeometry {
+  id: string
+  /** World pose of the mesh; `vertices` are relative to it. */
+  pose: XRPose
+  vertexCount: number
+  /** float32 `x, y, z` per vertex, in meters. */
+  vertices: ArrayBuffer
+  faceCount: number
+  /** uint32, three vertex indices per triangle. */
+  indices: ArrayBuffer
+  /** Faces only: float32 `u, v` per vertex. */
+  textureCoordinates?: ArrayBuffer
+}
+
+/** Feature points of the latest frame. */
+export interface XRPointCloud {
+  timestamp: number
+  count: number
+  /** float32 `x, y, z` per point, in world space, in meters. */
+  points: ArrayBuffer
+  /** Android only: float32 confidence (0 to 1) per point. */
+  confidence?: ArrayBuffer
+}
+
+/** A camera image written to a JPEG file by `captureHighResolutionFrame()`. */
+export interface XRCapturedFrame {
+  /** JPEG in the sensor's native (landscape) orientation. */
+  path: string
+  timestamp: number
+  width: number
+  height: number
+  /** Camera pose when the image was taken. */
+  pose: XRPose
+  /** Intrinsics in pixels of this image. */
+  intrinsics: XRCameraIntrinsics
+}
+
+export interface XRVideoRecording {
+  /** H.264 MP4 file without audio. */
+  path: string
+  width: number
+  height: number
+  durationSeconds: number
+}
+
+export interface XRGeospatialStatus {
+  state: XRGeospatialState
+  accuracy: XRGeospatialAccuracy
+  reason: XRGeospatialReason
+}
+
+export interface XRGeospatialPose {
+  /** Degrees. */
+  latitude: number
+  longitude: number
+  /** Meters. Android: above the WGS84 ellipsoid. iOS: above sea level. */
+  altitude: number
+  /** Compass direction the camera points to, in degrees clockwise from north. */
+  heading: number
+  /** Camera orientation relative to `x` east, `y` up, `z` south. */
+  orientation: XRQuaternion
+  accuracy: XRGeospatialAccuracy
+  /** Android only: 68% confidence radius, in meters. */
+  horizontalAccuracy?: number
+  verticalAccuracy?: number
+  /** Android only: 68% confidence of the heading, in degrees. */
+  headingAccuracy?: number
+}
+
+export interface XRGeospatialAnchorOptions {
+  /** Degrees. iOS: within about 5 km of the device. */
+  latitude: number
+  longitude: number
+  /**
+   * Meters, measured as `altitudeMode` says. Required for `absolute`;
+   * defaults to 0 otherwise. iOS `terrain` anchors sit on the ground and
+   * reject any other height.
+   */
+  altitude?: number
+  /** Defaults to `absolute` with an `altitude`, and to `terrain` without one. */
+  altitudeMode?: XRAltitudeMode
+  /**
+   * Android only: rotation relative to `x` east, `y` up, `z` south. ARKit geo
+   * anchors always use that frame unrotated; rotate the attached model instead.
+   */
+  orientation?: XRQuaternion
+}
+
+export interface XRStreetscapeGeometry {
+  id: string
+  type: XRStreetscapeGeometryType
+  quality: XRStreetscapeGeometryQuality
+  tracking: boolean
+  pose: XRPose
+  vertexCount: number
+  faceCount: number
+}
+
+export interface XRSemanticFraction {
+  label: XRSemanticLabel
+  /** Share of the image's pixels with this label, from 0 to 1. */
+  fraction: number
+}
+
+/** Per-pixel outdoor scene labels, aligned with the camera image. */
+export interface XRSemanticImage {
+  timestamp: number
+  width: number
+  height: number
+  /** One `XRSemanticLabel` index (0 to 11) per pixel, row-major. */
+  labels: ArrayBuffer
+  /** uint8 confidence per pixel, from 0 to 255. */
+  confidence?: ArrayBuffer
+  fractions: XRSemanticFraction[]
 }
 
 export interface XRDepthFrame {
@@ -339,6 +560,53 @@ export interface XRViewProps extends HybridViewProps {
    * back to estimated planes.
    */
   instantPlacement?: boolean
+  /** iOS only. Images tracked at the same time. Defaults to all, up to 4. */
+  maximumTrackedImages?: number
+  /**
+   * Estimate the real size of detected images instead of trusting
+   * `physicalWidthMeters`; `XRImageAnchor.extent` reports it. Defaults to `false`.
+   */
+  estimateImageScale?: boolean
+  /** iOS only: mostly stationary objects to detect (`world` mode). */
+  detectionObjects?: XRDetectionObject[]
+  /**
+   * iOS 27+ only: moving or handheld objects to track at the full frame rate
+   * (`.referenceobject` files, `world` mode).
+   */
+  trackingObjects?: XRDetectionObject[]
+  /**
+   * iOS only: Apple's animated instructions over the view, shown until the
+   * goal is reached. Defaults to `none`.
+   */
+  coachingOverlay?: XRCoachingGoal
+  /**
+   * Prefer a camera format for `captureHighResolutionFrame()`: ARKit's
+   * recommended format (iOS 16+) or ARCore's largest CPU image (Android,
+   * which also enlarges `getCameraImage()`). Defaults to `false`.
+   */
+  highResolutionCapture?: boolean
+  /** Turns on the camera light, where the device has one. Defaults to `false`. */
+  torch?: boolean
+  /** Continuous autofocus. Unset: on for iOS, off for Android (their defaults). */
+  autoFocus?: boolean
+  /**
+   * Localizes the device on Earth in `world` mode: ARCore Geospatial (needs
+   * Google Cloud credentials) or ARKit geo tracking. Needs the location
+   * permission. Changing it restarts tracking on iOS. Defaults to `false`.
+   */
+  geospatial?: boolean
+  /** Android only: buildings and terrain around the device. Needs `geospatial`. */
+  streetscapeGeometry?: boolean
+  /** Android only: enables `getSemanticImage()`. */
+  sceneSemantics?: boolean
+  /** Android only: enables Cloud Anchors (needs Google Cloud credentials). */
+  cloudAnchors?: boolean
+  /**
+   * iOS only (`world` mode without `geospatial`): share the map with nearby
+   * devices. Send `onCollaborationData` to every peer and pass what they send
+   * to `updateCollaborationData()`.
+   */
+  collaboration?: boolean
   onReady?: () => void
   onFrame?: (frame: XRFrame) => void
   onTrackingStateChange?: (state: XRTrackingState) => void
@@ -363,6 +631,29 @@ export interface XRViewProps extends HybridViewProps {
    * hit test no longer finds a surface.
    */
   onHitTestResult?: (hits: XRHitResult[]) => void
+  /** iOS only: `detectionObjects` and `trackingObjects`. */
+  onObjectAnchorAdded?: (anchor: XRObjectAnchor) => void
+  onObjectAnchorUpdated?: (anchor: XRObjectAnchor) => void
+  onObjectAnchorRemoved?: (anchorId: string) => void
+  /** iOS only: the coaching overlay appeared (`true`) or finished (`false`). */
+  onCoachingOverlayChange?: (active: boolean) => void
+  /** A raycast from `startTrackedRaycast()` moved by more than 1 cm. */
+  onTrackedRaycastUpdate?: (raycastId: string, hits: XRHitResult[]) => void
+  onGeospatialStatusChange?: (status: XRGeospatialStatus) => void
+  /** Android only. Rate-limited by `trackableUpdateMaxHz`. */
+  onStreetscapeGeometryAdded?: (geometry: XRStreetscapeGeometry) => void
+  onStreetscapeGeometryUpdated?: (geometry: XRStreetscapeGeometry) => void
+  onStreetscapeGeometryRemoved?: (geometryId: string) => void
+  /** iOS only. Send `critical` data reliably; the rest may be dropped. */
+  onCollaborationData?: (data: ArrayBuffer, critical: boolean) => void
+  /** iOS only: another device in the collaborative session. */
+  onParticipantAdded?: (participant: XRAnchor) => void
+  onParticipantUpdated?: (participant: XRAnchor) => void
+  onParticipantRemoved?: (participantId: string) => void
+  /** iOS only: an anchor another participant created with `createAnchor()`. */
+  onRemoteAnchorAdded?: (anchor: XRAnchor) => void
+  /** Android only: the dataset from `startSessionPlayback()` reached its end. */
+  onSessionPlaybackFinished?: () => void
   onError?: (message: string) => void
 }
 
@@ -405,6 +696,60 @@ export interface XRViewMethods extends HybridViewMethods {
   addModel(options: XRModelOptions): Promise<string>
   removeModel(modelId: string): void
   setModelTransform(modelId: string, pose: XRPose, scale?: number): void
+  /**
+   * Casts a ray through a normalized view point once and keeps refining where
+   * it hits as the device learns more about the room. Results arrive through
+   * `onTrackedRaycastUpdate`. Returns the raycast's id.
+   */
+  startTrackedRaycast(normalizedX: number, normalizedY: number): Promise<string>
+  stopTrackedRaycast(raycastId: string): void
+  /**
+   * Writes the camera image (without virtual content) to a JPEG file. iOS 16+:
+   * a still photo from ARKit, sharper than the video frames. Android: the CPU
+   * image, whose size `highResolutionCapture` raises.
+   */
+  captureHighResolutionFrame(): Promise<XRCapturedFrame>
+  /**
+   * Mesh of a plane, face, LiDAR mesh anchor (iOS) or streetscape geometry
+   * (Android), by the id its event reported.
+   */
+  getMeshGeometry(id: string): Promise<XRMeshGeometry>
+  /** Feature points of the latest frame. */
+  getPointCloud(): Promise<XRPointCloud>
+  /** Rejects until the geospatial state is `localized`. */
+  getGeospatialPose(): Promise<XRGeospatialPose>
+  /**
+   * Anchors a place on Earth. The anchor is listed in `getAnchors()`, can carry
+   * models, and is removed with `removeAnchor()`.
+   */
+  createGeospatialAnchor(options: XRGeospatialAnchorOptions): Promise<XRAnchor>
+  /** Android only: outdoor scene labels. Needs `sceneSemantics`. */
+  getSemanticImage(): Promise<XRSemanticImage>
+  /** Android only: how well a Cloud Anchor at `pose` would resolve later. */
+  getCloudAnchorQuality(pose: XRPose): Promise<XRCloudAnchorQuality>
+  /**
+   * Android only: uploads an anchor and returns its Cloud Anchor id. `ttlDays`
+   * is 1 to 365 (more than 1 needs keyless authorization).
+   */
+  hostCloudAnchor(anchorId: string, ttlDays: number): Promise<string>
+  /** Android only: finds a hosted anchor in the surroundings. */
+  resolveCloudAnchor(cloudAnchorId: string): Promise<XRAnchor>
+  /** Records what the view shows (camera and models) to an MP4 file. */
+  startVideoRecording(): Promise<void>
+  stopVideoRecording(): Promise<XRVideoRecording>
+  /**
+   * Android only: records camera and sensor data to an ARCore dataset. Pausing
+   * the session or changing its configuration ends the recording.
+   */
+  startSessionRecording(): Promise<void>
+  /** Android only: returns the path of the finished dataset. */
+  stopSessionRecording(): Promise<string>
+  /** Android only: restarts the session from a dataset instead of the camera. */
+  startSessionPlayback(path: string): Promise<void>
+  /** Android only: restarts the session with the live camera. */
+  stopSessionPlayback(): Promise<void>
+  /** iOS only: applies `onCollaborationData` bytes received from a peer. */
+  updateCollaborationData(data: ArrayBuffer): void
 }
 
 export type XRView = HybridView<XRViewProps, XRViewMethods>

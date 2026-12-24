@@ -47,6 +47,10 @@ abstract class HybridMunimXrSpec: HybridObject() {
   @DoNotStrip
   @Keep
   abstract fun requestInstall(): Promise<Boolean>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun checkGeospatialAvailability(latitude: Double, longitude: Double): Promise<XRGeospatialAvailability>
 
   // Default implementation of `HybridObject.toString()`
   override fun toString(): String {

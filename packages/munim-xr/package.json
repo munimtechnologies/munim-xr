@@ -86,7 +86,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@react-native/babel-preset": "0.88.1",
+    "@react-native/babel-preset": "0.88.2",
     "@types/jest": "^30.0.0",
     "@types/react": "^19.3.0",
     "eslint": "^10.15.0",
@@ -98,7 +98,7 @@
     "nitrogen": "0.37.2",
     "prettier": "^3.10.1",
     "react": "19.3.1",
-    "react-native": "0.88.1",
+    "react-native": "0.88.2",
     "react-native-nitro-modules": "0.37.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.72.2"

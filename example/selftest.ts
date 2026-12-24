@@ -1,6 +1,7 @@
 import { Platform } from 'react-native'
 import {
   checkAvailability,
+  checkGeospatialAvailability,
   getXRPlatform,
   getXRSDKVersion,
   isSupported,
@@ -50,6 +51,11 @@ export interface SelfTestEvents {
   bodies: number
   hitResults: number
   lastHitCount: number
+  planeIds: string[]
+  raycastUpdates: number
+  coaching: boolean[]
+  geospatial: string[]
+  collaborationBytes: number
   errors: string[]
 }
 
@@ -64,6 +70,13 @@ export interface SelfTestProps {
    * so React sends `null` for each removed prop.
    */
   stripOptional: boolean
+  /** iOS: the coaching overlay (goal: any plane). */
+  coaching: boolean
+  /** iOS: collaborative session. */
+  collaboration: boolean
+  /** Android: scene semantics, Cloud Anchors. */
+  cloud: boolean
+  geospatial: boolean
 }
 
 export interface SelfTestHost {
@@ -199,6 +212,10 @@ export async function runSelfTest(host: SelfTestHost): Promise<SelfTestReport> {
     environmentTexturing: false,
     reticle: false,
     stripOptional: false,
+    coaching: false,
+    collaboration: false,
+    cloud: false,
+    geospatial: false,
   })
 
   record('module.isSupported', isSupported() ? 'pass' : 'fail', {
@@ -219,6 +236,18 @@ export async function runSelfTest(host: SelfTestHost): Promise<SelfTestReport> {
     'body-tracking',
     'people-occlusion',
     'world-map',
+    'object-detection',
+    'object-tracking',
+    'coaching-overlay',
+    'high-resolution-capture',
+    'torch',
+    'geospatial',
+    'streetscape-geometry',
+    'scene-semantics',
+    'cloud-anchors',
+    'video-recording',
+    'session-recording',
+    'collaboration',
   ] as const) {
     try {
       features[feature] = await checkAvailability(feature)
@@ -329,6 +358,201 @@ export async function runSelfTest(host: SelfTestHost): Promise<SelfTestReport> {
         lastHitCount: events.lastHitCount,
       })
     }
+  })
+
+  // --- Tracked raycast -------------------------------------------------------
+  await attempt('raycast.tracked', async () => {
+    const before = events.raycastUpdates
+    const id = await view().startTrackedRaycast(0.5, 0.5)
+    const delivered = await waitFor(() => events.raycastUpdates > before, 6000)
+    view().stopTrackedRaycast(id)
+    await sleep(500)
+    const stoppedAt = events.raycastUpdates
+    await sleep(1500)
+    const afterStop = events.raycastUpdates - stoppedAt
+    record('raycast.tracked', afterStop > 0 ? 'fail' : delivered ? 'pass' : 'skip', {
+      updates: stoppedAt - before,
+      afterStop,
+      hint: delivered ? undefined : 'the ray hit nothing (scene-dependent)',
+    })
+  })
+
+  // --- Meshes and point cloud ------------------------------------------------
+  await attempt('mesh.plane', async () => {
+    const id = events.planeIds[events.planeIds.length - 1]
+    if (!id) {
+      record('mesh.plane', 'skip', 'no plane in view (scene-dependent)')
+      return
+    }
+    const mesh = await view().getMeshGeometry(id)
+    const vertices = new Float32Array(mesh.vertices)
+    const indices = new Uint32Array(mesh.indices)
+    const ok =
+      mesh.vertexCount >= 3 &&
+      vertices.length === mesh.vertexCount * 3 &&
+      vertices.every(Number.isFinite) &&
+      indices.length === mesh.faceCount * 3 &&
+      indices.every((index) => index < mesh.vertexCount)
+    record('mesh.plane', ok ? 'pass' : 'fail', { vertices: mesh.vertexCount, faces: mesh.faceCount })
+  })
+  await attempt('pointCloud', async () => {
+    const cloud = await view().getPointCloud()
+    const points = new Float32Array(cloud.points)
+    const ok = points.length === cloud.count * 3 && points.every(Number.isFinite)
+    record('pointCloud', ok ? 'pass' : 'fail', { points: cloud.count })
+  })
+
+  // --- High-resolution capture and video -------------------------------------
+  await attempt('capture.highResolution', async () => {
+    const frame = await view().captureHighResolutionFrame()
+    const { cx, cy, imageWidth, imageHeight } = frame.intrinsics
+    const ok =
+      frame.path.endsWith('.jpg') &&
+      frame.width === imageWidth &&
+      frame.height === imageHeight &&
+      cx > 0 && cx < imageWidth && cy > 0 && cy < imageHeight
+    record('capture.highResolution', ok ? 'pass' : 'fail', {
+      size: `${frame.width}x${frame.height}`,
+      path: frame.path,
+    })
+  })
+  await attempt('video.recording', async () => {
+    const camera = await view().getCamera(0.01, 100)
+    const m = camera.pose.matrix
+    const [x, y, z] = [12, 13, 14].map((i) => m[i]! - m[i - 4]! * 0.5) as [number, number, number]
+    // A model in view, so the file shows whether virtual content is recorded.
+    const modelId = await view().addModel({
+      uri: host.modelUri,
+      pose: {
+        position: { x, y, z },
+        orientation: { x: 0, y: 0, z: 0, w: 1 },
+        matrix: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1],
+      },
+    })
+    await view().startVideoRecording()
+    const framesBefore = events.frames
+    await sleep(3000)
+    const frames = events.frames - framesBefore
+    const video = await view().stopVideoRecording()
+    view().removeModel(modelId)
+    const ok =
+      video.path.endsWith('.mp4') &&
+      video.width > 0 &&
+      video.durationSeconds > 2 &&
+      video.durationSeconds < 4 &&
+      frames > 0
+    record('video.recording', ok ? 'pass' : 'fail', { ...video, framesWhileRecording: frames })
+  })
+
+  // --- Platform-specific features ---------------------------------------------
+  await attempt('coachingOverlay', async () => {
+    const errorsBefore = events.errors.length
+    await host.setProps({ coaching: true })
+    await sleep(2500)
+    await host.setProps({ coaching: false })
+    await sleep(500)
+    const errors = events.errors.slice(errorsBefore)
+    // Android reports it on start only, so a running session just goes on.
+    record('coachingOverlay', errors.length === 0 ? 'pass' : 'fail', { active: events.coaching, errors })
+  })
+  await attempt('collaboration', async () => {
+    if (features.collaboration !== 'supported') {
+      record('collaboration', 'skip', 'needs ARKit')
+      return
+    }
+    const errorsBefore = events.errors.length
+    await host.setProps({ collaboration: true })
+    const delivered = await waitFor(() => events.collaborationBytes > 0, 8000)
+    // Bytes that are no collaboration data are reported, not fatal.
+    view().updateCollaborationData(new Uint8Array([1, 2, 3]).buffer)
+    await sleep(500)
+    const errors = events.errors.slice(errorsBefore)
+    await host.setProps({ collaboration: false })
+    const reported = errors.length === 1 && /collaboration data/i.test(errors[0]!)
+    record('collaboration', reported ? (delivered ? 'pass' : 'skip') : 'fail', {
+      bytes: events.collaborationBytes,
+      errors,
+    })
+  })
+  await attempt('cloud.withoutCredentials', async () => {
+    if (features['cloud-anchors'] !== 'supported') {
+      const rejections: string[] = []
+      for (const call of [
+        () => view().resolveCloudAnchor('none'),
+        () => view().getSemanticImage(),
+        () => view().startSessionRecording(),
+      ]) {
+        await call().then(
+          () => undefined,
+          (error: unknown) => rejections.push(message(error))
+        )
+      }
+      record('cloud.withoutCredentials', rejections.length === 3 ? 'pass' : 'fail', rejections)
+      return
+    }
+    await host.setProps({ cloud: true })
+    await sleep(2500)
+    // The example has no Google Cloud credentials: a clean rejection is the pass.
+    try {
+      await view().resolveCloudAnchor('ua-0123456789abcdef0123456789abcdef')
+      record('cloud.withoutCredentials', 'fail', 'resolved a Cloud Anchor that does not exist')
+    } catch (error) {
+      record('cloud.withoutCredentials', 'pass', message(error))
+    }
+    if (features['scene-semantics'] === 'supported') {
+      await attempt('semantics.image', async () => {
+        const image = await view().getSemanticImage()
+        const ok = image.labels.byteLength === image.width * image.height && image.fractions.length === 12
+        record('semantics.image', ok ? 'pass' : 'fail', { size: `${image.width}x${image.height}` })
+      })
+    }
+    await host.setProps({ cloud: false })
+    await sleep(1500)
+  })
+  await attempt('session.recordAndPlay', async () => {
+    if (features['session-recording'] !== 'supported') {
+      record('session.recordAndPlay', 'skip', 'needs ARCore')
+      return
+    }
+    await view().startSessionRecording()
+    await sleep(4000)
+    const path = await view().stopSessionRecording()
+    await view().startSessionPlayback(path)
+    const before = events.frames
+    const played = await waitFor(() => events.frames - before >= 5, 8000)
+    await view().stopSessionPlayback()
+    const live = events.frames
+    const resumed = await waitFor(() => events.frames - live >= 5, 8000)
+    record('session.recordAndPlay', played && resumed ? 'pass' : 'fail', { path, played, resumed })
+  })
+  await attempt('geospatial', async () => {
+    // Without a permission, credentials or coverage this checks clean failures only.
+    let availability: string
+    try {
+      availability = await checkGeospatialAvailability(37.7955, -122.3937)
+    } catch (error) {
+      availability = `error: ${message(error)}`
+    }
+    const errorsBefore = events.errors.length
+    const framesBefore = events.frames
+    await host.setProps({ geospatial: true })
+    const alive = await waitFor(() => events.frames - framesBefore >= 10, 10000)
+    let pose: string
+    try {
+      pose = JSON.stringify(await view().getGeospatialPose())
+    } catch (error) {
+      pose = `rejected: ${message(error)}`
+    }
+    const errors = events.errors.slice(errorsBefore)
+    await host.setProps({ geospatial: false })
+    await sleep(1500)
+    record('geospatial', alive && !availability.startsWith('error') ? 'pass' : 'fail', {
+      feature: features.geospatial,
+      availability,
+      status: events.geospatial,
+      pose,
+      errors,
+    })
   })
 
   // on -> off -> on: removing the prop makes React send `null` (this crashed

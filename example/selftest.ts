@@ -363,7 +363,16 @@ export async function runSelfTest(host: SelfTestHost): Promise<SelfTestReport> {
   // --- Tracked raycast -------------------------------------------------------
   await attempt('raycast.tracked', async () => {
     const before = events.raycastUpdates
-    const id = await view().startTrackedRaycast(0.5, 0.5)
+    let id: string
+    try {
+      id = await view().startTrackedRaycast(0.5, 0.5)
+    } catch (error) {
+      // ARKit refuses while it cannot track. With normal tracking that is a failure.
+      const { trackingState } = await view().getCamera(0.01, 100)
+      if (trackingState === 'normal') throw error
+      record('raycast.tracked', 'skip', { trackingState, error: message(error) })
+      return
+    }
     const delivered = await waitFor(() => events.raycastUpdates > before, 6000)
     view().stopTrackedRaycast(id)
     await sleep(500)

@@ -184,8 +184,9 @@ extension HybridXRView {
           self?.deliverTrackedRaycast(id, results)
         }
         guard entry.raycast != nil else {
+          // ARKit refuses while it cannot track, such as in the dark.
           self.trackedRaycasts[id] = nil
-          throw MunimXrError.notRunning
+          throw MunimXrError.trackedRaycastFailed
         }
         return id
       }

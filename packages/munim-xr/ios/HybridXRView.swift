@@ -1958,6 +1958,7 @@ enum MunimXrError: LocalizedError {
   case videoRecordingInactive
   case videoRecordingFailed(String)
   case notRunning
+  case trackedRaycastFailed
 
   var errorDescription: String? {
     switch self {
@@ -2053,6 +2054,8 @@ enum MunimXrError: LocalizedError {
       return "The video recording failed: \(reason)"
     case .notRunning:
       return "The XR session is not running."
+    case .trackedRaycastFailed:
+      return "ARKit could not start the tracked raycast. Wait until tracking is normal; it needs light and a view of the surroundings."
     }
   }
 }

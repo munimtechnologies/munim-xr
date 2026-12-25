@@ -32,11 +32,15 @@
 namespace margelo::nitro::munimxr { struct XRPose; }
 // Forward declaration of `XRBlendShape` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRBlendShape; }
+// Forward declaration of `XRVector3` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRVector3; }
 
 #include <string>
 #include "XRPose.hpp"
 #include "XRBlendShape.hpp"
 #include <vector>
+#include <optional>
+#include "XRVector3.hpp"
 
 namespace margelo::nitro::munimxr {
 
@@ -50,10 +54,16 @@ namespace margelo::nitro::munimxr {
     XRPose pose     SWIFT_PRIVATE;
     double vertexCount     SWIFT_PRIVATE;
     std::vector<XRBlendShape> blendShapes     SWIFT_PRIVATE;
+    std::optional<XRPose> leftEyePose     SWIFT_PRIVATE;
+    std::optional<XRPose> rightEyePose     SWIFT_PRIVATE;
+    std::optional<XRVector3> lookAtPoint     SWIFT_PRIVATE;
+    std::optional<XRPose> noseTipPose     SWIFT_PRIVATE;
+    std::optional<XRPose> foreheadLeftPose     SWIFT_PRIVATE;
+    std::optional<XRPose> foreheadRightPose     SWIFT_PRIVATE;
 
   public:
     XRFace() = default;
-    explicit XRFace(std::string id, bool tracking, XRPose pose, double vertexCount, std::vector<XRBlendShape> blendShapes): id(id), tracking(tracking), pose(pose), vertexCount(vertexCount), blendShapes(blendShapes) {}
+    explicit XRFace(std::string id, bool tracking, XRPose pose, double vertexCount, std::vector<XRBlendShape> blendShapes, std::optional<XRPose> leftEyePose, std::optional<XRPose> rightEyePose, std::optional<XRVector3> lookAtPoint, std::optional<XRPose> noseTipPose, std::optional<XRPose> foreheadLeftPose, std::optional<XRPose> foreheadRightPose): id(id), tracking(tracking), pose(pose), vertexCount(vertexCount), blendShapes(blendShapes), leftEyePose(leftEyePose), rightEyePose(rightEyePose), lookAtPoint(lookAtPoint), noseTipPose(noseTipPose), foreheadLeftPose(foreheadLeftPose), foreheadRightPose(foreheadRightPose) {}
 
   public:
     friend bool operator==(const XRFace& lhs, const XRFace& rhs) = default;
@@ -73,7 +83,13 @@ namespace margelo::nitro {
         JSIConverter<bool>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "tracking"))),
         JSIConverter<margelo::nitro::munimxr::XRPose>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "pose"))),
         JSIConverter<double>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "vertexCount"))),
-        JSIConverter<std::vector<margelo::nitro::munimxr::XRBlendShape>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "blendShapes")))
+        JSIConverter<std::vector<margelo::nitro::munimxr::XRBlendShape>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "blendShapes"))),
+        JSIConverter<std::optional<margelo::nitro::munimxr::XRPose>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "leftEyePose"))),
+        JSIConverter<std::optional<margelo::nitro::munimxr::XRPose>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "rightEyePose"))),
+        JSIConverter<std::optional<margelo::nitro::munimxr::XRVector3>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "lookAtPoint"))),
+        JSIConverter<std::optional<margelo::nitro::munimxr::XRPose>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "noseTipPose"))),
+        JSIConverter<std::optional<margelo::nitro::munimxr::XRPose>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "foreheadLeftPose"))),
+        JSIConverter<std::optional<margelo::nitro::munimxr::XRPose>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "foreheadRightPose")))
       );
     }
     static inline jsi::Value toJSI(jsi::Runtime& runtime, const margelo::nitro::munimxr::XRFace& arg) {
@@ -83,6 +99,12 @@ namespace margelo::nitro {
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "pose"), JSIConverter<margelo::nitro::munimxr::XRPose>::toJSI(runtime, arg.pose));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "vertexCount"), JSIConverter<double>::toJSI(runtime, arg.vertexCount));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "blendShapes"), JSIConverter<std::vector<margelo::nitro::munimxr::XRBlendShape>>::toJSI(runtime, arg.blendShapes));
+      obj.setProperty(runtime, PropNameIDCache::get(runtime, "leftEyePose"), JSIConverter<std::optional<margelo::nitro::munimxr::XRPose>>::toJSI(runtime, arg.leftEyePose));
+      obj.setProperty(runtime, PropNameIDCache::get(runtime, "rightEyePose"), JSIConverter<std::optional<margelo::nitro::munimxr::XRPose>>::toJSI(runtime, arg.rightEyePose));
+      obj.setProperty(runtime, PropNameIDCache::get(runtime, "lookAtPoint"), JSIConverter<std::optional<margelo::nitro::munimxr::XRVector3>>::toJSI(runtime, arg.lookAtPoint));
+      obj.setProperty(runtime, PropNameIDCache::get(runtime, "noseTipPose"), JSIConverter<std::optional<margelo::nitro::munimxr::XRPose>>::toJSI(runtime, arg.noseTipPose));
+      obj.setProperty(runtime, PropNameIDCache::get(runtime, "foreheadLeftPose"), JSIConverter<std::optional<margelo::nitro::munimxr::XRPose>>::toJSI(runtime, arg.foreheadLeftPose));
+      obj.setProperty(runtime, PropNameIDCache::get(runtime, "foreheadRightPose"), JSIConverter<std::optional<margelo::nitro::munimxr::XRPose>>::toJSI(runtime, arg.foreheadRightPose));
       return obj;
     }
     static inline bool canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
@@ -98,6 +120,12 @@ namespace margelo::nitro {
       if (!JSIConverter<margelo::nitro::munimxr::XRPose>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "pose")))) return false;
       if (!JSIConverter<double>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "vertexCount")))) return false;
       if (!JSIConverter<std::vector<margelo::nitro::munimxr::XRBlendShape>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "blendShapes")))) return false;
+      if (!JSIConverter<std::optional<margelo::nitro::munimxr::XRPose>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "leftEyePose")))) return false;
+      if (!JSIConverter<std::optional<margelo::nitro::munimxr::XRPose>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "rightEyePose")))) return false;
+      if (!JSIConverter<std::optional<margelo::nitro::munimxr::XRVector3>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "lookAtPoint")))) return false;
+      if (!JSIConverter<std::optional<margelo::nitro::munimxr::XRPose>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "noseTipPose")))) return false;
+      if (!JSIConverter<std::optional<margelo::nitro::munimxr::XRPose>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "foreheadLeftPose")))) return false;
+      if (!JSIConverter<std::optional<margelo::nitro::munimxr::XRPose>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "foreheadRightPose")))) return false;
       return true;
     }
   };

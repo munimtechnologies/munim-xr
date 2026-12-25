@@ -41,6 +41,18 @@ namespace margelo::nitro::munimxr {
     BODY_TRACKING      SWIFT_NAME(bodyTracking) = 9,
     PEOPLE_OCCLUSION      SWIFT_NAME(peopleOcclusion) = 10,
     WORLD_MAP      SWIFT_NAME(worldMap) = 11,
+    OBJECT_DETECTION      SWIFT_NAME(objectDetection) = 12,
+    OBJECT_TRACKING      SWIFT_NAME(objectTracking) = 13,
+    COACHING_OVERLAY      SWIFT_NAME(coachingOverlay) = 14,
+    HIGH_RESOLUTION_CAPTURE      SWIFT_NAME(highResolutionCapture) = 15,
+    TORCH      SWIFT_NAME(torch) = 16,
+    GEOSPATIAL      SWIFT_NAME(geospatial) = 17,
+    STREETSCAPE_GEOMETRY      SWIFT_NAME(streetscapeGeometry) = 18,
+    SCENE_SEMANTICS      SWIFT_NAME(sceneSemantics) = 19,
+    CLOUD_ANCHORS      SWIFT_NAME(cloudAnchors) = 20,
+    VIDEO_RECORDING      SWIFT_NAME(videoRecording) = 21,
+    SESSION_RECORDING      SWIFT_NAME(sessionRecording) = 22,
+    COLLABORATION      SWIFT_NAME(collaboration) = 23,
   } CLOSED_ENUM;
 
 } // namespace margelo::nitro::munimxr
@@ -65,6 +77,18 @@ namespace margelo::nitro {
         case hashString("body-tracking"): return margelo::nitro::munimxr::XRFeature::BODY_TRACKING;
         case hashString("people-occlusion"): return margelo::nitro::munimxr::XRFeature::PEOPLE_OCCLUSION;
         case hashString("world-map"): return margelo::nitro::munimxr::XRFeature::WORLD_MAP;
+        case hashString("object-detection"): return margelo::nitro::munimxr::XRFeature::OBJECT_DETECTION;
+        case hashString("object-tracking"): return margelo::nitro::munimxr::XRFeature::OBJECT_TRACKING;
+        case hashString("coaching-overlay"): return margelo::nitro::munimxr::XRFeature::COACHING_OVERLAY;
+        case hashString("high-resolution-capture"): return margelo::nitro::munimxr::XRFeature::HIGH_RESOLUTION_CAPTURE;
+        case hashString("torch"): return margelo::nitro::munimxr::XRFeature::TORCH;
+        case hashString("geospatial"): return margelo::nitro::munimxr::XRFeature::GEOSPATIAL;
+        case hashString("streetscape-geometry"): return margelo::nitro::munimxr::XRFeature::STREETSCAPE_GEOMETRY;
+        case hashString("scene-semantics"): return margelo::nitro::munimxr::XRFeature::SCENE_SEMANTICS;
+        case hashString("cloud-anchors"): return margelo::nitro::munimxr::XRFeature::CLOUD_ANCHORS;
+        case hashString("video-recording"): return margelo::nitro::munimxr::XRFeature::VIDEO_RECORDING;
+        case hashString("session-recording"): return margelo::nitro::munimxr::XRFeature::SESSION_RECORDING;
+        case hashString("collaboration"): return margelo::nitro::munimxr::XRFeature::COLLABORATION;
         default: [[unlikely]]
           throw std::invalid_argument("Cannot convert \"" + unionValue + "\" to enum XRFeature - invalid value!");
       }
@@ -83,6 +107,18 @@ namespace margelo::nitro {
         case margelo::nitro::munimxr::XRFeature::BODY_TRACKING: return JSIConverter<std::string>::toJSI(runtime, "body-tracking");
         case margelo::nitro::munimxr::XRFeature::PEOPLE_OCCLUSION: return JSIConverter<std::string>::toJSI(runtime, "people-occlusion");
         case margelo::nitro::munimxr::XRFeature::WORLD_MAP: return JSIConverter<std::string>::toJSI(runtime, "world-map");
+        case margelo::nitro::munimxr::XRFeature::OBJECT_DETECTION: return JSIConverter<std::string>::toJSI(runtime, "object-detection");
+        case margelo::nitro::munimxr::XRFeature::OBJECT_TRACKING: return JSIConverter<std::string>::toJSI(runtime, "object-tracking");
+        case margelo::nitro::munimxr::XRFeature::COACHING_OVERLAY: return JSIConverter<std::string>::toJSI(runtime, "coaching-overlay");
+        case margelo::nitro::munimxr::XRFeature::HIGH_RESOLUTION_CAPTURE: return JSIConverter<std::string>::toJSI(runtime, "high-resolution-capture");
+        case margelo::nitro::munimxr::XRFeature::TORCH: return JSIConverter<std::string>::toJSI(runtime, "torch");
+        case margelo::nitro::munimxr::XRFeature::GEOSPATIAL: return JSIConverter<std::string>::toJSI(runtime, "geospatial");
+        case margelo::nitro::munimxr::XRFeature::STREETSCAPE_GEOMETRY: return JSIConverter<std::string>::toJSI(runtime, "streetscape-geometry");
+        case margelo::nitro::munimxr::XRFeature::SCENE_SEMANTICS: return JSIConverter<std::string>::toJSI(runtime, "scene-semantics");
+        case margelo::nitro::munimxr::XRFeature::CLOUD_ANCHORS: return JSIConverter<std::string>::toJSI(runtime, "cloud-anchors");
+        case margelo::nitro::munimxr::XRFeature::VIDEO_RECORDING: return JSIConverter<std::string>::toJSI(runtime, "video-recording");
+        case margelo::nitro::munimxr::XRFeature::SESSION_RECORDING: return JSIConverter<std::string>::toJSI(runtime, "session-recording");
+        case margelo::nitro::munimxr::XRFeature::COLLABORATION: return JSIConverter<std::string>::toJSI(runtime, "collaboration");
         default: [[unlikely]]
           throw std::invalid_argument("Cannot convert XRFeature to JS - invalid value: "
                                     + std::to_string(static_cast<int>(arg)) + "!");
@@ -106,6 +142,18 @@ namespace margelo::nitro {
         case hashString("body-tracking"):
         case hashString("people-occlusion"):
         case hashString("world-map"):
+        case hashString("object-detection"):
+        case hashString("object-tracking"):
+        case hashString("coaching-overlay"):
+        case hashString("high-resolution-capture"):
+        case hashString("torch"):
+        case hashString("geospatial"):
+        case hashString("streetscape-geometry"):
+        case hashString("scene-semantics"):
+        case hashString("cloud-anchors"):
+        case hashString("video-recording"):
+        case hashString("session-recording"):
+        case hashString("collaboration"):
           return true;
         default:
           return false;

@@ -124,6 +124,71 @@ void JHybridXRViewStateUpdater::updateViewProps(jni::alias_ref<jni::JClass> /* c
     hybridView->setInstantPlacement(newProps->instantPlacement.get());
   }
   if (oldProps == nullptr
+        ? newProps->maximumTrackedImages.isProvided()
+        : !newProps->maximumTrackedImages.hasSameValue(oldProps->maximumTrackedImages)) {
+    hybridView->setMaximumTrackedImages(newProps->maximumTrackedImages.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->estimateImageScale.isProvided()
+        : !newProps->estimateImageScale.hasSameValue(oldProps->estimateImageScale)) {
+    hybridView->setEstimateImageScale(newProps->estimateImageScale.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->detectionObjects.isProvided()
+        : !newProps->detectionObjects.hasSameValue(oldProps->detectionObjects)) {
+    hybridView->setDetectionObjects(newProps->detectionObjects.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->trackingObjects.isProvided()
+        : !newProps->trackingObjects.hasSameValue(oldProps->trackingObjects)) {
+    hybridView->setTrackingObjects(newProps->trackingObjects.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->coachingOverlay.isProvided()
+        : !newProps->coachingOverlay.hasSameValue(oldProps->coachingOverlay)) {
+    hybridView->setCoachingOverlay(newProps->coachingOverlay.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->highResolutionCapture.isProvided()
+        : !newProps->highResolutionCapture.hasSameValue(oldProps->highResolutionCapture)) {
+    hybridView->setHighResolutionCapture(newProps->highResolutionCapture.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->torch.isProvided()
+        : !newProps->torch.hasSameValue(oldProps->torch)) {
+    hybridView->setTorch(newProps->torch.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->autoFocus.isProvided()
+        : !newProps->autoFocus.hasSameValue(oldProps->autoFocus)) {
+    hybridView->setAutoFocus(newProps->autoFocus.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->geospatial.isProvided()
+        : !newProps->geospatial.hasSameValue(oldProps->geospatial)) {
+    hybridView->setGeospatial(newProps->geospatial.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->streetscapeGeometry.isProvided()
+        : !newProps->streetscapeGeometry.hasSameValue(oldProps->streetscapeGeometry)) {
+    hybridView->setStreetscapeGeometry(newProps->streetscapeGeometry.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->sceneSemantics.isProvided()
+        : !newProps->sceneSemantics.hasSameValue(oldProps->sceneSemantics)) {
+    hybridView->setSceneSemantics(newProps->sceneSemantics.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->cloudAnchors.isProvided()
+        : !newProps->cloudAnchors.hasSameValue(oldProps->cloudAnchors)) {
+    hybridView->setCloudAnchors(newProps->cloudAnchors.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->collaboration.isProvided()
+        : !newProps->collaboration.hasSameValue(oldProps->collaboration)) {
+    hybridView->setCollaboration(newProps->collaboration.get());
+  }
+  if (oldProps == nullptr
         ? newProps->onReady.isProvided()
         : !newProps->onReady.hasSameValue(oldProps->onReady)) {
     hybridView->setOnReady(newProps->onReady.get());
@@ -217,6 +282,81 @@ void JHybridXRViewStateUpdater::updateViewProps(jni::alias_ref<jni::JClass> /* c
         ? newProps->onHitTestResult.isProvided()
         : !newProps->onHitTestResult.hasSameValue(oldProps->onHitTestResult)) {
     hybridView->setOnHitTestResult(newProps->onHitTestResult.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->onObjectAnchorAdded.isProvided()
+        : !newProps->onObjectAnchorAdded.hasSameValue(oldProps->onObjectAnchorAdded)) {
+    hybridView->setOnObjectAnchorAdded(newProps->onObjectAnchorAdded.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->onObjectAnchorUpdated.isProvided()
+        : !newProps->onObjectAnchorUpdated.hasSameValue(oldProps->onObjectAnchorUpdated)) {
+    hybridView->setOnObjectAnchorUpdated(newProps->onObjectAnchorUpdated.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->onObjectAnchorRemoved.isProvided()
+        : !newProps->onObjectAnchorRemoved.hasSameValue(oldProps->onObjectAnchorRemoved)) {
+    hybridView->setOnObjectAnchorRemoved(newProps->onObjectAnchorRemoved.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->onCoachingOverlayChange.isProvided()
+        : !newProps->onCoachingOverlayChange.hasSameValue(oldProps->onCoachingOverlayChange)) {
+    hybridView->setOnCoachingOverlayChange(newProps->onCoachingOverlayChange.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->onTrackedRaycastUpdate.isProvided()
+        : !newProps->onTrackedRaycastUpdate.hasSameValue(oldProps->onTrackedRaycastUpdate)) {
+    hybridView->setOnTrackedRaycastUpdate(newProps->onTrackedRaycastUpdate.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->onGeospatialStatusChange.isProvided()
+        : !newProps->onGeospatialStatusChange.hasSameValue(oldProps->onGeospatialStatusChange)) {
+    hybridView->setOnGeospatialStatusChange(newProps->onGeospatialStatusChange.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->onStreetscapeGeometryAdded.isProvided()
+        : !newProps->onStreetscapeGeometryAdded.hasSameValue(oldProps->onStreetscapeGeometryAdded)) {
+    hybridView->setOnStreetscapeGeometryAdded(newProps->onStreetscapeGeometryAdded.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->onStreetscapeGeometryUpdated.isProvided()
+        : !newProps->onStreetscapeGeometryUpdated.hasSameValue(oldProps->onStreetscapeGeometryUpdated)) {
+    hybridView->setOnStreetscapeGeometryUpdated(newProps->onStreetscapeGeometryUpdated.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->onStreetscapeGeometryRemoved.isProvided()
+        : !newProps->onStreetscapeGeometryRemoved.hasSameValue(oldProps->onStreetscapeGeometryRemoved)) {
+    hybridView->setOnStreetscapeGeometryRemoved(newProps->onStreetscapeGeometryRemoved.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->onCollaborationData.isProvided()
+        : !newProps->onCollaborationData.hasSameValue(oldProps->onCollaborationData)) {
+    hybridView->setOnCollaborationData(newProps->onCollaborationData.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->onParticipantAdded.isProvided()
+        : !newProps->onParticipantAdded.hasSameValue(oldProps->onParticipantAdded)) {
+    hybridView->setOnParticipantAdded(newProps->onParticipantAdded.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->onParticipantUpdated.isProvided()
+        : !newProps->onParticipantUpdated.hasSameValue(oldProps->onParticipantUpdated)) {
+    hybridView->setOnParticipantUpdated(newProps->onParticipantUpdated.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->onParticipantRemoved.isProvided()
+        : !newProps->onParticipantRemoved.hasSameValue(oldProps->onParticipantRemoved)) {
+    hybridView->setOnParticipantRemoved(newProps->onParticipantRemoved.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->onRemoteAnchorAdded.isProvided()
+        : !newProps->onRemoteAnchorAdded.hasSameValue(oldProps->onRemoteAnchorAdded)) {
+    hybridView->setOnRemoteAnchorAdded(newProps->onRemoteAnchorAdded.get());
+  }
+  if (oldProps == nullptr
+        ? newProps->onSessionPlaybackFinished.isProvided()
+        : !newProps->onSessionPlaybackFinished.hasSameValue(oldProps->onSessionPlaybackFinished)) {
+    hybridView->setOnSessionPlaybackFinished(newProps->onSessionPlaybackFinished.get());
   }
   if (oldProps == nullptr
         ? newProps->onError.isProvided()

@@ -41,6 +41,30 @@ public extension XRFeature {
         self = .peopleOcclusion
       case "world-map":
         self = .worldMap
+      case "object-detection":
+        self = .objectDetection
+      case "object-tracking":
+        self = .objectTracking
+      case "coaching-overlay":
+        self = .coachingOverlay
+      case "high-resolution-capture":
+        self = .highResolutionCapture
+      case "torch":
+        self = .torch
+      case "geospatial":
+        self = .geospatial
+      case "streetscape-geometry":
+        self = .streetscapeGeometry
+      case "scene-semantics":
+        self = .sceneSemantics
+      case "cloud-anchors":
+        self = .cloudAnchors
+      case "video-recording":
+        self = .videoRecording
+      case "session-recording":
+        self = .sessionRecording
+      case "collaboration":
+        self = .collaboration
       default:
         return nil
     }
@@ -75,6 +99,30 @@ public extension XRFeature {
         return "people-occlusion"
       case .worldMap:
         return "world-map"
+      case .objectDetection:
+        return "object-detection"
+      case .objectTracking:
+        return "object-tracking"
+      case .coachingOverlay:
+        return "coaching-overlay"
+      case .highResolutionCapture:
+        return "high-resolution-capture"
+      case .torch:
+        return "torch"
+      case .geospatial:
+        return "geospatial"
+      case .streetscapeGeometry:
+        return "streetscape-geometry"
+      case .sceneSemantics:
+        return "scene-semantics"
+      case .cloudAnchors:
+        return "cloud-anchors"
+      case .videoRecording:
+        return "video-recording"
+      case .sessionRecording:
+        return "session-recording"
+      case .collaboration:
+        return "collaboration"
     }
   }
 }

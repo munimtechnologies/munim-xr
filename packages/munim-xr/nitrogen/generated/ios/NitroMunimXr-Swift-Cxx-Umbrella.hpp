@@ -12,6 +12,8 @@
 namespace margelo::nitro::munimxr { class HybridMunimXrSpec; }
 // Forward declaration of `HybridXRViewSpec` to properly resolve imports.
 namespace margelo::nitro::munimxr { class HybridXRViewSpec; }
+// Forward declaration of `XRAltitudeMode` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRAltitudeMode; }
 // Forward declaration of `XRAnchor` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRAnchor; }
 // Forward declaration of `XRAvailability` to properly resolve imports.
@@ -28,6 +30,12 @@ namespace margelo::nitro::munimxr { struct XRCameraImage; }
 namespace margelo::nitro::munimxr { struct XRCameraIntrinsics; }
 // Forward declaration of `XRCamera` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRCamera; }
+// Forward declaration of `XRCapturedFrame` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRCapturedFrame; }
+// Forward declaration of `XRCloudAnchorQuality` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRCloudAnchorQuality; }
+// Forward declaration of `XRCoachingGoal` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRCoachingGoal; }
 // Forward declaration of `XRContinuousHitTest` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRContinuousHitTest; }
 // Forward declaration of `XRDepthFormat` to properly resolve imports.
@@ -36,6 +44,8 @@ namespace margelo::nitro::munimxr { enum class XRDepthFormat; }
 namespace margelo::nitro::munimxr { struct XRDepthFrame; }
 // Forward declaration of `XRDetectionImage` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRDetectionImage; }
+// Forward declaration of `XRDetectionObject` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRDetectionObject; }
 // Forward declaration of `XREnvironmentTexturing` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XREnvironmentTexturing; }
 // Forward declaration of `XRFace` to properly resolve imports.
@@ -44,12 +54,28 @@ namespace margelo::nitro::munimxr { struct XRFace; }
 namespace margelo::nitro::munimxr { enum class XRFeature; }
 // Forward declaration of `XRFrame` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRFrame; }
+// Forward declaration of `XRGeospatialAccuracy` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRGeospatialAccuracy; }
+// Forward declaration of `XRGeospatialAnchorOptions` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRGeospatialAnchorOptions; }
+// Forward declaration of `XRGeospatialAvailability` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRGeospatialAvailability; }
+// Forward declaration of `XRGeospatialPose` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRGeospatialPose; }
+// Forward declaration of `XRGeospatialReason` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRGeospatialReason; }
+// Forward declaration of `XRGeospatialState` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRGeospatialState; }
+// Forward declaration of `XRGeospatialStatus` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRGeospatialStatus; }
 // Forward declaration of `XRHitResult` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRHitResult; }
 // Forward declaration of `XRHitType` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRHitType; }
 // Forward declaration of `XRImageAnchor` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRImageAnchor; }
+// Forward declaration of `XRImageTrackingMethod` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRImageTrackingMethod; }
 // Forward declaration of `XRLightEstimate` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRLightEstimate; }
 // Forward declaration of `XRLightEstimationMode` to properly resolve imports.
@@ -60,8 +86,12 @@ namespace margelo::nitro::munimxr { struct XRMeshAnchor; }
 namespace margelo::nitro::munimxr { struct XRMeshClassificationCount; }
 // Forward declaration of `XRMeshClassification` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRMeshClassification; }
+// Forward declaration of `XRMeshGeometry` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRMeshGeometry; }
 // Forward declaration of `XRModelOptions` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRModelOptions; }
+// Forward declaration of `XRObjectAnchor` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRObjectAnchor; }
 // Forward declaration of `XRPlaneAlignment` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRPlaneAlignment; }
 // Forward declaration of `XRPlaneClassification` to properly resolve imports.
@@ -70,26 +100,43 @@ namespace margelo::nitro::munimxr { enum class XRPlaneClassification; }
 namespace margelo::nitro::munimxr { enum class XRPlaneDetection; }
 // Forward declaration of `XRPlane` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRPlane; }
+// Forward declaration of `XRPointCloud` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRPointCloud; }
 // Forward declaration of `XRPose` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRPose; }
 // Forward declaration of `XRQuaternion` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRQuaternion; }
 // Forward declaration of `XRSceneReconstruction` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRSceneReconstruction; }
+// Forward declaration of `XRSemanticFraction` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRSemanticFraction; }
+// Forward declaration of `XRSemanticImage` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRSemanticImage; }
+// Forward declaration of `XRSemanticLabel` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRSemanticLabel; }
 // Forward declaration of `XRSessionMode` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRSessionMode; }
+// Forward declaration of `XRStreetscapeGeometryQuality` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRStreetscapeGeometryQuality; }
+// Forward declaration of `XRStreetscapeGeometryType` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRStreetscapeGeometryType; }
+// Forward declaration of `XRStreetscapeGeometry` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRStreetscapeGeometry; }
 // Forward declaration of `XRTrackingStateReason` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRTrackingStateReason; }
 // Forward declaration of `XRTrackingState` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRTrackingState; }
 // Forward declaration of `XRVector3` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRVector3; }
+// Forward declaration of `XRVideoRecording` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRVideoRecording; }
 // Forward declaration of `XRWorldMappingStatus` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRWorldMappingStatus; }
 
 // Include C++ defined types
 #include "HybridMunimXrSpec.hpp"
 #include "HybridXRViewSpec.hpp"
+#include "XRAltitudeMode.hpp"
 #include "XRAnchor.hpp"
 #include "XRAvailability.hpp"
 #include "XRBlendShape.hpp"
@@ -98,34 +145,56 @@ namespace margelo::nitro::munimxr { enum class XRWorldMappingStatus; }
 #include "XRCamera.hpp"
 #include "XRCameraImage.hpp"
 #include "XRCameraIntrinsics.hpp"
+#include "XRCapturedFrame.hpp"
+#include "XRCloudAnchorQuality.hpp"
+#include "XRCoachingGoal.hpp"
 #include "XRContinuousHitTest.hpp"
 #include "XRDepthFormat.hpp"
 #include "XRDepthFrame.hpp"
 #include "XRDetectionImage.hpp"
+#include "XRDetectionObject.hpp"
 #include "XREnvironmentTexturing.hpp"
 #include "XRFace.hpp"
 #include "XRFeature.hpp"
 #include "XRFrame.hpp"
+#include "XRGeospatialAccuracy.hpp"
+#include "XRGeospatialAnchorOptions.hpp"
+#include "XRGeospatialAvailability.hpp"
+#include "XRGeospatialPose.hpp"
+#include "XRGeospatialReason.hpp"
+#include "XRGeospatialState.hpp"
+#include "XRGeospatialStatus.hpp"
 #include "XRHitResult.hpp"
 #include "XRHitType.hpp"
 #include "XRImageAnchor.hpp"
+#include "XRImageTrackingMethod.hpp"
 #include "XRLightEstimate.hpp"
 #include "XRLightEstimationMode.hpp"
 #include "XRMeshAnchor.hpp"
 #include "XRMeshClassification.hpp"
 #include "XRMeshClassificationCount.hpp"
+#include "XRMeshGeometry.hpp"
 #include "XRModelOptions.hpp"
+#include "XRObjectAnchor.hpp"
 #include "XRPlane.hpp"
 #include "XRPlaneAlignment.hpp"
 #include "XRPlaneClassification.hpp"
 #include "XRPlaneDetection.hpp"
+#include "XRPointCloud.hpp"
 #include "XRPose.hpp"
 #include "XRQuaternion.hpp"
 #include "XRSceneReconstruction.hpp"
+#include "XRSemanticFraction.hpp"
+#include "XRSemanticImage.hpp"
+#include "XRSemanticLabel.hpp"
 #include "XRSessionMode.hpp"
+#include "XRStreetscapeGeometry.hpp"
+#include "XRStreetscapeGeometryQuality.hpp"
+#include "XRStreetscapeGeometryType.hpp"
 #include "XRTrackingState.hpp"
 #include "XRTrackingStateReason.hpp"
 #include "XRVector3.hpp"
+#include "XRVideoRecording.hpp"
 #include "XRWorldMappingStatus.hpp"
 #include <NitroModules/ArrayBuffer.hpp>
 #include <NitroModules/Promise.hpp>

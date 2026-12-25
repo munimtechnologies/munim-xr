@@ -18,6 +18,19 @@ export type XRAvailability =
  * - `body-tracking`: `mode="body"` sessions (iOS only)
  * - `people-occlusion`: `peopleOcclusion` (iOS only)
  * - `world-map`: `saveWorldMap()` / `loadWorldMap()` (iOS only)
+ * - `object-detection`: `detectionObjects` (iOS only)
+ * - `object-tracking`: `trackingObjects` (iOS 27+ only)
+ * - `coaching-overlay`: `coachingOverlay` (iOS only)
+ * - `high-resolution-capture`: `captureHighResolutionFrame()`
+ * - `torch`: the `torch` prop
+ * - `geospatial`: the `geospatial` prop. Says nothing about credentials or
+ *   coverage; see `checkGeospatialAvailability()`
+ * - `streetscape-geometry`: `streetscapeGeometry` (Android only)
+ * - `scene-semantics`: `getSemanticImage()` (Android only)
+ * - `cloud-anchors`: hosting and resolving Cloud Anchors (Android only)
+ * - `video-recording`: `startVideoRecording()`
+ * - `session-recording`: ARCore dataset recording and playback (Android only)
+ * - `collaboration`: collaborative sessions (iOS only)
  */
 export type XRFeature =
   | 'world-tracking'
@@ -32,6 +45,32 @@ export type XRFeature =
   | 'body-tracking'
   | 'people-occlusion'
   | 'world-map'
+  | 'object-detection'
+  | 'object-tracking'
+  | 'coaching-overlay'
+  | 'high-resolution-capture'
+  | 'torch'
+  | 'geospatial'
+  | 'streetscape-geometry'
+  | 'scene-semantics'
+  | 'cloud-anchors'
+  | 'video-recording'
+  | 'session-recording'
+  | 'collaboration'
+
+/**
+ * Whether visual localization covers a place. `unavailable`: no street-level
+ * data there (Android then falls back to GPS and compass). `not-authorized`:
+ * the Google Cloud credentials are missing or rejected.
+ */
+export type XRGeospatialAvailability =
+  | 'available'
+  | 'unavailable'
+  | 'unsupported'
+  | 'not-authorized'
+  | 'resource-exhausted'
+  | 'network-error'
+  | 'unknown'
 
 export interface MunimXr extends HybridObject<{
   ios: 'swift'
@@ -52,4 +91,8 @@ export interface MunimXr extends HybridObject<{
    */
   checkAvailability(feature: XRFeature): Promise<XRAvailability>
   requestInstall(): Promise<boolean>
+  checkGeospatialAvailability(
+    latitude: number,
+    longitude: number
+  ): Promise<XRGeospatialAvailability>
 }

@@ -10,9 +10,11 @@
 #include <fbjni/fbjni.h>
 #include "XRImageAnchor.hpp"
 
+#include "JXRImageTrackingMethod.hpp"
 #include "JXRPose.hpp"
 #include "JXRQuaternion.hpp"
 #include "JXRVector3.hpp"
+#include "XRImageTrackingMethod.hpp"
 #include "XRPose.hpp"
 #include "XRQuaternion.hpp"
 #include "XRVector3.hpp"
@@ -48,12 +50,15 @@ namespace margelo::nitro::munimxr {
       jni::local_ref<JXRPose> pose = this->getFieldValue(fieldPose);
       static const auto fieldExtent = clazz->getField<JXRVector3>("extent");
       jni::local_ref<JXRVector3> extent = this->getFieldValue(fieldExtent);
+      static const auto fieldTrackingMethod = clazz->getField<JXRImageTrackingMethod>("trackingMethod");
+      jni::local_ref<JXRImageTrackingMethod> trackingMethod = this->getFieldValue(fieldTrackingMethod);
       return XRImageAnchor(
         id->toStdString(),
         name->toStdString(),
         static_cast<bool>(tracking),
         pose->toCpp(),
-        extent->toCpp()
+        extent->toCpp(),
+        trackingMethod->toCpp()
       );
     }
 
@@ -63,7 +68,7 @@ namespace margelo::nitro::munimxr {
      */
     [[maybe_unused]]
     static jni::local_ref<JXRImageAnchor::javaobject> fromCpp(const XRImageAnchor& value) {
-      using JSignature = JXRImageAnchor(jni::alias_ref<jni::JString>, jni::alias_ref<jni::JString>, jboolean, jni::alias_ref<JXRPose>, jni::alias_ref<JXRVector3>);
+      using JSignature = JXRImageAnchor(jni::alias_ref<jni::JString>, jni::alias_ref<jni::JString>, jboolean, jni::alias_ref<JXRPose>, jni::alias_ref<JXRVector3>, jni::alias_ref<JXRImageTrackingMethod>);
       static const auto clazz = javaClassStatic();
       static const auto create = clazz->getStaticMethod<JSignature>("fromCpp");
       return create(
@@ -72,7 +77,8 @@ namespace margelo::nitro::munimxr {
         jni::make_jstring(value.name),
         value.tracking,
         JXRPose::fromCpp(value.pose),
-        JXRVector3::fromCpp(value.extent)
+        JXRVector3::fromCpp(value.extent),
+        JXRImageTrackingMethod::fromCpp(value.trackingMethod)
       );
     }
   };

@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Geospatial on both platforms: the `geospatial` prop, `getGeospatialPose()`, `createGeospatialAnchor()`, `onGeospatialStatusChange` and `checkGeospatialAvailability()`, over ARCore Geospatial (absolute, terrain and rooftop anchors) and ARKit geo tracking (absolute and terrain anchors).
+- Android: Cloud Anchors (`cloudAnchors`, `getCloudAnchorQuality`, `hostCloudAnchor`, `resolveCloudAnchor`), Streetscape Geometry (`streetscapeGeometry` and its events), Scene Semantics (`sceneSemantics`, `getSemanticImage`), and ARCore dataset recording and playback (`startSessionRecording`, `stopSessionRecording`, `startSessionPlayback`, `stopSessionPlayback`, `onSessionPlaybackFinished`).
+- Config plugin options `geospatial`, `locationPermission`, `arcoreApiKey` and `arcoreKeylessAuth`. The Google Play services they need are linked only when they are set.
+- iOS: `detectionObjects`, `trackingObjects` (iOS 27) and the object anchor events; `coachingOverlay` with `onCoachingOverlayChange`; collaborative sessions (`collaboration`, `onCollaborationData`, `updateCollaborationData`, participant events, `onRemoteAnchorAdded`); `maximumTrackedImages`.
+- `startVideoRecording()` and `stopVideoRecording()` record the camera feed and models to an MP4 file on both platforms.
+- `captureHighResolutionFrame()` and the `highResolutionCapture` prop: ARKit still photos (iOS 16) and ARCore's largest CPU image, as JPEG with pose and intrinsics.
+- `startTrackedRaycast()`, `stopTrackedRaycast()` and `onTrackedRaycastUpdate` on both platforms.
+- `getMeshGeometry()` for planes, faces, LiDAR meshes and streetscape geometry, and `getPointCloud()`.
+- `torch`, `autoFocus` and `estimateImageScale` props, and `XRImageAnchor.trackingMethod`.
+- Faces: all 52 ARKit blend shapes (previously 10), eye poses and look-at point on iOS; nose tip and forehead poses on Android.
+- `checkAvailability` reports the new features.
+
+### Changed
+
+- ARCore 1.58.0 (bug fixes only; it adds no API). React Native 0.88.2 and Expo SDK 58.1.5 in the example and development dependencies.
+- Android: the view prefers an EGL config that video encoders accept, and falls back to the previous one.
+
 ## [0.6.0] - 2026-11-16
 
 ### Added

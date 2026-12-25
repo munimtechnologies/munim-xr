@@ -78,6 +78,42 @@ namespace margelo::nitro::munimxr {
         case XRFeature::WORLD_MAP:
           static const auto fieldWORLD_MAP = clazz->getStaticField<JXRFeature>("WORLD_MAP");
           return clazz->getStaticFieldValue(fieldWORLD_MAP);
+        case XRFeature::OBJECT_DETECTION:
+          static const auto fieldOBJECT_DETECTION = clazz->getStaticField<JXRFeature>("OBJECT_DETECTION");
+          return clazz->getStaticFieldValue(fieldOBJECT_DETECTION);
+        case XRFeature::OBJECT_TRACKING:
+          static const auto fieldOBJECT_TRACKING = clazz->getStaticField<JXRFeature>("OBJECT_TRACKING");
+          return clazz->getStaticFieldValue(fieldOBJECT_TRACKING);
+        case XRFeature::COACHING_OVERLAY:
+          static const auto fieldCOACHING_OVERLAY = clazz->getStaticField<JXRFeature>("COACHING_OVERLAY");
+          return clazz->getStaticFieldValue(fieldCOACHING_OVERLAY);
+        case XRFeature::HIGH_RESOLUTION_CAPTURE:
+          static const auto fieldHIGH_RESOLUTION_CAPTURE = clazz->getStaticField<JXRFeature>("HIGH_RESOLUTION_CAPTURE");
+          return clazz->getStaticFieldValue(fieldHIGH_RESOLUTION_CAPTURE);
+        case XRFeature::TORCH:
+          static const auto fieldTORCH = clazz->getStaticField<JXRFeature>("TORCH");
+          return clazz->getStaticFieldValue(fieldTORCH);
+        case XRFeature::GEOSPATIAL:
+          static const auto fieldGEOSPATIAL = clazz->getStaticField<JXRFeature>("GEOSPATIAL");
+          return clazz->getStaticFieldValue(fieldGEOSPATIAL);
+        case XRFeature::STREETSCAPE_GEOMETRY:
+          static const auto fieldSTREETSCAPE_GEOMETRY = clazz->getStaticField<JXRFeature>("STREETSCAPE_GEOMETRY");
+          return clazz->getStaticFieldValue(fieldSTREETSCAPE_GEOMETRY);
+        case XRFeature::SCENE_SEMANTICS:
+          static const auto fieldSCENE_SEMANTICS = clazz->getStaticField<JXRFeature>("SCENE_SEMANTICS");
+          return clazz->getStaticFieldValue(fieldSCENE_SEMANTICS);
+        case XRFeature::CLOUD_ANCHORS:
+          static const auto fieldCLOUD_ANCHORS = clazz->getStaticField<JXRFeature>("CLOUD_ANCHORS");
+          return clazz->getStaticFieldValue(fieldCLOUD_ANCHORS);
+        case XRFeature::VIDEO_RECORDING:
+          static const auto fieldVIDEO_RECORDING = clazz->getStaticField<JXRFeature>("VIDEO_RECORDING");
+          return clazz->getStaticFieldValue(fieldVIDEO_RECORDING);
+        case XRFeature::SESSION_RECORDING:
+          static const auto fieldSESSION_RECORDING = clazz->getStaticField<JXRFeature>("SESSION_RECORDING");
+          return clazz->getStaticFieldValue(fieldSESSION_RECORDING);
+        case XRFeature::COLLABORATION:
+          static const auto fieldCOLLABORATION = clazz->getStaticField<JXRFeature>("COLLABORATION");
+          return clazz->getStaticFieldValue(fieldCOLLABORATION);
         default:
           std::string stringValue = std::to_string(static_cast<int>(value));
           throw std::invalid_argument("Invalid enum value (" + stringValue + "!");

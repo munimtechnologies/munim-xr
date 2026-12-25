@@ -18,6 +18,7 @@
 #include "XRPose.hpp"
 #include "XRQuaternion.hpp"
 #include "XRVector3.hpp"
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -50,6 +51,18 @@ namespace margelo::nitro::munimxr {
       double vertexCount = this->getFieldValue(fieldVertexCount);
       static const auto fieldBlendShapes = clazz->getField<jni::JArrayClass<JXRBlendShape>>("blendShapes");
       jni::local_ref<jni::JArrayClass<JXRBlendShape>> blendShapes = this->getFieldValue(fieldBlendShapes);
+      static const auto fieldLeftEyePose = clazz->getField<JXRPose>("leftEyePose");
+      jni::local_ref<JXRPose> leftEyePose = this->getFieldValue(fieldLeftEyePose);
+      static const auto fieldRightEyePose = clazz->getField<JXRPose>("rightEyePose");
+      jni::local_ref<JXRPose> rightEyePose = this->getFieldValue(fieldRightEyePose);
+      static const auto fieldLookAtPoint = clazz->getField<JXRVector3>("lookAtPoint");
+      jni::local_ref<JXRVector3> lookAtPoint = this->getFieldValue(fieldLookAtPoint);
+      static const auto fieldNoseTipPose = clazz->getField<JXRPose>("noseTipPose");
+      jni::local_ref<JXRPose> noseTipPose = this->getFieldValue(fieldNoseTipPose);
+      static const auto fieldForeheadLeftPose = clazz->getField<JXRPose>("foreheadLeftPose");
+      jni::local_ref<JXRPose> foreheadLeftPose = this->getFieldValue(fieldForeheadLeftPose);
+      static const auto fieldForeheadRightPose = clazz->getField<JXRPose>("foreheadRightPose");
+      jni::local_ref<JXRPose> foreheadRightPose = this->getFieldValue(fieldForeheadRightPose);
       return XRFace(
         id->toStdString(),
         static_cast<bool>(tracking),
@@ -64,7 +77,13 @@ namespace margelo::nitro::munimxr {
             __vector.push_back(__element->toCpp());
           }
           return __vector;
-        }(blendShapes)
+        }(blendShapes),
+        leftEyePose != nullptr ? std::make_optional(leftEyePose->toCpp()) : std::nullopt,
+        rightEyePose != nullptr ? std::make_optional(rightEyePose->toCpp()) : std::nullopt,
+        lookAtPoint != nullptr ? std::make_optional(lookAtPoint->toCpp()) : std::nullopt,
+        noseTipPose != nullptr ? std::make_optional(noseTipPose->toCpp()) : std::nullopt,
+        foreheadLeftPose != nullptr ? std::make_optional(foreheadLeftPose->toCpp()) : std::nullopt,
+        foreheadRightPose != nullptr ? std::make_optional(foreheadRightPose->toCpp()) : std::nullopt
       );
     }
 
@@ -74,7 +93,7 @@ namespace margelo::nitro::munimxr {
      */
     [[maybe_unused]]
     static jni::local_ref<JXRFace::javaobject> fromCpp(const XRFace& value) {
-      using JSignature = JXRFace(jni::alias_ref<jni::JString>, jboolean, jni::alias_ref<JXRPose>, double, jni::alias_ref<jni::JArrayClass<JXRBlendShape>>);
+      using JSignature = JXRFace(jni::alias_ref<jni::JString>, jboolean, jni::alias_ref<JXRPose>, double, jni::alias_ref<jni::JArrayClass<JXRBlendShape>>, jni::alias_ref<JXRPose>, jni::alias_ref<JXRPose>, jni::alias_ref<JXRVector3>, jni::alias_ref<JXRPose>, jni::alias_ref<JXRPose>, jni::alias_ref<JXRPose>);
       static const auto clazz = javaClassStatic();
       static const auto create = clazz->getStaticMethod<JSignature>("fromCpp");
       return create(
@@ -92,7 +111,13 @@ namespace margelo::nitro::munimxr {
             __array->setElement(__i, *__elementJni);
           }
           return __array;
-        }(value.blendShapes)
+        }(value.blendShapes),
+        value.leftEyePose.has_value() ? JXRPose::fromCpp(value.leftEyePose.value()) : nullptr,
+        value.rightEyePose.has_value() ? JXRPose::fromCpp(value.rightEyePose.value()) : nullptr,
+        value.lookAtPoint.has_value() ? JXRVector3::fromCpp(value.lookAtPoint.value()) : nullptr,
+        value.noseTipPose.has_value() ? JXRPose::fromCpp(value.noseTipPose.value()) : nullptr,
+        value.foreheadLeftPose.has_value() ? JXRPose::fromCpp(value.foreheadLeftPose.value()) : nullptr,
+        value.foreheadRightPose.has_value() ? JXRPose::fromCpp(value.foreheadRightPose.value()) : nullptr
       );
     }
   };

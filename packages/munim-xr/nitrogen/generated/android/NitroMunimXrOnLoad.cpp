@@ -27,6 +27,13 @@
 #include "JFunc_void_XRFace.hpp"
 #include "JFunc_void_XRBody.hpp"
 #include "JFunc_void_std__vector_XRHitResult_.hpp"
+#include "JFunc_void_XRObjectAnchor.hpp"
+#include "JFunc_void_bool.hpp"
+#include "JFunc_void_std__string_std__vector_XRHitResult_.hpp"
+#include "JFunc_void_XRGeospatialStatus.hpp"
+#include "JFunc_void_XRStreetscapeGeometry.hpp"
+#include "JFunc_void_std__shared_ptr_ArrayBuffer__bool.hpp"
+#include "JFunc_void_XRAnchor.hpp"
 #include "views/JHybridXRViewStateUpdater.hpp"
 #include <NitroModules/DefaultConstructableObject.hpp>
 
@@ -72,6 +79,13 @@ void registerAllNatives() {
   margelo::nitro::munimxr::JFunc_void_XRFace_cxx::registerNatives();
   margelo::nitro::munimxr::JFunc_void_XRBody_cxx::registerNatives();
   margelo::nitro::munimxr::JFunc_void_std__vector_XRHitResult__cxx::registerNatives();
+  margelo::nitro::munimxr::JFunc_void_XRObjectAnchor_cxx::registerNatives();
+  margelo::nitro::munimxr::JFunc_void_bool_cxx::registerNatives();
+  margelo::nitro::munimxr::JFunc_void_std__string_std__vector_XRHitResult__cxx::registerNatives();
+  margelo::nitro::munimxr::JFunc_void_XRGeospatialStatus_cxx::registerNatives();
+  margelo::nitro::munimxr::JFunc_void_XRStreetscapeGeometry_cxx::registerNatives();
+  margelo::nitro::munimxr::JFunc_void_std__shared_ptr_ArrayBuffer__bool_cxx::registerNatives();
+  margelo::nitro::munimxr::JFunc_void_XRAnchor_cxx::registerNatives();
   margelo::nitro::munimxr::views::JHybridXRViewStateUpdater::registerNatives();
 
   // Register Nitro Hybrid Objects

@@ -26,6 +26,8 @@
 #include <vector>
 #include "XRSceneReconstruction.hpp"
 #include "XRContinuousHitTest.hpp"
+#include "XRDetectionObject.hpp"
+#include "XRCoachingGoal.hpp"
 #include <functional>
 #include "XRFrame.hpp"
 #include "XRTrackingState.hpp"
@@ -36,6 +38,11 @@
 #include "XRFace.hpp"
 #include "XRBody.hpp"
 #include "XRHitResult.hpp"
+#include "XRObjectAnchor.hpp"
+#include "XRGeospatialStatus.hpp"
+#include "XRStreetscapeGeometry.hpp"
+#include <NitroModules/ArrayBuffer.hpp>
+#include "XRAnchor.hpp"
 #include <memory>
 #include "HybridXRViewSpec.hpp"
 
@@ -73,6 +80,19 @@ namespace margelo::nitro::munimxr::views {
     nitro::ReactProp<std::optional<bool>> peopleOcclusion;
     nitro::ReactProp<std::optional<XRContinuousHitTest>> continuousHitTest;
     nitro::ReactProp<std::optional<bool>> instantPlacement;
+    nitro::ReactProp<std::optional<double>> maximumTrackedImages;
+    nitro::ReactProp<std::optional<bool>> estimateImageScale;
+    nitro::ReactProp<std::optional<std::vector<XRDetectionObject>>> detectionObjects;
+    nitro::ReactProp<std::optional<std::vector<XRDetectionObject>>> trackingObjects;
+    nitro::ReactProp<std::optional<XRCoachingGoal>> coachingOverlay;
+    nitro::ReactProp<std::optional<bool>> highResolutionCapture;
+    nitro::ReactProp<std::optional<bool>> torch;
+    nitro::ReactProp<std::optional<bool>> autoFocus;
+    nitro::ReactProp<std::optional<bool>> geospatial;
+    nitro::ReactProp<std::optional<bool>> streetscapeGeometry;
+    nitro::ReactProp<std::optional<bool>> sceneSemantics;
+    nitro::ReactProp<std::optional<bool>> cloudAnchors;
+    nitro::ReactProp<std::optional<bool>> collaboration;
     nitro::ReactProp<std::optional<std::function<void()>>> onReady;
     nitro::ReactProp<std::optional<std::function<void(const XRFrame& /* frame */)>>> onFrame;
     nitro::ReactProp<std::optional<std::function<void(XRTrackingState /* state */)>>> onTrackingStateChange;
@@ -92,6 +112,21 @@ namespace margelo::nitro::munimxr::views {
     nitro::ReactProp<std::optional<std::function<void(const XRBody& /* body */)>>> onBodyUpdated;
     nitro::ReactProp<std::optional<std::function<void(const std::string& /* bodyId */)>>> onBodyRemoved;
     nitro::ReactProp<std::optional<std::function<void(const std::vector<XRHitResult>& /* hits */)>>> onHitTestResult;
+    nitro::ReactProp<std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>>> onObjectAnchorAdded;
+    nitro::ReactProp<std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>>> onObjectAnchorUpdated;
+    nitro::ReactProp<std::optional<std::function<void(const std::string& /* anchorId */)>>> onObjectAnchorRemoved;
+    nitro::ReactProp<std::optional<std::function<void(bool /* active */)>>> onCoachingOverlayChange;
+    nitro::ReactProp<std::optional<std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>>> onTrackedRaycastUpdate;
+    nitro::ReactProp<std::optional<std::function<void(const XRGeospatialStatus& /* status */)>>> onGeospatialStatusChange;
+    nitro::ReactProp<std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>>> onStreetscapeGeometryAdded;
+    nitro::ReactProp<std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>>> onStreetscapeGeometryUpdated;
+    nitro::ReactProp<std::optional<std::function<void(const std::string& /* geometryId */)>>> onStreetscapeGeometryRemoved;
+    nitro::ReactProp<std::optional<std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>>> onCollaborationData;
+    nitro::ReactProp<std::optional<std::function<void(const XRAnchor& /* participant */)>>> onParticipantAdded;
+    nitro::ReactProp<std::optional<std::function<void(const XRAnchor& /* participant */)>>> onParticipantUpdated;
+    nitro::ReactProp<std::optional<std::function<void(const std::string& /* participantId */)>>> onParticipantRemoved;
+    nitro::ReactProp<std::optional<std::function<void(const XRAnchor& /* anchor */)>>> onRemoteAnchorAdded;
+    nitro::ReactProp<std::optional<std::function<void()>>> onSessionPlaybackFinished;
     nitro::ReactProp<std::optional<std::function<void(const std::string& /* message */)>>> onError;
     nitro::ReactProp<std::optional<std::function<void(const std::shared_ptr<HybridXRViewSpec>& /* ref */)>>> hybridRef;
 
@@ -111,6 +146,19 @@ namespace margelo::nitro::munimxr::views {
              peopleOcclusion.hasSameValue(other.peopleOcclusion) &&
              continuousHitTest.hasSameValue(other.continuousHitTest) &&
              instantPlacement.hasSameValue(other.instantPlacement) &&
+             maximumTrackedImages.hasSameValue(other.maximumTrackedImages) &&
+             estimateImageScale.hasSameValue(other.estimateImageScale) &&
+             detectionObjects.hasSameValue(other.detectionObjects) &&
+             trackingObjects.hasSameValue(other.trackingObjects) &&
+             coachingOverlay.hasSameValue(other.coachingOverlay) &&
+             highResolutionCapture.hasSameValue(other.highResolutionCapture) &&
+             torch.hasSameValue(other.torch) &&
+             autoFocus.hasSameValue(other.autoFocus) &&
+             geospatial.hasSameValue(other.geospatial) &&
+             streetscapeGeometry.hasSameValue(other.streetscapeGeometry) &&
+             sceneSemantics.hasSameValue(other.sceneSemantics) &&
+             cloudAnchors.hasSameValue(other.cloudAnchors) &&
+             collaboration.hasSameValue(other.collaboration) &&
              onReady.hasSameValue(other.onReady) &&
              onFrame.hasSameValue(other.onFrame) &&
              onTrackingStateChange.hasSameValue(other.onTrackingStateChange) &&
@@ -130,6 +178,21 @@ namespace margelo::nitro::munimxr::views {
              onBodyUpdated.hasSameValue(other.onBodyUpdated) &&
              onBodyRemoved.hasSameValue(other.onBodyRemoved) &&
              onHitTestResult.hasSameValue(other.onHitTestResult) &&
+             onObjectAnchorAdded.hasSameValue(other.onObjectAnchorAdded) &&
+             onObjectAnchorUpdated.hasSameValue(other.onObjectAnchorUpdated) &&
+             onObjectAnchorRemoved.hasSameValue(other.onObjectAnchorRemoved) &&
+             onCoachingOverlayChange.hasSameValue(other.onCoachingOverlayChange) &&
+             onTrackedRaycastUpdate.hasSameValue(other.onTrackedRaycastUpdate) &&
+             onGeospatialStatusChange.hasSameValue(other.onGeospatialStatusChange) &&
+             onStreetscapeGeometryAdded.hasSameValue(other.onStreetscapeGeometryAdded) &&
+             onStreetscapeGeometryUpdated.hasSameValue(other.onStreetscapeGeometryUpdated) &&
+             onStreetscapeGeometryRemoved.hasSameValue(other.onStreetscapeGeometryRemoved) &&
+             onCollaborationData.hasSameValue(other.onCollaborationData) &&
+             onParticipantAdded.hasSameValue(other.onParticipantAdded) &&
+             onParticipantUpdated.hasSameValue(other.onParticipantUpdated) &&
+             onParticipantRemoved.hasSameValue(other.onParticipantRemoved) &&
+             onRemoteAnchorAdded.hasSameValue(other.onRemoteAnchorAdded) &&
+             onSessionPlaybackFinished.hasSameValue(other.onSessionPlaybackFinished) &&
              onError.hasSameValue(other.onError) &&
              hybridRef.hasSameValue(other.hybridRef);
     }
@@ -150,6 +213,19 @@ namespace margelo::nitro::munimxr::views {
              peopleOcclusion.isProvided() ||
              continuousHitTest.isProvided() ||
              instantPlacement.isProvided() ||
+             maximumTrackedImages.isProvided() ||
+             estimateImageScale.isProvided() ||
+             detectionObjects.isProvided() ||
+             trackingObjects.isProvided() ||
+             coachingOverlay.isProvided() ||
+             highResolutionCapture.isProvided() ||
+             torch.isProvided() ||
+             autoFocus.isProvided() ||
+             geospatial.isProvided() ||
+             streetscapeGeometry.isProvided() ||
+             sceneSemantics.isProvided() ||
+             cloudAnchors.isProvided() ||
+             collaboration.isProvided() ||
              onReady.isProvided() ||
              onFrame.isProvided() ||
              onTrackingStateChange.isProvided() ||
@@ -169,6 +245,21 @@ namespace margelo::nitro::munimxr::views {
              onBodyUpdated.isProvided() ||
              onBodyRemoved.isProvided() ||
              onHitTestResult.isProvided() ||
+             onObjectAnchorAdded.isProvided() ||
+             onObjectAnchorUpdated.isProvided() ||
+             onObjectAnchorRemoved.isProvided() ||
+             onCoachingOverlayChange.isProvided() ||
+             onTrackedRaycastUpdate.isProvided() ||
+             onGeospatialStatusChange.isProvided() ||
+             onStreetscapeGeometryAdded.isProvided() ||
+             onStreetscapeGeometryUpdated.isProvided() ||
+             onStreetscapeGeometryRemoved.isProvided() ||
+             onCollaborationData.isProvided() ||
+             onParticipantAdded.isProvided() ||
+             onParticipantUpdated.isProvided() ||
+             onParticipantRemoved.isProvided() ||
+             onRemoteAnchorAdded.isProvided() ||
+             onSessionPlaybackFinished.isProvided() ||
              onError.isProvided() ||
              hybridRef.isProvided();
     }

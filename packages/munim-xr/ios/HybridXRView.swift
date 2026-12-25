@@ -9,22 +9,22 @@ import UIKit
 final class HybridXRView: HybridXRViewSpec {
   let view: UIView
 
-  private let sceneView: ARSCNView
+  let sceneView: ARSCNView
   private lazy var sessionDelegate = XRSessionDelegate(owner: self)
 
   // Guarded by `stateLock`: read from JS-thread methods and written on main.
-  private let stateLock = NSLock()
+  let stateLock = NSLock()
   private var _running = false
-  private var userAnchors: [String: ARAnchor] = [:]
-  private var _cameraTrackingNormal = false
+  var userAnchors: [String: ARAnchor] = [:]
+  var _cameraTrackingNormal = false
 
   // Main-thread only.
   private var deliveredReady = false
   private var lastFrameCallbackTimestamp: TimeInterval = 0
-  private var lastTrackingState: XRTrackingState = .unavailable
+  var lastTrackingState: XRTrackingState = .unavailable
   private var needsReconfigure = false
-  private var activeMode: XRSessionMode?
-  private var updateThrottle: [String: ThrottleEntry] = [:]
+  var activeMode: XRSessionMode?
+  var updateThrottle: [String: ThrottleEntry] = [:]
   private var models: [String: ModelEntry] = [:]
   private var referenceImages: Set<ARReferenceImage> = []
   private var loadedImageSpecs: [ImageSpec] = []
@@ -33,8 +33,22 @@ final class HybridXRView: HybridXRViewSpec {
   private var pendingWorldMap: ARWorldMap?
   private var lastHitTestTime: TimeInterval = 0
   private var lastHitSnapshot = HitSnapshot.notFound
+  var trackedRaycasts: [String: TrackedRaycastEntry] = [:]
+  var coachingView: ARCoachingOverlayView?
+  lazy var coachingDelegate = XRCoachingDelegate(owner: self)
+  var videoRecorder: XRVideoRecorder?
+  var torchDirty = false
+  var reportedAndroidOnlyProps: Set<String> = []
+  var referenceObjects: [ObjectSpec: ARReferenceObject] = [:]
+  private var objectLoadGeneration = 0
+  /// The running session uses `ARGeoTrackingConfiguration`.
+  var geoSessionActive = false
+  var lastGeospatialStatus: XRGeospatialStatus?
+  /// Serial, so collaboration data keeps its order while it is (un)archived
+  /// off the main thread.
+  let collaborationQueue = DispatchQueue(label: "com.munimxr.collaboration")
 
-  private var running: Bool {
+  var running: Bool {
     get { stateLock.synchronized { _running } }
     set { stateLock.synchronized { _running = newValue } }
   }
@@ -97,6 +111,59 @@ final class HybridXRView: HybridXRViewSpec {
   /// iOS hit tests already fall back to estimated planes; Android-only prop.
   var instantPlacement: Bool?
 
+  var maximumTrackedImages: Double? {
+    didSet { if oldValue != maximumTrackedImages { needsReconfigure = true } }
+  }
+
+  var estimateImageScale: Bool? {
+    didSet { if oldValue != estimateImageScale { needsReconfigure = true } }
+  }
+
+  var detectionObjects: [XRDetectionObject]? {
+    didSet { if Self.objectSpecs(oldValue) != Self.objectSpecs(detectionObjects) { objectsChanged() } }
+  }
+
+  var trackingObjects: [XRDetectionObject]? {
+    didSet { if Self.objectSpecs(oldValue) != Self.objectSpecs(trackingObjects) { objectsChanged() } }
+  }
+
+  var coachingOverlay: XRCoachingGoal? {
+    didSet { if oldValue != coachingOverlay { updateCoachingOverlay() } }
+  }
+
+  var highResolutionCapture: Bool? {
+    didSet { if oldValue != highResolutionCapture { needsReconfigure = true } }
+  }
+
+  var torch: Bool? {
+    didSet { if (oldValue ?? false) != (torch ?? false) { torchDirty = true } }
+  }
+
+  var autoFocus: Bool? {
+    didSet { if oldValue != autoFocus { needsReconfigure = true } }
+  }
+
+  var geospatial: Bool? {
+    didSet { if oldValue != geospatial { needsReconfigure = true } }
+  }
+
+  var collaboration: Bool? {
+    didSet { if oldValue != collaboration { needsReconfigure = true } }
+  }
+
+  // Android-only props (ARCore); reported through `onError` when a session starts.
+  var streetscapeGeometry: Bool? {
+    didSet { if streetscapeGeometry == true, oldValue != true { needsReconfigure = true } }
+  }
+
+  var sceneSemantics: Bool? {
+    didSet { if sceneSemantics == true, oldValue != true { needsReconfigure = true } }
+  }
+
+  var cloudAnchors: Bool? {
+    didSet { if cloudAnchors == true, oldValue != true { needsReconfigure = true } }
+  }
+
   var onReady: (() -> Void)?
   var onFrame: ((_ frame: XRFrame) -> Void)?
   var onTrackingStateChange: ((_ state: XRTrackingState) -> Void)?
@@ -116,6 +183,21 @@ final class HybridXRView: HybridXRViewSpec {
   var onBodyUpdated: ((_ body: XRBody) -> Void)?
   var onBodyRemoved: ((_ bodyId: String) -> Void)?
   var onHitTestResult: ((_ hits: [XRHitResult]) -> Void)?
+  var onObjectAnchorAdded: ((_ anchor: XRObjectAnchor) -> Void)?
+  var onObjectAnchorUpdated: ((_ anchor: XRObjectAnchor) -> Void)?
+  var onObjectAnchorRemoved: ((_ anchorId: String) -> Void)?
+  var onCoachingOverlayChange: ((_ active: Bool) -> Void)?
+  var onTrackedRaycastUpdate: ((_ raycastId: String, _ hits: [XRHitResult]) -> Void)?
+  var onGeospatialStatusChange: ((_ status: XRGeospatialStatus) -> Void)?
+  var onStreetscapeGeometryAdded: ((_ geometry: XRStreetscapeGeometry) -> Void)?
+  var onStreetscapeGeometryUpdated: ((_ geometry: XRStreetscapeGeometry) -> Void)?
+  var onStreetscapeGeometryRemoved: ((_ geometryId: String) -> Void)?
+  var onCollaborationData: ((_ data: ArrayBuffer, _ critical: Bool) -> Void)?
+  var onParticipantAdded: ((_ participant: XRAnchor) -> Void)?
+  var onParticipantUpdated: ((_ participant: XRAnchor) -> Void)?
+  var onParticipantRemoved: ((_ participantId: String) -> Void)?
+  var onRemoteAnchorAdded: ((_ anchor: XRAnchor) -> Void)?
+  var onSessionPlaybackFinished: (() -> Void)?
   var onError: ((_ message: String) -> Void)?
 
   override init() {
@@ -145,6 +227,10 @@ final class HybridXRView: HybridXRViewSpec {
       self.updateThrottle.removeAll()
       self.latestFaceDepth = nil
       self.pendingWorldMap = nil
+      self.stopAllTrackedRaycasts()
+      self.sceneView.delegate = nil
+      self.videoRecorder?.cancel()
+      self.videoRecorder = nil
     }
     stateLock.synchronized { userAnchors.removeAll() }
   }
@@ -156,12 +242,16 @@ final class HybridXRView: HybridXRViewSpec {
 
       let specs = await MainActor.run { self.currentImageSpecs() }
       let images = try await self.referenceImagesIfNeeded(for: specs)
+      let objects = try await Self.loadReferenceObjects(
+        await MainActor.run { self.missingObjectSpecs() }
+      )
 
       try await MainActor.run {
         if let images {
           self.referenceImages = images
           self.loadedImageSpecs = specs
         }
+        self.referenceObjects.merge(objects) { _, new in new }
         try self.startSession(resetTracking: false)
       }
     }
@@ -227,6 +317,10 @@ final class HybridXRView: HybridXRViewSpec {
     } else {
       results = existingPlaneResults
     }
+    return Self.xrHits(results, frame: frame)
+  }
+
+  static func xrHits(_ results: [ARRaycastResult], frame: ARFrame?) -> [XRHitResult] {
     let cameraPosition = frame?.camera.transform.columns.3
     return results.map { result in
       XRHitResult(
@@ -322,7 +416,7 @@ final class HybridXRView: HybridXRViewSpec {
           viewMatrix: Self.matrixValues(camera.viewMatrix(for: orientation)),
           projectionMatrix: Self.matrixValues(projection),
           intrinsics: Self.xrIntrinsics(camera),
-          worldMappingStatus: self.activeMode == .world
+          worldMappingStatus: self.activeMode == .world && !self.geoSessionActive
             ? Self.worldMappingStatus(frame.worldMappingStatus)
             : .notAvailable
         )
@@ -417,7 +511,7 @@ final class HybridXRView: HybridXRViewSpec {
     Promise.async {
       let map: ARWorldMap = try await withCheckedThrowingContinuation { continuation in
         DispatchQueue.main.async {
-          guard self.running, self.activeMode == .world else {
+          guard self.running, self.activeMode == .world, !self.geoSessionActive else {
             continuation.resume(throwing: MunimXrError.worldMapRequiresWorldMode)
             return
           }
@@ -477,7 +571,7 @@ final class HybridXRView: HybridXRViewSpec {
         throw MunimXrError.worldMapInvalid("\(path): \(error.localizedDescription)")
       }
       try await MainActor.run {
-        guard (self.mode ?? .world) == .world else {
+        guard (self.mode ?? .world) == .world, !self.wantsGeoSession else {
           throw MunimXrError.worldMapRequiresWorldMode
         }
         self.pendingWorldMap = map
@@ -561,6 +655,8 @@ final class HybridXRView: HybridXRViewSpec {
       onReady?()
     }
 
+    if torchDirty { applyTorch() }
+    if geoSessionActive { deliverGeospatialStatus(frame.geoTrackingStatus) }
     deliverContinuousHitTest(frame)
 
     let callbackInterval = frameCallbackFps > 0 ? 1 / frameCallbackFps : .infinity
@@ -603,8 +699,16 @@ final class HybridXRView: HybridXRViewSpec {
       case let body as ARBodyAnchor:
         updateThrottle[id] = ThrottleEntry(time: now, signature: Self.bodySignature(body))
         onBodyAdded?(Self.xrBody(body))
+      case let object as ARObjectAnchor:
+        let xrObject = Self.xrObjectAnchor(object)
+        updateThrottle[id] = ThrottleEntry(time: now, signature: Self.signature(xrObject))
+        onObjectAnchorAdded?(xrObject)
+      case let participant as ARParticipantAnchor:
+        let xrParticipant = xrAnchor(participant)
+        updateThrottle[id] = ThrottleEntry(time: now, signature: Self.signature(xrParticipant))
+        onParticipantAdded?(xrParticipant)
       default:
-        break
+        addRemoteAnchorIfNeeded(anchor, session: session)
       }
     }
   }
@@ -650,6 +754,23 @@ final class HybridXRView: HybridXRViewSpec {
         if shouldEmitUpdate(id: id, signature: Self.bodySignature(body), now: now, forceIndex: 0) {
           onBodyUpdated?(Self.xrBody(body))
         }
+      case let object as ARObjectAnchor:
+        guard onObjectAnchorUpdated != nil else { continue }
+        let xrObject = Self.xrObjectAnchor(object)
+        if shouldEmitUpdate(id: id, signature: Self.signature(xrObject), now: now, forceIndex: 0) {
+          onObjectAnchorUpdated?(xrObject)
+        }
+      case let participant as ARParticipantAnchor:
+        guard onParticipantUpdated != nil else { continue }
+        let xrParticipant = xrAnchor(participant)
+        if shouldEmitUpdate(
+          id: id,
+          signature: Self.signature(xrParticipant),
+          now: now,
+          forceIndex: 0
+        ) {
+          onParticipantUpdated?(xrParticipant)
+        }
       default:
         break
       }
@@ -675,6 +796,10 @@ final class HybridXRView: HybridXRViewSpec {
         onFaceRemoved?(id)
       case is ARBodyAnchor:
         onBodyRemoved?(id)
+      case is ARObjectAnchor:
+        onObjectAnchorRemoved?(id)
+      case is ARParticipantAnchor:
+        onParticipantRemoved?(id)
       default:
         break
       }
@@ -687,15 +812,18 @@ final class HybridXRView: HybridXRViewSpec {
 
   // MARK: - Session configuration (main thread)
 
-  private func startSession(resetTracking: Bool) throws {
+  func startSession(resetTracking: Bool) throws {
     let requestedMode = mode ?? .world
     let configuration = try makeConfiguration(mode: requestedMode)
-    let modeChanged = activeMode != nil && activeMode != requestedMode
+    let geo = configuration is ARGeoTrackingConfiguration
+    // Geo tracking has its own coordinate system, like another mode.
+    let modeChanged = activeMode != nil && (activeMode != requestedMode || geoSessionActive != geo)
 
     var options: ARSession.RunOptions = []
-    let worldMap = requestedMode == .world ? pendingWorldMap : nil
+    let worldMap = configuration is ARWorldTrackingConfiguration ? pendingWorldMap : nil
     if resetTracking || modeChanged || worldMap != nil {
-      options = [.resetTracking, .removeExistingAnchors]
+      options = [.resetTracking, .removeExistingAnchors, .stopTrackedRaycasts]
+      stopAllTrackedRaycasts()
       // Anchors saved with a world map come back with their original ids.
       let restored = worldMap?.anchors.filter { type(of: $0) == ARAnchor.self } ?? []
       stateLock.synchronized {
@@ -714,8 +842,14 @@ final class HybridXRView: HybridXRViewSpec {
       worldConfiguration.initialWorldMap = worldMap
       pendingWorldMap = nil
     }
+    applyVideoFormat(configuration)
     sceneView.session.run(configuration, options: options)
     activeMode = requestedMode
+    geoSessionActive = geo
+    if !geo { lastGeospatialStatus = nil }
+    // A new run may turn the camera light off; the next frame restores it.
+    torchDirty = torchDirty || torch == true
+    reportAndroidOnlyProps()
     running = true
   }
 
@@ -739,14 +873,20 @@ final class HybridXRView: HybridXRViewSpec {
       configuration.isLightEstimationEnabled = lightEstimationEnabled
       configuration.environmentTexturing = worldEnvironmentTexturing
       configuration.automaticSkeletonScaleEstimationEnabled = true
+      if let autoFocus { configuration.isAutoFocusEnabled = autoFocus }
       if !referenceImages.isEmpty {
         configuration.detectionImages = referenceImages
-        configuration.maximumNumberOfTrackedImages = min(referenceImages.count, 4)
+        configuration.maximumNumberOfTrackedImages = trackedImageLimit
+        configuration.automaticImageScaleEstimationEnabled = estimateImageScale == true
       }
       applyPeopleOcclusion(configuration)
       return configuration
 
     case .world:
+      if geospatial == true {
+        if let configuration = makeGeoConfiguration() { return configuration }
+        onError?(MunimXrError.geospatialUnsupported.localizedDescription)
+      }
       guard ARWorldTrackingConfiguration.isSupported else {
         throw MunimXrError.unsupportedDevice
       }
@@ -779,13 +919,52 @@ final class HybridXRView: HybridXRViewSpec {
           onError?(MunimXrError.sceneReconstructionUnsupported.localizedDescription)
         }
       }
+      if let autoFocus { configuration.isAutoFocusEnabled = autoFocus }
+      configuration.isCollaborationEnabled = collaboration == true
       if !referenceImages.isEmpty {
         configuration.detectionImages = referenceImages
-        configuration.maximumNumberOfTrackedImages = min(referenceImages.count, 4)
+        configuration.maximumNumberOfTrackedImages = trackedImageLimit
+        configuration.automaticImageScaleEstimationEnabled = estimateImageScale == true
       }
+      configuration.detectionObjects = loadedObjects(detectionObjects)
+      applyTrackingObjects(configuration)
       applyPeopleOcclusion(configuration)
       return configuration
     }
+  }
+
+  /// Geo tracking (iOS `geospatial`); nil when the device has no support for it.
+  private func makeGeoConfiguration() -> ARGeoTrackingConfiguration? {
+    guard ARGeoTrackingConfiguration.isSupported else { return nil }
+    let configuration = ARGeoTrackingConfiguration()
+    configuration.planeDetection = planeDetectionOptions
+    configuration.isLightEstimationEnabled = lightEstimationEnabled
+    configuration.environmentTexturing = worldEnvironmentTexturing
+    if depthEnabled, ARGeoTrackingConfiguration.supportsFrameSemantics(.sceneDepth) {
+      configuration.frameSemantics.insert(.sceneDepth)
+      if depthSmoothing == true,
+         ARGeoTrackingConfiguration.supportsFrameSemantics(.smoothedSceneDepth) {
+        configuration.frameSemantics.insert(.smoothedSceneDepth)
+      }
+    }
+    if !referenceImages.isEmpty {
+      configuration.detectionImages = referenceImages
+      configuration.maximumNumberOfTrackedImages = trackedImageLimit
+      configuration.automaticImageScaleEstimationEnabled = estimateImageScale == true
+    }
+    configuration.detectionObjects = loadedObjects(detectionObjects)
+    applyTrackingObjects(configuration)
+    applyPeopleOcclusion(configuration)
+    if (sceneReconstruction ?? XRSceneReconstruction.none) != XRSceneReconstruction.none
+      || collaboration == true {
+      onError?(MunimXrError.unavailableWithGeospatial.localizedDescription)
+    }
+    return configuration
+  }
+
+  private var trackedImageLimit: Int {
+    let wanted = maximumTrackedImages.map { $0.isFinite ? Int(min(max($0, 0), 100)) : 4 } ?? 4
+    return min(referenceImages.count, wanted)
   }
 
   private var planeDetectionOptions: ARWorldTrackingConfiguration.PlaneDetection {
@@ -835,7 +1014,7 @@ final class HybridXRView: HybridXRViewSpec {
     }
   }
 
-  private func reconfigureIfRunning() {
+  func reconfigureIfRunning() {
     DispatchQueue.main.async {
       guard self.running else { return }
       do {
@@ -876,6 +1055,28 @@ final class HybridXRView: HybridXRViewSpec {
           guard generation == self.imageLoadGeneration else { return }
           self.referenceImages = images
           self.loadedImageSpecs = specs
+          self.reconfigureIfRunning()
+        }
+      } catch {
+        self.onError?(error.localizedDescription)
+      }
+    }
+  }
+
+  private func objectsChanged() {
+    let missing = missingObjectSpecs()
+    guard !missing.isEmpty else {
+      needsReconfigure = true
+      return
+    }
+    objectLoadGeneration += 1
+    let generation = objectLoadGeneration
+    Task {
+      do {
+        let objects = try await Self.loadReferenceObjects(missing)
+        await MainActor.run {
+          self.referenceObjects.merge(objects) { _, new in new }
+          guard generation == self.objectLoadGeneration else { return }
           self.reconfigureIfRunning()
         }
       } catch {
@@ -926,7 +1127,7 @@ final class HybridXRView: HybridXRViewSpec {
     }
   }
 
-  private func anchor(withId id: String) -> ARAnchor? {
+  func anchor(withId id: String) -> ARAnchor? {
     if let anchor = stateLock.synchronized({ userAnchors[id] }) { return anchor }
     return sceneView.session.currentFrame?.anchors.first { $0.identifier.uuidString == id }
   }
@@ -954,7 +1155,7 @@ final class HybridXRView: HybridXRViewSpec {
     }
   }
 
-  private func shouldEmitUpdate(
+  func shouldEmitUpdate(
     id: String,
     signature: [Float],
     now: TimeInterval,
@@ -983,14 +1184,14 @@ final class HybridXRView: HybridXRViewSpec {
     return zip(lhs, rhs).contains { abs($0 - $1) > tolerance }
   }
 
-  private static func isTracked(_ anchor: ARAnchor, cameraTrackingNormal: Bool) -> Bool {
+  static func isTracked(_ anchor: ARAnchor, cameraTrackingNormal: Bool) -> Bool {
     if let trackable = anchor as? ARTrackable { return trackable.isTracked }
     return cameraTrackingNormal
   }
 
   // MARK: - Conversions
 
-  private static func trackingState(_ state: ARCamera.TrackingState) -> XRTrackingState {
+  static func trackingState(_ state: ARCamera.TrackingState) -> XRTrackingState {
     switch state {
     case .notAvailable: return .unavailable
     case .limited: return .limited
@@ -1028,7 +1229,7 @@ final class HybridXRView: HybridXRViewSpec {
   }
 
   /// ARKit's intrinsics are column-major: fx = [0][0], fy = [1][1], (cx, cy) = column 2.
-  private static func xrIntrinsics(_ camera: ARCamera) -> XRCameraIntrinsics {
+  static func xrIntrinsics(_ camera: ARCamera) -> XRCameraIntrinsics {
     let k = camera.intrinsics
     return XRCameraIntrinsics(
       fx: Double(k.columns.0.x),
@@ -1040,7 +1241,7 @@ final class HybridXRView: HybridXRViewSpec {
     )
   }
 
-  private static func distance(from start: SIMD4<Float>?, to end: SIMD4<Float>) -> Double {
+  static func distance(from start: SIMD4<Float>?, to end: SIMD4<Float>) -> Double {
     guard let start else { return 0 }
     return Double(simd_distance(
       SIMD3(start.x, start.y, start.z),
@@ -1048,8 +1249,13 @@ final class HybridXRView: HybridXRViewSpec {
     ))
   }
 
-  private static func vector(_ value: SIMD3<Float>) -> XRVector3 {
+  static func vector(_ value: SIMD3<Float>) -> XRVector3 {
     XRVector3(x: Double(value.x), y: Double(value.y), z: Double(value.z))
+  }
+
+  static func worldPoint(_ local: SIMD3<Float>, in transform: simd_float4x4) -> XRVector3 {
+    let world = transform * SIMD4<Float>(local.x, local.y, local.z, 1)
+    return XRVector3(x: Double(world.x), y: Double(world.y), z: Double(world.z))
   }
 
   private static func xrLightEstimate(_ estimate: ARLightEstimate) -> XRLightEstimate {
@@ -1116,7 +1322,7 @@ final class HybridXRView: HybridXRViewSpec {
     )
   }
 
-  private static func planeClassification(
+  static func planeClassification(
     _ classification: ARPlaneAnchor.Classification
   ) -> XRPlaneClassification {
     switch classification {
@@ -1157,7 +1363,8 @@ final class HybridXRView: HybridXRViewSpec {
         x: Double(size.width * scale),
         y: 0,
         z: Double(size.height * scale)
-      )
+      ),
+      trackingMethod: anchor.isTracked ? .full : .lastKnownPose
     )
   }
 
@@ -1207,9 +1414,22 @@ final class HybridXRView: HybridXRViewSpec {
     }
   }
 
+  /// The ten shapes reported since 0.2 stay first; the rest follow ARKit's order.
   private static let reportedBlendShapes: [ARFaceAnchor.BlendShapeLocation] = [
     .eyeBlinkLeft, .eyeBlinkRight, .jawOpen, .mouthSmileLeft, .mouthSmileRight,
     .browInnerUp, .cheekPuff, .mouthFunnel, .mouthPucker, .tongueOut,
+    .eyeLookDownLeft, .eyeLookInLeft, .eyeLookOutLeft, .eyeLookUpLeft,
+    .eyeSquintLeft, .eyeWideLeft,
+    .eyeLookDownRight, .eyeLookInRight, .eyeLookOutRight, .eyeLookUpRight,
+    .eyeSquintRight, .eyeWideRight,
+    .jawForward, .jawLeft, .jawRight,
+    .mouthClose, .mouthLeft, .mouthRight, .mouthFrownLeft, .mouthFrownRight,
+    .mouthDimpleLeft, .mouthDimpleRight, .mouthStretchLeft, .mouthStretchRight,
+    .mouthRollLower, .mouthRollUpper, .mouthShrugLower, .mouthShrugUpper,
+    .mouthPressLeft, .mouthPressRight, .mouthLowerDownLeft, .mouthLowerDownRight,
+    .mouthUpperUpLeft, .mouthUpperUpRight,
+    .browDownLeft, .browDownRight, .browOuterUpLeft, .browOuterUpRight,
+    .cheekSquintLeft, .cheekSquintRight, .noseSneerLeft, .noseSneerRight,
   ]
 
   private static func xrFace(_ anchor: ARFaceAnchor) -> XRFace {
@@ -1221,7 +1441,13 @@ final class HybridXRView: HybridXRViewSpec {
       vertexCount: Double(anchor.geometry.vertices.count),
       blendShapes: reportedBlendShapes.map { location in
         XRBlendShape(name: location.rawValue, value: shapes[location]?.doubleValue ?? 0)
-      }
+      },
+      leftEyePose: xrPose(anchor.transform * anchor.leftEyeTransform),
+      rightEyePose: xrPose(anchor.transform * anchor.rightEyeTransform),
+      lookAtPoint: worldPoint(anchor.lookAtPoint, in: anchor.transform),
+      noseTipPose: nil,
+      foreheadLeftPose: nil,
+      foreheadRightPose: nil
     )
   }
 
@@ -1267,7 +1493,7 @@ final class HybridXRView: HybridXRViewSpec {
     return signature
   }
 
-  private static func poseSignature(_ pose: XRPose) -> [Float] {
+  static func poseSignature(_ pose: XRPose) -> [Float] {
     [
       Float(pose.position.x), Float(pose.position.y), Float(pose.position.z),
       Float(pose.orientation.x), Float(pose.orientation.y),
@@ -1336,7 +1562,7 @@ final class HybridXRView: HybridXRViewSpec {
     ]
   }
 
-  private static func transform(_ pose: XRPose) throws -> simd_float4x4 {
+  static func transform(_ pose: XRPose) throws -> simd_float4x4 {
     guard pose.matrix.count == 16 else { throw MunimXrError.invalidPoseMatrix }
     guard pose.matrix.allSatisfy(\.isFinite) else { throw MunimXrError.invalidPoseMatrix }
     let values = pose.matrix.map(Float.init)
@@ -1410,7 +1636,7 @@ final class HybridXRView: HybridXRViewSpec {
     )
   }
 
-  private static func copyRows(
+  static func copyRows(
     from source: UnsafeMutableRawPointer?,
     sourceStride: Int,
     rowBytes: Int,
@@ -1531,7 +1757,7 @@ final class HybridXRView: HybridXRViewSpec {
 
 // MARK: - Supporting types
 
-private struct ThrottleEntry {
+struct ThrottleEntry {
   let time: TimeInterval
   let signature: [Float]
 }
@@ -1549,7 +1775,7 @@ private struct CameraCapture {
 }
 
 /// The part of a continuous hit test result that decides whether JS hears about it.
-private struct HitSnapshot {
+struct HitSnapshot {
   let found: Bool
   let type: XRHitType?
   let planeId: String?
@@ -1714,6 +1940,25 @@ enum MunimXrError: LocalizedError {
   case worldMapRequiresWorldMode
   case worldMapUnavailable(String)
   case worldMapInvalid(String)
+  case androidOnly(String)
+  case requiresIOS(String, Int)
+  case invalidDetectionObject(String, String)
+  case torchUnavailable
+  case highResolutionFormatUnavailable
+  case captureFailed(String)
+  case meshNotFound(String)
+  case geospatialUnsupported
+  case unavailableWithGeospatial
+  case geospatialNotLocalized
+  case invalidCoordinate
+  case geospatialAnchorUnsupported(String)
+  case collaborationDisabled
+  case collaborationDataInvalid
+  case videoRecordingActive
+  case videoRecordingInactive
+  case videoRecordingFailed(String)
+  case notRunning
+  case trackedRaycastFailed
 
   var errorDescription: String? {
     switch self {
@@ -1773,6 +2018,44 @@ enum MunimXrError: LocalizedError {
       return "The world map could not be saved: \(reason) Move the device to map more of the room."
     case .worldMapInvalid(let reason):
       return "The world map could not be loaded: \(reason)"
+    case .androidOnly(let what):
+      return "\(what) needs ARCore and is Android-only."
+    case .requiresIOS(let what, let version):
+      return "\(what) requires iOS \(version) or newer."
+    case .invalidDetectionObject(let name, let reason):
+      return "Reference object \"\(name)\" could not be loaded: \(reason)"
+    case .torchUnavailable:
+      return "This device's active camera has no light that can be turned on."
+    case .highResolutionFormatUnavailable:
+      return "This device has no camera format for highResolutionCapture; using the default format."
+    case .captureFailed(let reason):
+      return "The high-resolution frame could not be captured: \(reason)"
+    case .meshNotFound(let id):
+      return "No plane, face or mesh anchor with id \(id) exists."
+    case .geospatialUnsupported:
+      return "Geo tracking needs an A12 chip or newer and a cellular (GPS) model; continuing without geospatial."
+    case .unavailableWithGeospatial:
+      return "sceneReconstruction and collaboration are not available while geospatial is on (ARKit limitation)."
+    case .geospatialNotLocalized:
+      return "Geo tracking is not localized. Turn on geospatial and wait for the localized state."
+    case .invalidCoordinate:
+      return "Latitude must be between -90 and 90, longitude between -180 and 180, and altitude finite."
+    case .geospatialAnchorUnsupported(let reason):
+      return reason
+    case .collaborationDisabled:
+      return "Collaboration needs a running XRView in world mode with collaboration turned on."
+    case .collaborationDataInvalid:
+      return "The collaboration data could not be read. Every device needs a compatible iOS version."
+    case .videoRecordingActive:
+      return "A video recording is already running."
+    case .videoRecordingInactive:
+      return "No video recording is running."
+    case .videoRecordingFailed(let reason):
+      return "The video recording failed: \(reason)"
+    case .notRunning:
+      return "The XR session is not running."
+    case .trackedRaycastFailed:
+      return "ARKit could not start the tracked raycast. Wait until tracking is normal; it needs light and a view of the surroundings."
     }
   }
 }
@@ -1810,9 +2093,16 @@ private final class XRSessionDelegate: NSObject, ARSessionDelegate {
   func session(_ session: ARSession, didFailWithError error: Error) {
     owner?.session(session, didFailWithError: error)
   }
+
+  func session(
+    _ session: ARSession,
+    didOutputCollaborationData data: ARSession.CollaborationData
+  ) {
+    owner?.deliverCollaborationData(data)
+  }
 }
 
-private extension NSLock {
+extension NSLock {
   func synchronized<T>(_ body: () throws -> T) rethrows -> T {
     lock()
     defer { unlock() }

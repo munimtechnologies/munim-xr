@@ -30,6 +30,7 @@ import {
   type XRFace,
   type XRFeature,
   type XRFrame,
+  type XRGeospatialStatus,
   type XRHitResult,
   type XRImageAnchor,
   type XRMeshAnchor,
@@ -54,6 +55,18 @@ const FEATURES: XRFeature[] = [
   'body-tracking',
   'people-occlusion',
   'world-map',
+  'object-detection',
+  'object-tracking',
+  'coaching-overlay',
+  'high-resolution-capture',
+  'torch',
+  'geospatial',
+  'streetscape-geometry',
+  'scene-semantics',
+  'cloud-anchors',
+  'video-recording',
+  'session-recording',
+  'collaboration',
 ]
 const MODES: XRSessionMode[] = ['world', 'face', 'body']
 // Native reticle hit test at the view centre, at most 10 results per second.
@@ -159,6 +172,12 @@ export default function App() {
   const [reticleEnabled, setReticleEnabled] = useState(false)
   const [reticleHit, setReticleHit] = useState(false)
   const [peopleOcclusion, setPeopleOcclusion] = useState(false)
+  const [coaching, setCoaching] = useState(false)
+  const [collaboration, setCollaboration] = useState(false)
+  const [cloud, setCloud] = useState(false)
+  const [geospatial, setGeospatial] = useState(false)
+  const [torch, setTorch] = useState(false)
+  const [recording, setRecording] = useState(false)
   // Self-test only: render without most optional props (React then sends null).
   const [stripOptional, setStripOptional] = useState(false)
   const optional = <T,>(value: T): T | undefined => (stripOptional ? undefined : value)
@@ -175,6 +194,11 @@ export default function App() {
     bodies: 0,
     hitResults: 0,
     lastHitCount: 0,
+    planeIds: [],
+    raycastUpdates: 0,
+    coaching: [],
+    geospatial: [],
+    collaborationBytes: 0,
     errors: [],
   })
 
@@ -238,6 +262,7 @@ export default function App() {
     () =>
       callback((plane: XRPlane) => {
         selfTestEvents.current.planes++
+        selfTestEvents.current.planeIds.push(plane.id)
         setPlaneCount((count) => count + 1)
         log('plane.detected', {
           id: plane.id.slice(-6),
@@ -267,6 +292,8 @@ export default function App() {
     () =>
       callback((planeId: string) => {
         setPlaneCount((count) => Math.max(0, count - 1))
+        const events = selfTestEvents.current
+        events.planeIds = events.planeIds.filter((id) => id !== planeId)
         log('plane.removed', planeId.slice(-6))
       }),
     [log]
@@ -356,6 +383,33 @@ export default function App() {
   const onFaceRemoved = useMemo(
     () => callback((faceId: string) => log('face.removed', faceId.slice(-6))),
     [log]
+  )
+  const onTrackedRaycastUpdate = useMemo(
+    () => callback(() => void selfTestEvents.current.raycastUpdates++),
+    []
+  )
+  const onCoachingOverlayChange = useMemo(
+    () =>
+      callback((active: boolean) => {
+        selfTestEvents.current.coaching.push(active)
+        log('coaching', active)
+      }),
+    [log]
+  )
+  const onGeospatialStatusChange = useMemo(
+    () =>
+      callback((status: XRGeospatialStatus) => {
+        selfTestEvents.current.geospatial.push(`${status.state}/${status.reason}`)
+        log('geospatial', status)
+      }),
+    [log]
+  )
+  const onCollaborationData = useMemo(
+    () =>
+      callback((data: ArrayBuffer) => {
+        selfTestEvents.current.collaborationBytes += data.byteLength
+      }),
+    []
   )
   const bodyEvent = useCallback(
     (event: string, body: XRBody) => {
@@ -494,6 +548,29 @@ export default function App() {
       log('snapshot.ok', await xrRef.current?.captureSnapshot())
     } catch (error) {
       fail('snapshot', error)
+    }
+  }
+
+  const highResolutionFrame = async () => {
+    try {
+      const frame = await xrRef.current?.captureHighResolutionFrame()
+      if (frame) log('capture.ok', { size: `${frame.width}x${frame.height}`, path: frame.path })
+    } catch (error) {
+      fail('capture', error)
+    }
+  }
+
+  const toggleRecording = async () => {
+    try {
+      if (recording) {
+        setRecording(false)
+        log('video.ok', await xrRef.current?.stopVideoRecording())
+      } else {
+        await xrRef.current?.startVideoRecording()
+        setRecording(true)
+      }
+    } catch (error) {
+      fail('video', error)
     }
   }
 
@@ -665,6 +742,11 @@ export default function App() {
       bodies: 0,
       hitResults: 0,
       lastHitCount: 0,
+      planeIds: [],
+      raycastUpdates: 0,
+      coaching: [],
+      geospatial: [],
+      collaborationBytes: 0,
       errors: [],
     }
     log('selftest.start')
@@ -678,6 +760,10 @@ export default function App() {
           if (props.depthEnabled !== undefined) setDepthEnabled(props.depthEnabled)
           if (props.reticle !== undefined) setReticleEnabled(props.reticle)
           if (props.stripOptional !== undefined) setStripOptional(props.stripOptional)
+          if (props.coaching !== undefined) setCoaching(props.coaching)
+          if (props.collaboration !== undefined) setCollaboration(props.collaboration)
+          if (props.cloud !== undefined) setCloud(props.cloud)
+          if (props.geospatial !== undefined) setGeospatial(props.geospatial)
           if (props.environmentTexturing !== undefined) {
             setEnvironmentTexturing(props.environmentTexturing)
           }
@@ -745,6 +831,27 @@ export default function App() {
     { label: 'Save map', onPress: () => void saveWorldMap() },
     { label: 'Load map', onPress: () => void loadWorldMap() },
     { label: 'Snapshot', onPress: () => void snapshot() },
+    { label: 'Hi-res frame', onPress: () => void highResolutionFrame() },
+    {
+      label: recording ? 'Stop video' : 'Record video',
+      onPress: () => void toggleRecording(),
+      active: recording,
+    },
+    {
+      label: `Torch ${torch ? 'on' : 'off'}`,
+      onPress: () => toggle('torch', torch, setTorch),
+      active: torch,
+    },
+    {
+      label: `Coaching ${coaching ? 'on' : 'off'}`,
+      onPress: () => toggle('coachingOverlay', coaching, setCoaching),
+      active: coaching,
+    },
+    {
+      label: `Geospatial ${geospatial ? 'on' : 'off'}`,
+      onPress: () => toggle('geospatial', geospatial, setGeospatial),
+      active: geospatial,
+    },
     {
       label: `Depth ${depthEnabled ? 'on' : 'off'}`,
       onPress: () => toggle('depthEnabled', depthEnabled, setDepthEnabled),
@@ -808,6 +915,16 @@ export default function App() {
           mode={optional(mode)}
           continuousHitTest={reticleEnabled ? RETICLE : undefined}
           instantPlacement={optional(true)}
+          cloudAnchors={optional(cloud)}
+          coachingOverlay={optional(coaching ? 'any-plane' : 'none')}
+          collaboration={optional(collaboration)}
+          geospatial={optional(geospatial)}
+          sceneSemantics={optional(cloud)}
+          torch={optional(torch)}
+          onCoachingOverlayChange={optional(onCoachingOverlayChange)}
+          onCollaborationData={optional(onCollaborationData)}
+          onGeospatialStatusChange={optional(onGeospatialStatusChange)}
+          onTrackedRaycastUpdate={optional(onTrackedRaycastUpdate)}
           onBodyAdded={optional(onBodyAdded)}
           onBodyRemoved={optional(onBodyRemoved)}
           onBodyUpdated={optional(onBodyUpdated)}

@@ -32,7 +32,25 @@ data class XRFace(
   val vertexCount: Double,
   @DoNotStrip
   @Keep
-  val blendShapes: Array<XRBlendShape>
+  val blendShapes: Array<XRBlendShape>,
+  @DoNotStrip
+  @Keep
+  val leftEyePose: XRPose?,
+  @DoNotStrip
+  @Keep
+  val rightEyePose: XRPose?,
+  @DoNotStrip
+  @Keep
+  val lookAtPoint: XRVector3?,
+  @DoNotStrip
+  @Keep
+  val noseTipPose: XRPose?,
+  @DoNotStrip
+  @Keep
+  val foreheadLeftPose: XRPose?,
+  @DoNotStrip
+  @Keep
+  val foreheadRightPose: XRPose?
 ) {
   /* primary constructor */
 
@@ -44,6 +62,12 @@ data class XRFace(
       && Objects.deepEquals(this.pose, other.pose)
       && Objects.deepEquals(this.vertexCount, other.vertexCount)
       && Objects.deepEquals(this.blendShapes, other.blendShapes)
+      && Objects.deepEquals(this.leftEyePose, other.leftEyePose)
+      && Objects.deepEquals(this.rightEyePose, other.rightEyePose)
+      && Objects.deepEquals(this.lookAtPoint, other.lookAtPoint)
+      && Objects.deepEquals(this.noseTipPose, other.noseTipPose)
+      && Objects.deepEquals(this.foreheadLeftPose, other.foreheadLeftPose)
+      && Objects.deepEquals(this.foreheadRightPose, other.foreheadRightPose)
   }
 
   override fun hashCode(): Int {
@@ -52,7 +76,13 @@ data class XRFace(
       tracking,
       pose,
       vertexCount,
-      blendShapes
+      blendShapes,
+      leftEyePose,
+      rightEyePose,
+      lookAtPoint,
+      noseTipPose,
+      foreheadLeftPose,
+      foreheadRightPose
     ).contentDeepHashCode()
   }
 
@@ -64,8 +94,8 @@ data class XRFace(
     @Keep
     @Suppress("unused")
     @JvmStatic
-    private fun fromCpp(id: String, tracking: Boolean, pose: XRPose, vertexCount: Double, blendShapes: Array<XRBlendShape>): XRFace {
-      return XRFace(id, tracking, pose, vertexCount, blendShapes)
+    private fun fromCpp(id: String, tracking: Boolean, pose: XRPose, vertexCount: Double, blendShapes: Array<XRBlendShape>, leftEyePose: XRPose?, rightEyePose: XRPose?, lookAtPoint: XRVector3?, noseTipPose: XRPose?, foreheadLeftPose: XRPose?, foreheadRightPose: XRPose?): XRFace {
+      return XRFace(id, tracking, pose, vertexCount, blendShapes, leftEyePose, rightEyePose, lookAtPoint, noseTipPose, foreheadLeftPose, foreheadRightPose)
     }
   }
 }

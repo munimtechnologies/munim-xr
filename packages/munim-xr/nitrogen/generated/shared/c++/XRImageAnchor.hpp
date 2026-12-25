@@ -32,10 +32,13 @@
 namespace margelo::nitro::munimxr { struct XRPose; }
 // Forward declaration of `XRVector3` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRVector3; }
+// Forward declaration of `XRImageTrackingMethod` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRImageTrackingMethod; }
 
 #include <string>
 #include "XRPose.hpp"
 #include "XRVector3.hpp"
+#include "XRImageTrackingMethod.hpp"
 
 namespace margelo::nitro::munimxr {
 
@@ -49,10 +52,11 @@ namespace margelo::nitro::munimxr {
     bool tracking     SWIFT_PRIVATE;
     XRPose pose     SWIFT_PRIVATE;
     XRVector3 extent     SWIFT_PRIVATE;
+    XRImageTrackingMethod trackingMethod     SWIFT_PRIVATE;
 
   public:
     XRImageAnchor() = default;
-    explicit XRImageAnchor(std::string id, std::string name, bool tracking, XRPose pose, XRVector3 extent): id(id), name(name), tracking(tracking), pose(pose), extent(extent) {}
+    explicit XRImageAnchor(std::string id, std::string name, bool tracking, XRPose pose, XRVector3 extent, XRImageTrackingMethod trackingMethod): id(id), name(name), tracking(tracking), pose(pose), extent(extent), trackingMethod(trackingMethod) {}
 
   public:
     friend bool operator==(const XRImageAnchor& lhs, const XRImageAnchor& rhs) = default;
@@ -72,7 +76,8 @@ namespace margelo::nitro {
         JSIConverter<std::string>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "name"))),
         JSIConverter<bool>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "tracking"))),
         JSIConverter<margelo::nitro::munimxr::XRPose>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "pose"))),
-        JSIConverter<margelo::nitro::munimxr::XRVector3>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "extent")))
+        JSIConverter<margelo::nitro::munimxr::XRVector3>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "extent"))),
+        JSIConverter<margelo::nitro::munimxr::XRImageTrackingMethod>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "trackingMethod")))
       );
     }
     static inline jsi::Value toJSI(jsi::Runtime& runtime, const margelo::nitro::munimxr::XRImageAnchor& arg) {
@@ -82,6 +87,7 @@ namespace margelo::nitro {
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "tracking"), JSIConverter<bool>::toJSI(runtime, arg.tracking));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "pose"), JSIConverter<margelo::nitro::munimxr::XRPose>::toJSI(runtime, arg.pose));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "extent"), JSIConverter<margelo::nitro::munimxr::XRVector3>::toJSI(runtime, arg.extent));
+      obj.setProperty(runtime, PropNameIDCache::get(runtime, "trackingMethod"), JSIConverter<margelo::nitro::munimxr::XRImageTrackingMethod>::toJSI(runtime, arg.trackingMethod));
       return obj;
     }
     static inline bool canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
@@ -97,6 +103,7 @@ namespace margelo::nitro {
       if (!JSIConverter<bool>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "tracking")))) return false;
       if (!JSIConverter<margelo::nitro::munimxr::XRPose>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "pose")))) return false;
       if (!JSIConverter<margelo::nitro::munimxr::XRVector3>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "extent")))) return false;
+      if (!JSIConverter<margelo::nitro::munimxr::XRImageTrackingMethod>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "trackingMethod")))) return false;
       return true;
     }
   };

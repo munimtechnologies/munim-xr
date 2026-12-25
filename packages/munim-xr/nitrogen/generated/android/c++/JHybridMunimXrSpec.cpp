@@ -9,6 +9,8 @@
 
 // Forward declaration of `XRAvailability` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRAvailability; }
+// Forward declaration of `XRGeospatialAvailability` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRGeospatialAvailability; }
 // Forward declaration of `XRFeature` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRFeature; }
 
@@ -17,6 +19,8 @@ namespace margelo::nitro::munimxr { enum class XRFeature; }
 #include <NitroModules/Promise.hpp>
 #include <NitroModules/JPromise.hpp>
 #include "JXRAvailability.hpp"
+#include "XRGeospatialAvailability.hpp"
+#include "JXRGeospatialAvailability.hpp"
 #include "XRFeature.hpp"
 #include "JXRFeature.hpp"
 
@@ -91,6 +95,22 @@ namespace margelo::nitro::munimxr {
       __result->cthis()->addOnResolvedListener([=](const jni::alias_ref<jni::JObject>& __boxedResult) {
         auto __result = jni::static_ref_cast<jni::JBoolean>(__boxedResult);
         __promise->resolve(static_cast<bool>(__result->value()));
+      });
+      __result->cthis()->addOnRejectedListener([=](const jni::alias_ref<jni::JThrowable>& __throwable) {
+        jni::JniException __jniError(__throwable);
+        __promise->reject(std::make_exception_ptr(__jniError));
+      });
+      return __promise;
+    }();
+  }
+  std::shared_ptr<Promise<XRGeospatialAvailability>> JHybridMunimXrSpec::checkGeospatialAvailability(double latitude, double longitude) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JPromise::javaobject>(double /* latitude */, double /* longitude */)>("checkGeospatialAvailability");
+    auto __result = method(_javaPart, latitude, longitude);
+    return [&]() {
+      auto __promise = Promise<XRGeospatialAvailability>::create();
+      __result->cthis()->addOnResolvedListener([=](const jni::alias_ref<jni::JObject>& __boxedResult) {
+        auto __result = jni::static_ref_cast<JXRGeospatialAvailability>(__boxedResult);
+        __promise->resolve(__result->toCpp());
       });
       __result->cthis()->addOnRejectedListener([=](const jni::alias_ref<jni::JThrowable>& __throwable) {
         jni::JniException __jniError(__throwable);

@@ -21,6 +21,10 @@ namespace margelo::nitro::munimxr { struct XRDetectionImage; }
 namespace margelo::nitro::munimxr { enum class XRSceneReconstruction; }
 // Forward declaration of `XRContinuousHitTest` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRContinuousHitTest; }
+// Forward declaration of `XRDetectionObject` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRDetectionObject; }
+// Forward declaration of `XRCoachingGoal` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRCoachingGoal; }
 // Forward declaration of `XRFrame` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRFrame; }
 // Forward declaration of `XRTrackingState` to properly resolve imports.
@@ -41,6 +45,8 @@ namespace margelo::nitro::munimxr { enum class XRPlaneAlignment; }
 namespace margelo::nitro::munimxr { enum class XRPlaneClassification; }
 // Forward declaration of `XRImageAnchor` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRImageAnchor; }
+// Forward declaration of `XRImageTrackingMethod` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRImageTrackingMethod; }
 // Forward declaration of `XRMeshAnchor` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRMeshAnchor; }
 // Forward declaration of `XRMeshClassificationCount` to properly resolve imports.
@@ -59,6 +65,22 @@ namespace margelo::nitro::munimxr { struct XRBodyJoint; }
 namespace margelo::nitro::munimxr { struct XRHitResult; }
 // Forward declaration of `XRHitType` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRHitType; }
+// Forward declaration of `XRObjectAnchor` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRObjectAnchor; }
+// Forward declaration of `XRGeospatialStatus` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRGeospatialStatus; }
+// Forward declaration of `XRGeospatialState` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRGeospatialState; }
+// Forward declaration of `XRGeospatialAccuracy` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRGeospatialAccuracy; }
+// Forward declaration of `XRGeospatialReason` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRGeospatialReason; }
+// Forward declaration of `XRStreetscapeGeometry` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRStreetscapeGeometry; }
+// Forward declaration of `XRStreetscapeGeometryType` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRStreetscapeGeometryType; }
+// Forward declaration of `XRStreetscapeGeometryQuality` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRStreetscapeGeometryQuality; }
 // Forward declaration of `XRAnchor` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRAnchor; }
 // Forward declaration of `XRCamera` to properly resolve imports.
@@ -75,8 +97,30 @@ namespace margelo::nitro::munimxr { struct XRCameraImage; }
 namespace margelo::nitro::munimxr { struct XRDepthFrame; }
 // Forward declaration of `XRDepthFormat` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRDepthFormat; }
+// Forward declaration of `XRCapturedFrame` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRCapturedFrame; }
+// Forward declaration of `XRMeshGeometry` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRMeshGeometry; }
+// Forward declaration of `XRPointCloud` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRPointCloud; }
+// Forward declaration of `XRGeospatialPose` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRGeospatialPose; }
+// Forward declaration of `XRSemanticImage` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRSemanticImage; }
+// Forward declaration of `XRSemanticFraction` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRSemanticFraction; }
+// Forward declaration of `XRSemanticLabel` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRSemanticLabel; }
+// Forward declaration of `XRCloudAnchorQuality` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRCloudAnchorQuality; }
+// Forward declaration of `XRVideoRecording` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRVideoRecording; }
 // Forward declaration of `XRModelOptions` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRModelOptions; }
+// Forward declaration of `XRGeospatialAnchorOptions` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRGeospatialAnchorOptions; }
+// Forward declaration of `XRAltitudeMode` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRAltitudeMode; }
 
 #include "XRPlaneDetection.hpp"
 #include "JXRPlaneDetection.hpp"
@@ -95,6 +139,10 @@ namespace margelo::nitro::munimxr { struct XRModelOptions; }
 #include "JXRSceneReconstruction.hpp"
 #include "XRContinuousHitTest.hpp"
 #include "JXRContinuousHitTest.hpp"
+#include "XRDetectionObject.hpp"
+#include "JXRDetectionObject.hpp"
+#include "XRCoachingGoal.hpp"
+#include "JXRCoachingGoal.hpp"
 #include <functional>
 #include "JFunc_void.hpp"
 #include <NitroModules/JNICallable.hpp>
@@ -123,6 +171,8 @@ namespace margelo::nitro::munimxr { struct XRModelOptions; }
 #include "XRImageAnchor.hpp"
 #include "JFunc_void_XRImageAnchor.hpp"
 #include "JXRImageAnchor.hpp"
+#include "XRImageTrackingMethod.hpp"
+#include "JXRImageTrackingMethod.hpp"
 #include "XRMeshAnchor.hpp"
 #include "JFunc_void_XRMeshAnchor.hpp"
 #include "JXRMeshAnchor.hpp"
@@ -145,11 +195,36 @@ namespace margelo::nitro::munimxr { struct XRModelOptions; }
 #include "JXRHitResult.hpp"
 #include "XRHitType.hpp"
 #include "JXRHitType.hpp"
+#include "XRObjectAnchor.hpp"
+#include "JFunc_void_XRObjectAnchor.hpp"
+#include "JXRObjectAnchor.hpp"
+#include "JFunc_void_bool.hpp"
+#include "JFunc_void_std__string_std__vector_XRHitResult_.hpp"
+#include "XRGeospatialStatus.hpp"
+#include "JFunc_void_XRGeospatialStatus.hpp"
+#include "JXRGeospatialStatus.hpp"
+#include "XRGeospatialState.hpp"
+#include "JXRGeospatialState.hpp"
+#include "XRGeospatialAccuracy.hpp"
+#include "JXRGeospatialAccuracy.hpp"
+#include "XRGeospatialReason.hpp"
+#include "JXRGeospatialReason.hpp"
+#include "XRStreetscapeGeometry.hpp"
+#include "JFunc_void_XRStreetscapeGeometry.hpp"
+#include "JXRStreetscapeGeometry.hpp"
+#include "XRStreetscapeGeometryType.hpp"
+#include "JXRStreetscapeGeometryType.hpp"
+#include "XRStreetscapeGeometryQuality.hpp"
+#include "JXRStreetscapeGeometryQuality.hpp"
+#include <NitroModules/ArrayBuffer.hpp>
+#include "JFunc_void_std__shared_ptr_ArrayBuffer__bool.hpp"
+#include <NitroModules/JArrayBuffer.hpp>
+#include "XRAnchor.hpp"
+#include "JFunc_void_XRAnchor.hpp"
+#include "JXRAnchor.hpp"
 #include <NitroModules/Promise.hpp>
 #include <NitroModules/JPromise.hpp>
 #include <NitroModules/JUnit.hpp>
-#include "XRAnchor.hpp"
-#include "JXRAnchor.hpp"
 #include "XRCamera.hpp"
 #include "JXRCamera.hpp"
 #include "XRTrackingStateReason.hpp"
@@ -160,14 +235,34 @@ namespace margelo::nitro::munimxr { struct XRModelOptions; }
 #include "JXRWorldMappingStatus.hpp"
 #include "XRCameraImage.hpp"
 #include "JXRCameraImage.hpp"
-#include <NitroModules/ArrayBuffer.hpp>
-#include <NitroModules/JArrayBuffer.hpp>
 #include "XRDepthFrame.hpp"
 #include "JXRDepthFrame.hpp"
 #include "XRDepthFormat.hpp"
 #include "JXRDepthFormat.hpp"
+#include "XRCapturedFrame.hpp"
+#include "JXRCapturedFrame.hpp"
+#include "XRMeshGeometry.hpp"
+#include "JXRMeshGeometry.hpp"
+#include "XRPointCloud.hpp"
+#include "JXRPointCloud.hpp"
+#include "XRGeospatialPose.hpp"
+#include "JXRGeospatialPose.hpp"
+#include "XRSemanticImage.hpp"
+#include "JXRSemanticImage.hpp"
+#include "XRSemanticFraction.hpp"
+#include "JXRSemanticFraction.hpp"
+#include "XRSemanticLabel.hpp"
+#include "JXRSemanticLabel.hpp"
+#include "XRCloudAnchorQuality.hpp"
+#include "JXRCloudAnchorQuality.hpp"
+#include "XRVideoRecording.hpp"
+#include "JXRVideoRecording.hpp"
 #include "XRModelOptions.hpp"
 #include "JXRModelOptions.hpp"
+#include "XRGeospatialAnchorOptions.hpp"
+#include "JXRGeospatialAnchorOptions.hpp"
+#include "XRAltitudeMode.hpp"
+#include "JXRAltitudeMode.hpp"
 
 namespace margelo::nitro::munimxr {
 
@@ -342,6 +437,159 @@ namespace margelo::nitro::munimxr {
   void JHybridXRViewSpec::setInstantPlacement(std::optional<bool> instantPlacement) {
     static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<jni::JBoolean> /* instantPlacement */)>("setInstantPlacement");
     method(_javaPart, instantPlacement.has_value() ? jni::JBoolean::valueOf(instantPlacement.value()) : nullptr);
+  }
+  std::optional<double> JHybridXRViewSpec::getMaximumTrackedImages() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<jni::JDouble>()>("getMaximumTrackedImages");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional(__result->value()) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setMaximumTrackedImages(std::optional<double> maximumTrackedImages) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<jni::JDouble> /* maximumTrackedImages */)>("setMaximumTrackedImages");
+    method(_javaPart, maximumTrackedImages.has_value() ? jni::JDouble::valueOf(maximumTrackedImages.value()) : nullptr);
+  }
+  std::optional<bool> JHybridXRViewSpec::getEstimateImageScale() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<jni::JBoolean>()>("getEstimateImageScale");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional(static_cast<bool>(__result->value())) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setEstimateImageScale(std::optional<bool> estimateImageScale) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<jni::JBoolean> /* estimateImageScale */)>("setEstimateImageScale");
+    method(_javaPart, estimateImageScale.has_value() ? jni::JBoolean::valueOf(estimateImageScale.value()) : nullptr);
+  }
+  std::optional<std::vector<XRDetectionObject>> JHybridXRViewSpec::getDetectionObjects() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<jni::JArrayClass<JXRDetectionObject>>()>("getDetectionObjects");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional([&](auto&& __input) {
+      size_t __size = __input->size();
+      std::vector<XRDetectionObject> __vector;
+      __vector.reserve(__size);
+      for (size_t __i = 0; __i < __size; __i++) {
+        auto __element = __input->getElement(__i);
+        __vector.push_back(__element->toCpp());
+      }
+      return __vector;
+    }(__result)) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setDetectionObjects(const std::optional<std::vector<XRDetectionObject>>& detectionObjects) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<jni::JArrayClass<JXRDetectionObject>> /* detectionObjects */)>("setDetectionObjects");
+    method(_javaPart, detectionObjects.has_value() ? [&](auto&& __input) {
+      size_t __size = __input.size();
+      jni::local_ref<jni::JArrayClass<JXRDetectionObject>> __array = jni::JArrayClass<JXRDetectionObject>::newArray(__size);
+      for (size_t __i = 0; __i < __size; __i++) {
+        const auto& __element = __input[__i];
+        auto __elementJni = JXRDetectionObject::fromCpp(__element);
+        __array->setElement(__i, *__elementJni);
+      }
+      return __array;
+    }(detectionObjects.value()) : nullptr);
+  }
+  std::optional<std::vector<XRDetectionObject>> JHybridXRViewSpec::getTrackingObjects() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<jni::JArrayClass<JXRDetectionObject>>()>("getTrackingObjects");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional([&](auto&& __input) {
+      size_t __size = __input->size();
+      std::vector<XRDetectionObject> __vector;
+      __vector.reserve(__size);
+      for (size_t __i = 0; __i < __size; __i++) {
+        auto __element = __input->getElement(__i);
+        __vector.push_back(__element->toCpp());
+      }
+      return __vector;
+    }(__result)) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setTrackingObjects(const std::optional<std::vector<XRDetectionObject>>& trackingObjects) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<jni::JArrayClass<JXRDetectionObject>> /* trackingObjects */)>("setTrackingObjects");
+    method(_javaPart, trackingObjects.has_value() ? [&](auto&& __input) {
+      size_t __size = __input.size();
+      jni::local_ref<jni::JArrayClass<JXRDetectionObject>> __array = jni::JArrayClass<JXRDetectionObject>::newArray(__size);
+      for (size_t __i = 0; __i < __size; __i++) {
+        const auto& __element = __input[__i];
+        auto __elementJni = JXRDetectionObject::fromCpp(__element);
+        __array->setElement(__i, *__elementJni);
+      }
+      return __array;
+    }(trackingObjects.value()) : nullptr);
+  }
+  std::optional<XRCoachingGoal> JHybridXRViewSpec::getCoachingOverlay() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JXRCoachingGoal>()>("getCoachingOverlay");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional(__result->toCpp()) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setCoachingOverlay(std::optional<XRCoachingGoal> coachingOverlay) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JXRCoachingGoal> /* coachingOverlay */)>("setCoachingOverlay");
+    method(_javaPart, coachingOverlay.has_value() ? JXRCoachingGoal::fromCpp(coachingOverlay.value()) : nullptr);
+  }
+  std::optional<bool> JHybridXRViewSpec::getHighResolutionCapture() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<jni::JBoolean>()>("getHighResolutionCapture");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional(static_cast<bool>(__result->value())) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setHighResolutionCapture(std::optional<bool> highResolutionCapture) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<jni::JBoolean> /* highResolutionCapture */)>("setHighResolutionCapture");
+    method(_javaPart, highResolutionCapture.has_value() ? jni::JBoolean::valueOf(highResolutionCapture.value()) : nullptr);
+  }
+  std::optional<bool> JHybridXRViewSpec::getTorch() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<jni::JBoolean>()>("getTorch");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional(static_cast<bool>(__result->value())) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setTorch(std::optional<bool> torch) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<jni::JBoolean> /* torch */)>("setTorch");
+    method(_javaPart, torch.has_value() ? jni::JBoolean::valueOf(torch.value()) : nullptr);
+  }
+  std::optional<bool> JHybridXRViewSpec::getAutoFocus() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<jni::JBoolean>()>("getAutoFocus");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional(static_cast<bool>(__result->value())) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setAutoFocus(std::optional<bool> autoFocus) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<jni::JBoolean> /* autoFocus */)>("setAutoFocus");
+    method(_javaPart, autoFocus.has_value() ? jni::JBoolean::valueOf(autoFocus.value()) : nullptr);
+  }
+  std::optional<bool> JHybridXRViewSpec::getGeospatial() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<jni::JBoolean>()>("getGeospatial");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional(static_cast<bool>(__result->value())) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setGeospatial(std::optional<bool> geospatial) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<jni::JBoolean> /* geospatial */)>("setGeospatial");
+    method(_javaPart, geospatial.has_value() ? jni::JBoolean::valueOf(geospatial.value()) : nullptr);
+  }
+  std::optional<bool> JHybridXRViewSpec::getStreetscapeGeometry() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<jni::JBoolean>()>("getStreetscapeGeometry");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional(static_cast<bool>(__result->value())) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setStreetscapeGeometry(std::optional<bool> streetscapeGeometry) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<jni::JBoolean> /* streetscapeGeometry */)>("setStreetscapeGeometry");
+    method(_javaPart, streetscapeGeometry.has_value() ? jni::JBoolean::valueOf(streetscapeGeometry.value()) : nullptr);
+  }
+  std::optional<bool> JHybridXRViewSpec::getSceneSemantics() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<jni::JBoolean>()>("getSceneSemantics");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional(static_cast<bool>(__result->value())) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setSceneSemantics(std::optional<bool> sceneSemantics) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<jni::JBoolean> /* sceneSemantics */)>("setSceneSemantics");
+    method(_javaPart, sceneSemantics.has_value() ? jni::JBoolean::valueOf(sceneSemantics.value()) : nullptr);
+  }
+  std::optional<bool> JHybridXRViewSpec::getCloudAnchors() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<jni::JBoolean>()>("getCloudAnchors");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional(static_cast<bool>(__result->value())) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setCloudAnchors(std::optional<bool> cloudAnchors) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<jni::JBoolean> /* cloudAnchors */)>("setCloudAnchors");
+    method(_javaPart, cloudAnchors.has_value() ? jni::JBoolean::valueOf(cloudAnchors.value()) : nullptr);
+  }
+  std::optional<bool> JHybridXRViewSpec::getCollaboration() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<jni::JBoolean>()>("getCollaboration");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional(static_cast<bool>(__result->value())) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setCollaboration(std::optional<bool> collaboration) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<jni::JBoolean> /* collaboration */)>("setCollaboration");
+    method(_javaPart, collaboration.has_value() ? jni::JBoolean::valueOf(collaboration.value()) : nullptr);
   }
   std::optional<std::function<void()>> JHybridXRViewSpec::getOnReady() {
     static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JFunc_void::javaobject>()>("getOnReady_cxx");
@@ -666,6 +914,261 @@ namespace margelo::nitro::munimxr {
     static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JFunc_void_std__vector_XRHitResult_::javaobject> /* onHitTestResult */)>("setOnHitTestResult_cxx");
     method(_javaPart, onHitTestResult.has_value() ? JFunc_void_std__vector_XRHitResult__cxx::fromCpp(onHitTestResult.value()) : nullptr);
   }
+  std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>> JHybridXRViewSpec::getOnObjectAnchorAdded() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JFunc_void_XRObjectAnchor::javaobject>()>("getOnObjectAnchorAdded_cxx");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional([&]() -> std::function<void(const XRObjectAnchor& /* anchor */)> {
+      if (__result->isInstanceOf(JFunc_void_XRObjectAnchor_cxx::javaClassStatic())) [[likely]] {
+        auto downcast = jni::static_ref_cast<JFunc_void_XRObjectAnchor_cxx::javaobject>(__result);
+        return downcast->cthis()->getFunction();
+      } else {
+        auto __resultRef = jni::make_global(__result);
+        return JNICallable<JFunc_void_XRObjectAnchor, void(XRObjectAnchor)>(std::move(__resultRef));
+      }
+    }()) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setOnObjectAnchorAdded(const std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>>& onObjectAnchorAdded) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JFunc_void_XRObjectAnchor::javaobject> /* onObjectAnchorAdded */)>("setOnObjectAnchorAdded_cxx");
+    method(_javaPart, onObjectAnchorAdded.has_value() ? JFunc_void_XRObjectAnchor_cxx::fromCpp(onObjectAnchorAdded.value()) : nullptr);
+  }
+  std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>> JHybridXRViewSpec::getOnObjectAnchorUpdated() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JFunc_void_XRObjectAnchor::javaobject>()>("getOnObjectAnchorUpdated_cxx");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional([&]() -> std::function<void(const XRObjectAnchor& /* anchor */)> {
+      if (__result->isInstanceOf(JFunc_void_XRObjectAnchor_cxx::javaClassStatic())) [[likely]] {
+        auto downcast = jni::static_ref_cast<JFunc_void_XRObjectAnchor_cxx::javaobject>(__result);
+        return downcast->cthis()->getFunction();
+      } else {
+        auto __resultRef = jni::make_global(__result);
+        return JNICallable<JFunc_void_XRObjectAnchor, void(XRObjectAnchor)>(std::move(__resultRef));
+      }
+    }()) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setOnObjectAnchorUpdated(const std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>>& onObjectAnchorUpdated) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JFunc_void_XRObjectAnchor::javaobject> /* onObjectAnchorUpdated */)>("setOnObjectAnchorUpdated_cxx");
+    method(_javaPart, onObjectAnchorUpdated.has_value() ? JFunc_void_XRObjectAnchor_cxx::fromCpp(onObjectAnchorUpdated.value()) : nullptr);
+  }
+  std::optional<std::function<void(const std::string& /* anchorId */)>> JHybridXRViewSpec::getOnObjectAnchorRemoved() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JFunc_void_std__string::javaobject>()>("getOnObjectAnchorRemoved_cxx");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional([&]() -> std::function<void(const std::string& /* anchorId */)> {
+      if (__result->isInstanceOf(JFunc_void_std__string_cxx::javaClassStatic())) [[likely]] {
+        auto downcast = jni::static_ref_cast<JFunc_void_std__string_cxx::javaobject>(__result);
+        return downcast->cthis()->getFunction();
+      } else {
+        auto __resultRef = jni::make_global(__result);
+        return JNICallable<JFunc_void_std__string, void(std::string)>(std::move(__resultRef));
+      }
+    }()) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setOnObjectAnchorRemoved(const std::optional<std::function<void(const std::string& /* anchorId */)>>& onObjectAnchorRemoved) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JFunc_void_std__string::javaobject> /* onObjectAnchorRemoved */)>("setOnObjectAnchorRemoved_cxx");
+    method(_javaPart, onObjectAnchorRemoved.has_value() ? JFunc_void_std__string_cxx::fromCpp(onObjectAnchorRemoved.value()) : nullptr);
+  }
+  std::optional<std::function<void(bool /* active */)>> JHybridXRViewSpec::getOnCoachingOverlayChange() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JFunc_void_bool::javaobject>()>("getOnCoachingOverlayChange_cxx");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional([&]() -> std::function<void(bool /* active */)> {
+      if (__result->isInstanceOf(JFunc_void_bool_cxx::javaClassStatic())) [[likely]] {
+        auto downcast = jni::static_ref_cast<JFunc_void_bool_cxx::javaobject>(__result);
+        return downcast->cthis()->getFunction();
+      } else {
+        auto __resultRef = jni::make_global(__result);
+        return JNICallable<JFunc_void_bool, void(bool)>(std::move(__resultRef));
+      }
+    }()) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setOnCoachingOverlayChange(const std::optional<std::function<void(bool /* active */)>>& onCoachingOverlayChange) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JFunc_void_bool::javaobject> /* onCoachingOverlayChange */)>("setOnCoachingOverlayChange_cxx");
+    method(_javaPart, onCoachingOverlayChange.has_value() ? JFunc_void_bool_cxx::fromCpp(onCoachingOverlayChange.value()) : nullptr);
+  }
+  std::optional<std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>> JHybridXRViewSpec::getOnTrackedRaycastUpdate() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JFunc_void_std__string_std__vector_XRHitResult_::javaobject>()>("getOnTrackedRaycastUpdate_cxx");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional([&]() -> std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)> {
+      if (__result->isInstanceOf(JFunc_void_std__string_std__vector_XRHitResult__cxx::javaClassStatic())) [[likely]] {
+        auto downcast = jni::static_ref_cast<JFunc_void_std__string_std__vector_XRHitResult__cxx::javaobject>(__result);
+        return downcast->cthis()->getFunction();
+      } else {
+        auto __resultRef = jni::make_global(__result);
+        return JNICallable<JFunc_void_std__string_std__vector_XRHitResult_, void(std::string, std::vector<XRHitResult>)>(std::move(__resultRef));
+      }
+    }()) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setOnTrackedRaycastUpdate(const std::optional<std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>>& onTrackedRaycastUpdate) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JFunc_void_std__string_std__vector_XRHitResult_::javaobject> /* onTrackedRaycastUpdate */)>("setOnTrackedRaycastUpdate_cxx");
+    method(_javaPart, onTrackedRaycastUpdate.has_value() ? JFunc_void_std__string_std__vector_XRHitResult__cxx::fromCpp(onTrackedRaycastUpdate.value()) : nullptr);
+  }
+  std::optional<std::function<void(const XRGeospatialStatus& /* status */)>> JHybridXRViewSpec::getOnGeospatialStatusChange() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JFunc_void_XRGeospatialStatus::javaobject>()>("getOnGeospatialStatusChange_cxx");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional([&]() -> std::function<void(const XRGeospatialStatus& /* status */)> {
+      if (__result->isInstanceOf(JFunc_void_XRGeospatialStatus_cxx::javaClassStatic())) [[likely]] {
+        auto downcast = jni::static_ref_cast<JFunc_void_XRGeospatialStatus_cxx::javaobject>(__result);
+        return downcast->cthis()->getFunction();
+      } else {
+        auto __resultRef = jni::make_global(__result);
+        return JNICallable<JFunc_void_XRGeospatialStatus, void(XRGeospatialStatus)>(std::move(__resultRef));
+      }
+    }()) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setOnGeospatialStatusChange(const std::optional<std::function<void(const XRGeospatialStatus& /* status */)>>& onGeospatialStatusChange) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JFunc_void_XRGeospatialStatus::javaobject> /* onGeospatialStatusChange */)>("setOnGeospatialStatusChange_cxx");
+    method(_javaPart, onGeospatialStatusChange.has_value() ? JFunc_void_XRGeospatialStatus_cxx::fromCpp(onGeospatialStatusChange.value()) : nullptr);
+  }
+  std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>> JHybridXRViewSpec::getOnStreetscapeGeometryAdded() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JFunc_void_XRStreetscapeGeometry::javaobject>()>("getOnStreetscapeGeometryAdded_cxx");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional([&]() -> std::function<void(const XRStreetscapeGeometry& /* geometry */)> {
+      if (__result->isInstanceOf(JFunc_void_XRStreetscapeGeometry_cxx::javaClassStatic())) [[likely]] {
+        auto downcast = jni::static_ref_cast<JFunc_void_XRStreetscapeGeometry_cxx::javaobject>(__result);
+        return downcast->cthis()->getFunction();
+      } else {
+        auto __resultRef = jni::make_global(__result);
+        return JNICallable<JFunc_void_XRStreetscapeGeometry, void(XRStreetscapeGeometry)>(std::move(__resultRef));
+      }
+    }()) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setOnStreetscapeGeometryAdded(const std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>>& onStreetscapeGeometryAdded) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JFunc_void_XRStreetscapeGeometry::javaobject> /* onStreetscapeGeometryAdded */)>("setOnStreetscapeGeometryAdded_cxx");
+    method(_javaPart, onStreetscapeGeometryAdded.has_value() ? JFunc_void_XRStreetscapeGeometry_cxx::fromCpp(onStreetscapeGeometryAdded.value()) : nullptr);
+  }
+  std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>> JHybridXRViewSpec::getOnStreetscapeGeometryUpdated() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JFunc_void_XRStreetscapeGeometry::javaobject>()>("getOnStreetscapeGeometryUpdated_cxx");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional([&]() -> std::function<void(const XRStreetscapeGeometry& /* geometry */)> {
+      if (__result->isInstanceOf(JFunc_void_XRStreetscapeGeometry_cxx::javaClassStatic())) [[likely]] {
+        auto downcast = jni::static_ref_cast<JFunc_void_XRStreetscapeGeometry_cxx::javaobject>(__result);
+        return downcast->cthis()->getFunction();
+      } else {
+        auto __resultRef = jni::make_global(__result);
+        return JNICallable<JFunc_void_XRStreetscapeGeometry, void(XRStreetscapeGeometry)>(std::move(__resultRef));
+      }
+    }()) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setOnStreetscapeGeometryUpdated(const std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>>& onStreetscapeGeometryUpdated) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JFunc_void_XRStreetscapeGeometry::javaobject> /* onStreetscapeGeometryUpdated */)>("setOnStreetscapeGeometryUpdated_cxx");
+    method(_javaPart, onStreetscapeGeometryUpdated.has_value() ? JFunc_void_XRStreetscapeGeometry_cxx::fromCpp(onStreetscapeGeometryUpdated.value()) : nullptr);
+  }
+  std::optional<std::function<void(const std::string& /* geometryId */)>> JHybridXRViewSpec::getOnStreetscapeGeometryRemoved() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JFunc_void_std__string::javaobject>()>("getOnStreetscapeGeometryRemoved_cxx");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional([&]() -> std::function<void(const std::string& /* geometryId */)> {
+      if (__result->isInstanceOf(JFunc_void_std__string_cxx::javaClassStatic())) [[likely]] {
+        auto downcast = jni::static_ref_cast<JFunc_void_std__string_cxx::javaobject>(__result);
+        return downcast->cthis()->getFunction();
+      } else {
+        auto __resultRef = jni::make_global(__result);
+        return JNICallable<JFunc_void_std__string, void(std::string)>(std::move(__resultRef));
+      }
+    }()) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setOnStreetscapeGeometryRemoved(const std::optional<std::function<void(const std::string& /* geometryId */)>>& onStreetscapeGeometryRemoved) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JFunc_void_std__string::javaobject> /* onStreetscapeGeometryRemoved */)>("setOnStreetscapeGeometryRemoved_cxx");
+    method(_javaPart, onStreetscapeGeometryRemoved.has_value() ? JFunc_void_std__string_cxx::fromCpp(onStreetscapeGeometryRemoved.value()) : nullptr);
+  }
+  std::optional<std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>> JHybridXRViewSpec::getOnCollaborationData() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JFunc_void_std__shared_ptr_ArrayBuffer__bool::javaobject>()>("getOnCollaborationData_cxx");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional([&]() -> std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)> {
+      if (__result->isInstanceOf(JFunc_void_std__shared_ptr_ArrayBuffer__bool_cxx::javaClassStatic())) [[likely]] {
+        auto downcast = jni::static_ref_cast<JFunc_void_std__shared_ptr_ArrayBuffer__bool_cxx::javaobject>(__result);
+        return downcast->cthis()->getFunction();
+      } else {
+        auto __resultRef = jni::make_global(__result);
+        return JNICallable<JFunc_void_std__shared_ptr_ArrayBuffer__bool, void(std::shared_ptr<ArrayBuffer>, bool)>(std::move(__resultRef));
+      }
+    }()) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setOnCollaborationData(const std::optional<std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>>& onCollaborationData) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JFunc_void_std__shared_ptr_ArrayBuffer__bool::javaobject> /* onCollaborationData */)>("setOnCollaborationData_cxx");
+    method(_javaPart, onCollaborationData.has_value() ? JFunc_void_std__shared_ptr_ArrayBuffer__bool_cxx::fromCpp(onCollaborationData.value()) : nullptr);
+  }
+  std::optional<std::function<void(const XRAnchor& /* participant */)>> JHybridXRViewSpec::getOnParticipantAdded() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JFunc_void_XRAnchor::javaobject>()>("getOnParticipantAdded_cxx");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional([&]() -> std::function<void(const XRAnchor& /* participant */)> {
+      if (__result->isInstanceOf(JFunc_void_XRAnchor_cxx::javaClassStatic())) [[likely]] {
+        auto downcast = jni::static_ref_cast<JFunc_void_XRAnchor_cxx::javaobject>(__result);
+        return downcast->cthis()->getFunction();
+      } else {
+        auto __resultRef = jni::make_global(__result);
+        return JNICallable<JFunc_void_XRAnchor, void(XRAnchor)>(std::move(__resultRef));
+      }
+    }()) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setOnParticipantAdded(const std::optional<std::function<void(const XRAnchor& /* participant */)>>& onParticipantAdded) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JFunc_void_XRAnchor::javaobject> /* onParticipantAdded */)>("setOnParticipantAdded_cxx");
+    method(_javaPart, onParticipantAdded.has_value() ? JFunc_void_XRAnchor_cxx::fromCpp(onParticipantAdded.value()) : nullptr);
+  }
+  std::optional<std::function<void(const XRAnchor& /* participant */)>> JHybridXRViewSpec::getOnParticipantUpdated() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JFunc_void_XRAnchor::javaobject>()>("getOnParticipantUpdated_cxx");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional([&]() -> std::function<void(const XRAnchor& /* participant */)> {
+      if (__result->isInstanceOf(JFunc_void_XRAnchor_cxx::javaClassStatic())) [[likely]] {
+        auto downcast = jni::static_ref_cast<JFunc_void_XRAnchor_cxx::javaobject>(__result);
+        return downcast->cthis()->getFunction();
+      } else {
+        auto __resultRef = jni::make_global(__result);
+        return JNICallable<JFunc_void_XRAnchor, void(XRAnchor)>(std::move(__resultRef));
+      }
+    }()) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setOnParticipantUpdated(const std::optional<std::function<void(const XRAnchor& /* participant */)>>& onParticipantUpdated) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JFunc_void_XRAnchor::javaobject> /* onParticipantUpdated */)>("setOnParticipantUpdated_cxx");
+    method(_javaPart, onParticipantUpdated.has_value() ? JFunc_void_XRAnchor_cxx::fromCpp(onParticipantUpdated.value()) : nullptr);
+  }
+  std::optional<std::function<void(const std::string& /* participantId */)>> JHybridXRViewSpec::getOnParticipantRemoved() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JFunc_void_std__string::javaobject>()>("getOnParticipantRemoved_cxx");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional([&]() -> std::function<void(const std::string& /* participantId */)> {
+      if (__result->isInstanceOf(JFunc_void_std__string_cxx::javaClassStatic())) [[likely]] {
+        auto downcast = jni::static_ref_cast<JFunc_void_std__string_cxx::javaobject>(__result);
+        return downcast->cthis()->getFunction();
+      } else {
+        auto __resultRef = jni::make_global(__result);
+        return JNICallable<JFunc_void_std__string, void(std::string)>(std::move(__resultRef));
+      }
+    }()) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setOnParticipantRemoved(const std::optional<std::function<void(const std::string& /* participantId */)>>& onParticipantRemoved) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JFunc_void_std__string::javaobject> /* onParticipantRemoved */)>("setOnParticipantRemoved_cxx");
+    method(_javaPart, onParticipantRemoved.has_value() ? JFunc_void_std__string_cxx::fromCpp(onParticipantRemoved.value()) : nullptr);
+  }
+  std::optional<std::function<void(const XRAnchor& /* anchor */)>> JHybridXRViewSpec::getOnRemoteAnchorAdded() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JFunc_void_XRAnchor::javaobject>()>("getOnRemoteAnchorAdded_cxx");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional([&]() -> std::function<void(const XRAnchor& /* anchor */)> {
+      if (__result->isInstanceOf(JFunc_void_XRAnchor_cxx::javaClassStatic())) [[likely]] {
+        auto downcast = jni::static_ref_cast<JFunc_void_XRAnchor_cxx::javaobject>(__result);
+        return downcast->cthis()->getFunction();
+      } else {
+        auto __resultRef = jni::make_global(__result);
+        return JNICallable<JFunc_void_XRAnchor, void(XRAnchor)>(std::move(__resultRef));
+      }
+    }()) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setOnRemoteAnchorAdded(const std::optional<std::function<void(const XRAnchor& /* anchor */)>>& onRemoteAnchorAdded) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JFunc_void_XRAnchor::javaobject> /* onRemoteAnchorAdded */)>("setOnRemoteAnchorAdded_cxx");
+    method(_javaPart, onRemoteAnchorAdded.has_value() ? JFunc_void_XRAnchor_cxx::fromCpp(onRemoteAnchorAdded.value()) : nullptr);
+  }
+  std::optional<std::function<void()>> JHybridXRViewSpec::getOnSessionPlaybackFinished() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JFunc_void::javaobject>()>("getOnSessionPlaybackFinished_cxx");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional([&]() -> std::function<void()> {
+      if (__result->isInstanceOf(JFunc_void_cxx::javaClassStatic())) [[likely]] {
+        auto downcast = jni::static_ref_cast<JFunc_void_cxx::javaobject>(__result);
+        return downcast->cthis()->getFunction();
+      } else {
+        auto __resultRef = jni::make_global(__result);
+        return JNICallable<JFunc_void, void()>(std::move(__resultRef));
+      }
+    }()) : std::nullopt;
+  }
+  void JHybridXRViewSpec::setOnSessionPlaybackFinished(const std::optional<std::function<void()>>& onSessionPlaybackFinished) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JFunc_void::javaobject> /* onSessionPlaybackFinished */)>("setOnSessionPlaybackFinished_cxx");
+    method(_javaPart, onSessionPlaybackFinished.has_value() ? JFunc_void_cxx::fromCpp(onSessionPlaybackFinished.value()) : nullptr);
+  }
   std::optional<std::function<void(const std::string& /* message */)>> JHybridXRViewSpec::getOnError() {
     static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JFunc_void_std__string::javaobject>()>("getOnError_cxx");
     auto __result = method(_javaPart);
@@ -917,6 +1420,266 @@ namespace margelo::nitro::munimxr {
   void JHybridXRViewSpec::setModelTransform(const std::string& modelId, const XRPose& pose, std::optional<double> scale) {
     static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<jni::JString> /* modelId */, jni::alias_ref<JXRPose> /* pose */, jni::alias_ref<jni::JDouble> /* scale */)>("setModelTransform");
     method(_javaPart, jni::make_jstring(modelId), JXRPose::fromCpp(pose), scale.has_value() ? jni::JDouble::valueOf(scale.value()) : nullptr);
+  }
+  std::shared_ptr<Promise<std::string>> JHybridXRViewSpec::startTrackedRaycast(double normalizedX, double normalizedY) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JPromise::javaobject>(double /* normalizedX */, double /* normalizedY */)>("startTrackedRaycast");
+    auto __result = method(_javaPart, normalizedX, normalizedY);
+    return [&]() {
+      auto __promise = Promise<std::string>::create();
+      __result->cthis()->addOnResolvedListener([=](const jni::alias_ref<jni::JObject>& __boxedResult) {
+        auto __result = jni::static_ref_cast<jni::JString>(__boxedResult);
+        __promise->resolve(__result->toStdString());
+      });
+      __result->cthis()->addOnRejectedListener([=](const jni::alias_ref<jni::JThrowable>& __throwable) {
+        jni::JniException __jniError(__throwable);
+        __promise->reject(std::make_exception_ptr(__jniError));
+      });
+      return __promise;
+    }();
+  }
+  void JHybridXRViewSpec::stopTrackedRaycast(const std::string& raycastId) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<jni::JString> /* raycastId */)>("stopTrackedRaycast");
+    method(_javaPart, jni::make_jstring(raycastId));
+  }
+  std::shared_ptr<Promise<XRCapturedFrame>> JHybridXRViewSpec::captureHighResolutionFrame() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JPromise::javaobject>()>("captureHighResolutionFrame");
+    auto __result = method(_javaPart);
+    return [&]() {
+      auto __promise = Promise<XRCapturedFrame>::create();
+      __result->cthis()->addOnResolvedListener([=](const jni::alias_ref<jni::JObject>& __boxedResult) {
+        auto __result = jni::static_ref_cast<JXRCapturedFrame>(__boxedResult);
+        __promise->resolve(__result->toCpp());
+      });
+      __result->cthis()->addOnRejectedListener([=](const jni::alias_ref<jni::JThrowable>& __throwable) {
+        jni::JniException __jniError(__throwable);
+        __promise->reject(std::make_exception_ptr(__jniError));
+      });
+      return __promise;
+    }();
+  }
+  std::shared_ptr<Promise<XRMeshGeometry>> JHybridXRViewSpec::getMeshGeometry(const std::string& id) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JPromise::javaobject>(jni::alias_ref<jni::JString> /* id */)>("getMeshGeometry");
+    auto __result = method(_javaPart, jni::make_jstring(id));
+    return [&]() {
+      auto __promise = Promise<XRMeshGeometry>::create();
+      __result->cthis()->addOnResolvedListener([=](const jni::alias_ref<jni::JObject>& __boxedResult) {
+        auto __result = jni::static_ref_cast<JXRMeshGeometry>(__boxedResult);
+        __promise->resolve(__result->toCpp());
+      });
+      __result->cthis()->addOnRejectedListener([=](const jni::alias_ref<jni::JThrowable>& __throwable) {
+        jni::JniException __jniError(__throwable);
+        __promise->reject(std::make_exception_ptr(__jniError));
+      });
+      return __promise;
+    }();
+  }
+  std::shared_ptr<Promise<XRPointCloud>> JHybridXRViewSpec::getPointCloud() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JPromise::javaobject>()>("getPointCloud");
+    auto __result = method(_javaPart);
+    return [&]() {
+      auto __promise = Promise<XRPointCloud>::create();
+      __result->cthis()->addOnResolvedListener([=](const jni::alias_ref<jni::JObject>& __boxedResult) {
+        auto __result = jni::static_ref_cast<JXRPointCloud>(__boxedResult);
+        __promise->resolve(__result->toCpp());
+      });
+      __result->cthis()->addOnRejectedListener([=](const jni::alias_ref<jni::JThrowable>& __throwable) {
+        jni::JniException __jniError(__throwable);
+        __promise->reject(std::make_exception_ptr(__jniError));
+      });
+      return __promise;
+    }();
+  }
+  std::shared_ptr<Promise<XRGeospatialPose>> JHybridXRViewSpec::getGeospatialPose() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JPromise::javaobject>()>("getGeospatialPose");
+    auto __result = method(_javaPart);
+    return [&]() {
+      auto __promise = Promise<XRGeospatialPose>::create();
+      __result->cthis()->addOnResolvedListener([=](const jni::alias_ref<jni::JObject>& __boxedResult) {
+        auto __result = jni::static_ref_cast<JXRGeospatialPose>(__boxedResult);
+        __promise->resolve(__result->toCpp());
+      });
+      __result->cthis()->addOnRejectedListener([=](const jni::alias_ref<jni::JThrowable>& __throwable) {
+        jni::JniException __jniError(__throwable);
+        __promise->reject(std::make_exception_ptr(__jniError));
+      });
+      return __promise;
+    }();
+  }
+  std::shared_ptr<Promise<XRAnchor>> JHybridXRViewSpec::createGeospatialAnchor(const XRGeospatialAnchorOptions& options) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JPromise::javaobject>(jni::alias_ref<JXRGeospatialAnchorOptions> /* options */)>("createGeospatialAnchor");
+    auto __result = method(_javaPart, JXRGeospatialAnchorOptions::fromCpp(options));
+    return [&]() {
+      auto __promise = Promise<XRAnchor>::create();
+      __result->cthis()->addOnResolvedListener([=](const jni::alias_ref<jni::JObject>& __boxedResult) {
+        auto __result = jni::static_ref_cast<JXRAnchor>(__boxedResult);
+        __promise->resolve(__result->toCpp());
+      });
+      __result->cthis()->addOnRejectedListener([=](const jni::alias_ref<jni::JThrowable>& __throwable) {
+        jni::JniException __jniError(__throwable);
+        __promise->reject(std::make_exception_ptr(__jniError));
+      });
+      return __promise;
+    }();
+  }
+  std::shared_ptr<Promise<XRSemanticImage>> JHybridXRViewSpec::getSemanticImage() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JPromise::javaobject>()>("getSemanticImage");
+    auto __result = method(_javaPart);
+    return [&]() {
+      auto __promise = Promise<XRSemanticImage>::create();
+      __result->cthis()->addOnResolvedListener([=](const jni::alias_ref<jni::JObject>& __boxedResult) {
+        auto __result = jni::static_ref_cast<JXRSemanticImage>(__boxedResult);
+        __promise->resolve(__result->toCpp());
+      });
+      __result->cthis()->addOnRejectedListener([=](const jni::alias_ref<jni::JThrowable>& __throwable) {
+        jni::JniException __jniError(__throwable);
+        __promise->reject(std::make_exception_ptr(__jniError));
+      });
+      return __promise;
+    }();
+  }
+  std::shared_ptr<Promise<XRCloudAnchorQuality>> JHybridXRViewSpec::getCloudAnchorQuality(const XRPose& pose) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JPromise::javaobject>(jni::alias_ref<JXRPose> /* pose */)>("getCloudAnchorQuality");
+    auto __result = method(_javaPart, JXRPose::fromCpp(pose));
+    return [&]() {
+      auto __promise = Promise<XRCloudAnchorQuality>::create();
+      __result->cthis()->addOnResolvedListener([=](const jni::alias_ref<jni::JObject>& __boxedResult) {
+        auto __result = jni::static_ref_cast<JXRCloudAnchorQuality>(__boxedResult);
+        __promise->resolve(__result->toCpp());
+      });
+      __result->cthis()->addOnRejectedListener([=](const jni::alias_ref<jni::JThrowable>& __throwable) {
+        jni::JniException __jniError(__throwable);
+        __promise->reject(std::make_exception_ptr(__jniError));
+      });
+      return __promise;
+    }();
+  }
+  std::shared_ptr<Promise<std::string>> JHybridXRViewSpec::hostCloudAnchor(const std::string& anchorId, double ttlDays) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JPromise::javaobject>(jni::alias_ref<jni::JString> /* anchorId */, double /* ttlDays */)>("hostCloudAnchor");
+    auto __result = method(_javaPart, jni::make_jstring(anchorId), ttlDays);
+    return [&]() {
+      auto __promise = Promise<std::string>::create();
+      __result->cthis()->addOnResolvedListener([=](const jni::alias_ref<jni::JObject>& __boxedResult) {
+        auto __result = jni::static_ref_cast<jni::JString>(__boxedResult);
+        __promise->resolve(__result->toStdString());
+      });
+      __result->cthis()->addOnRejectedListener([=](const jni::alias_ref<jni::JThrowable>& __throwable) {
+        jni::JniException __jniError(__throwable);
+        __promise->reject(std::make_exception_ptr(__jniError));
+      });
+      return __promise;
+    }();
+  }
+  std::shared_ptr<Promise<XRAnchor>> JHybridXRViewSpec::resolveCloudAnchor(const std::string& cloudAnchorId) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JPromise::javaobject>(jni::alias_ref<jni::JString> /* cloudAnchorId */)>("resolveCloudAnchor");
+    auto __result = method(_javaPart, jni::make_jstring(cloudAnchorId));
+    return [&]() {
+      auto __promise = Promise<XRAnchor>::create();
+      __result->cthis()->addOnResolvedListener([=](const jni::alias_ref<jni::JObject>& __boxedResult) {
+        auto __result = jni::static_ref_cast<JXRAnchor>(__boxedResult);
+        __promise->resolve(__result->toCpp());
+      });
+      __result->cthis()->addOnRejectedListener([=](const jni::alias_ref<jni::JThrowable>& __throwable) {
+        jni::JniException __jniError(__throwable);
+        __promise->reject(std::make_exception_ptr(__jniError));
+      });
+      return __promise;
+    }();
+  }
+  std::shared_ptr<Promise<void>> JHybridXRViewSpec::startVideoRecording() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JPromise::javaobject>()>("startVideoRecording");
+    auto __result = method(_javaPart);
+    return [&]() {
+      auto __promise = Promise<void>::create();
+      __result->cthis()->addOnResolvedListener([=](const jni::alias_ref<jni::JObject>& /* unit */) {
+        __promise->resolve();
+      });
+      __result->cthis()->addOnRejectedListener([=](const jni::alias_ref<jni::JThrowable>& __throwable) {
+        jni::JniException __jniError(__throwable);
+        __promise->reject(std::make_exception_ptr(__jniError));
+      });
+      return __promise;
+    }();
+  }
+  std::shared_ptr<Promise<XRVideoRecording>> JHybridXRViewSpec::stopVideoRecording() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JPromise::javaobject>()>("stopVideoRecording");
+    auto __result = method(_javaPart);
+    return [&]() {
+      auto __promise = Promise<XRVideoRecording>::create();
+      __result->cthis()->addOnResolvedListener([=](const jni::alias_ref<jni::JObject>& __boxedResult) {
+        auto __result = jni::static_ref_cast<JXRVideoRecording>(__boxedResult);
+        __promise->resolve(__result->toCpp());
+      });
+      __result->cthis()->addOnRejectedListener([=](const jni::alias_ref<jni::JThrowable>& __throwable) {
+        jni::JniException __jniError(__throwable);
+        __promise->reject(std::make_exception_ptr(__jniError));
+      });
+      return __promise;
+    }();
+  }
+  std::shared_ptr<Promise<void>> JHybridXRViewSpec::startSessionRecording() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JPromise::javaobject>()>("startSessionRecording");
+    auto __result = method(_javaPart);
+    return [&]() {
+      auto __promise = Promise<void>::create();
+      __result->cthis()->addOnResolvedListener([=](const jni::alias_ref<jni::JObject>& /* unit */) {
+        __promise->resolve();
+      });
+      __result->cthis()->addOnRejectedListener([=](const jni::alias_ref<jni::JThrowable>& __throwable) {
+        jni::JniException __jniError(__throwable);
+        __promise->reject(std::make_exception_ptr(__jniError));
+      });
+      return __promise;
+    }();
+  }
+  std::shared_ptr<Promise<std::string>> JHybridXRViewSpec::stopSessionRecording() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JPromise::javaobject>()>("stopSessionRecording");
+    auto __result = method(_javaPart);
+    return [&]() {
+      auto __promise = Promise<std::string>::create();
+      __result->cthis()->addOnResolvedListener([=](const jni::alias_ref<jni::JObject>& __boxedResult) {
+        auto __result = jni::static_ref_cast<jni::JString>(__boxedResult);
+        __promise->resolve(__result->toStdString());
+      });
+      __result->cthis()->addOnRejectedListener([=](const jni::alias_ref<jni::JThrowable>& __throwable) {
+        jni::JniException __jniError(__throwable);
+        __promise->reject(std::make_exception_ptr(__jniError));
+      });
+      return __promise;
+    }();
+  }
+  std::shared_ptr<Promise<void>> JHybridXRViewSpec::startSessionPlayback(const std::string& path) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JPromise::javaobject>(jni::alias_ref<jni::JString> /* path */)>("startSessionPlayback");
+    auto __result = method(_javaPart, jni::make_jstring(path));
+    return [&]() {
+      auto __promise = Promise<void>::create();
+      __result->cthis()->addOnResolvedListener([=](const jni::alias_ref<jni::JObject>& /* unit */) {
+        __promise->resolve();
+      });
+      __result->cthis()->addOnRejectedListener([=](const jni::alias_ref<jni::JThrowable>& __throwable) {
+        jni::JniException __jniError(__throwable);
+        __promise->reject(std::make_exception_ptr(__jniError));
+      });
+      return __promise;
+    }();
+  }
+  std::shared_ptr<Promise<void>> JHybridXRViewSpec::stopSessionPlayback() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JPromise::javaobject>()>("stopSessionPlayback");
+    auto __result = method(_javaPart);
+    return [&]() {
+      auto __promise = Promise<void>::create();
+      __result->cthis()->addOnResolvedListener([=](const jni::alias_ref<jni::JObject>& /* unit */) {
+        __promise->resolve();
+      });
+      __result->cthis()->addOnRejectedListener([=](const jni::alias_ref<jni::JThrowable>& __throwable) {
+        jni::JniException __jniError(__throwable);
+        __promise->reject(std::make_exception_ptr(__jniError));
+      });
+      return __promise;
+    }();
+  }
+  void JHybridXRViewSpec::updateCollaborationData(const std::shared_ptr<ArrayBuffer>& data) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JArrayBuffer::javaobject> /* data */)>("updateCollaborationData");
+    method(_javaPart, JArrayBuffer::wrap(data));
   }
 
 } // namespace margelo::nitro::munimxr

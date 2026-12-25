@@ -32,7 +32,10 @@ data class XRImageAnchor(
   val pose: XRPose,
   @DoNotStrip
   @Keep
-  val extent: XRVector3
+  val extent: XRVector3,
+  @DoNotStrip
+  @Keep
+  val trackingMethod: XRImageTrackingMethod
 ) {
   /* primary constructor */
 
@@ -44,6 +47,7 @@ data class XRImageAnchor(
       && Objects.deepEquals(this.tracking, other.tracking)
       && Objects.deepEquals(this.pose, other.pose)
       && Objects.deepEquals(this.extent, other.extent)
+      && Objects.deepEquals(this.trackingMethod, other.trackingMethod)
   }
 
   override fun hashCode(): Int {
@@ -52,7 +56,8 @@ data class XRImageAnchor(
       name,
       tracking,
       pose,
-      extent
+      extent,
+      trackingMethod
     ).contentDeepHashCode()
   }
 
@@ -64,8 +69,8 @@ data class XRImageAnchor(
     @Keep
     @Suppress("unused")
     @JvmStatic
-    private fun fromCpp(id: String, name: String, tracking: Boolean, pose: XRPose, extent: XRVector3): XRImageAnchor {
-      return XRImageAnchor(id, name, tracking, pose, extent)
+    private fun fromCpp(id: String, name: String, tracking: Boolean, pose: XRPose, extent: XRVector3, trackingMethod: XRImageTrackingMethod): XRImageAnchor {
+      return XRImageAnchor(id, name, tracking, pose, extent, trackingMethod)
     }
   }
 }

@@ -18,8 +18,8 @@ public extension XRImageAnchor {
   /**
    * Create a new instance of `XRImageAnchor`.
    */
-  init(id: String, name: String, tracking: Bool, pose: XRPose, extent: XRVector3) {
-    self.init(std.string(id), std.string(name), tracking, pose, extent)
+  init(id: String, name: String, tracking: Bool, pose: XRPose, extent: XRVector3, trackingMethod: XRImageTrackingMethod) {
+    self.init(std.string(id), std.string(name), tracking, pose, extent, trackingMethod)
   }
 
   @inline(__always)
@@ -45,5 +45,10 @@ public extension XRImageAnchor {
   @inline(__always)
   var extent: XRVector3 {
     return self.__extent
+  }
+  
+  @inline(__always)
+  var trackingMethod: XRImageTrackingMethod {
+    return self.__trackingMethod
   }
 }

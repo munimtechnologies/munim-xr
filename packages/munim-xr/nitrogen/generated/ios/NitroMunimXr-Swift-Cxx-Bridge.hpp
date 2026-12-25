@@ -14,6 +14,8 @@ namespace NitroModules { class ArrayBufferHolder; }
 namespace margelo::nitro::munimxr { class HybridMunimXrSpec; }
 // Forward declaration of `HybridXRViewSpec` to properly resolve imports.
 namespace margelo::nitro::munimxr { class HybridXRViewSpec; }
+// Forward declaration of `XRAltitudeMode` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRAltitudeMode; }
 // Forward declaration of `XRAnchor` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRAnchor; }
 // Forward declaration of `XRAvailability` to properly resolve imports.
@@ -30,6 +32,12 @@ namespace margelo::nitro::munimxr { struct XRCameraImage; }
 namespace margelo::nitro::munimxr { struct XRCameraIntrinsics; }
 // Forward declaration of `XRCamera` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRCamera; }
+// Forward declaration of `XRCapturedFrame` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRCapturedFrame; }
+// Forward declaration of `XRCloudAnchorQuality` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRCloudAnchorQuality; }
+// Forward declaration of `XRCoachingGoal` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRCoachingGoal; }
 // Forward declaration of `XRContinuousHitTest` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRContinuousHitTest; }
 // Forward declaration of `XRDepthFormat` to properly resolve imports.
@@ -38,18 +46,34 @@ namespace margelo::nitro::munimxr { enum class XRDepthFormat; }
 namespace margelo::nitro::munimxr { struct XRDepthFrame; }
 // Forward declaration of `XRDetectionImage` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRDetectionImage; }
+// Forward declaration of `XRDetectionObject` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRDetectionObject; }
 // Forward declaration of `XREnvironmentTexturing` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XREnvironmentTexturing; }
 // Forward declaration of `XRFace` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRFace; }
 // Forward declaration of `XRFrame` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRFrame; }
+// Forward declaration of `XRGeospatialAccuracy` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRGeospatialAccuracy; }
+// Forward declaration of `XRGeospatialAvailability` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRGeospatialAvailability; }
+// Forward declaration of `XRGeospatialPose` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRGeospatialPose; }
+// Forward declaration of `XRGeospatialReason` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRGeospatialReason; }
+// Forward declaration of `XRGeospatialState` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRGeospatialState; }
+// Forward declaration of `XRGeospatialStatus` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRGeospatialStatus; }
 // Forward declaration of `XRHitResult` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRHitResult; }
 // Forward declaration of `XRHitType` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRHitType; }
 // Forward declaration of `XRImageAnchor` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRImageAnchor; }
+// Forward declaration of `XRImageTrackingMethod` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRImageTrackingMethod; }
 // Forward declaration of `XRLightEstimate` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRLightEstimate; }
 // Forward declaration of `XRLightEstimationMode` to properly resolve imports.
@@ -60,26 +84,46 @@ namespace margelo::nitro::munimxr { struct XRMeshAnchor; }
 namespace margelo::nitro::munimxr { struct XRMeshClassificationCount; }
 // Forward declaration of `XRMeshClassification` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRMeshClassification; }
+// Forward declaration of `XRMeshGeometry` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRMeshGeometry; }
+// Forward declaration of `XRObjectAnchor` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRObjectAnchor; }
 // Forward declaration of `XRPlaneAlignment` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRPlaneAlignment; }
 // Forward declaration of `XRPlaneClassification` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRPlaneClassification; }
 // Forward declaration of `XRPlane` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRPlane; }
+// Forward declaration of `XRPointCloud` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRPointCloud; }
 // Forward declaration of `XRPose` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRPose; }
 // Forward declaration of `XRQuaternion` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRQuaternion; }
 // Forward declaration of `XRSceneReconstruction` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRSceneReconstruction; }
+// Forward declaration of `XRSemanticFraction` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRSemanticFraction; }
+// Forward declaration of `XRSemanticImage` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRSemanticImage; }
+// Forward declaration of `XRSemanticLabel` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRSemanticLabel; }
 // Forward declaration of `XRSessionMode` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRSessionMode; }
+// Forward declaration of `XRStreetscapeGeometryQuality` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRStreetscapeGeometryQuality; }
+// Forward declaration of `XRStreetscapeGeometryType` to properly resolve imports.
+namespace margelo::nitro::munimxr { enum class XRStreetscapeGeometryType; }
+// Forward declaration of `XRStreetscapeGeometry` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRStreetscapeGeometry; }
 // Forward declaration of `XRTrackingStateReason` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRTrackingStateReason; }
 // Forward declaration of `XRTrackingState` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRTrackingState; }
 // Forward declaration of `XRVector3` to properly resolve imports.
 namespace margelo::nitro::munimxr { struct XRVector3; }
+// Forward declaration of `XRVideoRecording` to properly resolve imports.
+namespace margelo::nitro::munimxr { struct XRVideoRecording; }
 // Forward declaration of `XRWorldMappingStatus` to properly resolve imports.
 namespace margelo::nitro::munimxr { enum class XRWorldMappingStatus; }
 
@@ -92,6 +136,7 @@ namespace NitroMunimXr { class HybridXRViewSpec_cxx; }
 // Include C++ defined types
 #include "HybridMunimXrSpec.hpp"
 #include "HybridXRViewSpec.hpp"
+#include "XRAltitudeMode.hpp"
 #include "XRAnchor.hpp"
 #include "XRAvailability.hpp"
 #include "XRBlendShape.hpp"
@@ -100,31 +145,52 @@ namespace NitroMunimXr { class HybridXRViewSpec_cxx; }
 #include "XRCamera.hpp"
 #include "XRCameraImage.hpp"
 #include "XRCameraIntrinsics.hpp"
+#include "XRCapturedFrame.hpp"
+#include "XRCloudAnchorQuality.hpp"
+#include "XRCoachingGoal.hpp"
 #include "XRContinuousHitTest.hpp"
 #include "XRDepthFormat.hpp"
 #include "XRDepthFrame.hpp"
 #include "XRDetectionImage.hpp"
+#include "XRDetectionObject.hpp"
 #include "XREnvironmentTexturing.hpp"
 #include "XRFace.hpp"
 #include "XRFrame.hpp"
+#include "XRGeospatialAccuracy.hpp"
+#include "XRGeospatialAvailability.hpp"
+#include "XRGeospatialPose.hpp"
+#include "XRGeospatialReason.hpp"
+#include "XRGeospatialState.hpp"
+#include "XRGeospatialStatus.hpp"
 #include "XRHitResult.hpp"
 #include "XRHitType.hpp"
 #include "XRImageAnchor.hpp"
+#include "XRImageTrackingMethod.hpp"
 #include "XRLightEstimate.hpp"
 #include "XRLightEstimationMode.hpp"
 #include "XRMeshAnchor.hpp"
 #include "XRMeshClassification.hpp"
 #include "XRMeshClassificationCount.hpp"
+#include "XRMeshGeometry.hpp"
+#include "XRObjectAnchor.hpp"
 #include "XRPlane.hpp"
 #include "XRPlaneAlignment.hpp"
 #include "XRPlaneClassification.hpp"
+#include "XRPointCloud.hpp"
 #include "XRPose.hpp"
 #include "XRQuaternion.hpp"
 #include "XRSceneReconstruction.hpp"
+#include "XRSemanticFraction.hpp"
+#include "XRSemanticImage.hpp"
+#include "XRSemanticLabel.hpp"
 #include "XRSessionMode.hpp"
+#include "XRStreetscapeGeometry.hpp"
+#include "XRStreetscapeGeometryQuality.hpp"
+#include "XRStreetscapeGeometryType.hpp"
 #include "XRTrackingState.hpp"
 #include "XRTrackingStateReason.hpp"
 #include "XRVector3.hpp"
+#include "XRVideoRecording.hpp"
 #include "XRWorldMappingStatus.hpp"
 #include <NitroModules/ArrayBuffer.hpp>
 #include <NitroModules/ArrayBufferHolder.hpp>
@@ -234,6 +300,40 @@ namespace margelo::nitro::munimxr::bridge::swift {
     return Func_void_bool_Wrapper(std::move(value));
   }
   
+  // pragma MARK: std::shared_ptr<Promise<XRGeospatialAvailability>>
+  /**
+   * Specialized version of `std::shared_ptr<Promise<XRGeospatialAvailability>>`.
+   */
+  using std__shared_ptr_Promise_XRGeospatialAvailability__ = std::shared_ptr<Promise<XRGeospatialAvailability>>;
+  inline std::shared_ptr<Promise<XRGeospatialAvailability>> create_std__shared_ptr_Promise_XRGeospatialAvailability__() noexcept {
+    return Promise<XRGeospatialAvailability>::create();
+  }
+  inline PromiseHolder<XRGeospatialAvailability> wrap_std__shared_ptr_Promise_XRGeospatialAvailability__(std::shared_ptr<Promise<XRGeospatialAvailability>> promise) noexcept {
+    return PromiseHolder<XRGeospatialAvailability>(std::move(promise));
+  }
+  
+  // pragma MARK: std::function<void(XRGeospatialAvailability /* result */)>
+  /**
+   * Specialized version of `std::function<void(XRGeospatialAvailability)>`.
+   */
+  using Func_void_XRGeospatialAvailability = std::function<void(XRGeospatialAvailability /* result */)>;
+  /**
+   * Wrapper class for a `std::function<void(XRGeospatialAvailability / * result * /)>`, this can be used from Swift.
+   */
+  class Func_void_XRGeospatialAvailability_Wrapper final {
+  public:
+    explicit Func_void_XRGeospatialAvailability_Wrapper(std::function<void(XRGeospatialAvailability /* result */)>&& func): _function(std::make_unique<std::function<void(XRGeospatialAvailability /* result */)>>(std::move(func))) {}
+    inline void call(int result) const noexcept {
+      _function->operator()(static_cast<XRGeospatialAvailability>(result));
+    }
+  private:
+    std::unique_ptr<std::function<void(XRGeospatialAvailability /* result */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_XRGeospatialAvailability create_Func_void_XRGeospatialAvailability(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_XRGeospatialAvailability_Wrapper wrap_Func_void_XRGeospatialAvailability(Func_void_XRGeospatialAvailability value) noexcept {
+    return Func_void_XRGeospatialAvailability_Wrapper(std::move(value));
+  }
+  
   // pragma MARK: std::shared_ptr<HybridMunimXrSpec>
   /**
    * Specialized version of `std::shared_ptr<HybridMunimXrSpec>`.
@@ -271,6 +371,15 @@ namespace margelo::nitro::munimxr::bridge::swift {
   }
   inline Result_std__shared_ptr_Promise_bool___ create_Result_std__shared_ptr_Promise_bool___(const std::exception_ptr& error) noexcept {
     return Result<std::shared_ptr<Promise<bool>>>::withError(error);
+  }
+  
+  // pragma MARK: Result<std::shared_ptr<Promise<XRGeospatialAvailability>>>
+  using Result_std__shared_ptr_Promise_XRGeospatialAvailability___ = Result<std::shared_ptr<Promise<XRGeospatialAvailability>>>;
+  inline Result_std__shared_ptr_Promise_XRGeospatialAvailability___ create_Result_std__shared_ptr_Promise_XRGeospatialAvailability___(const std::shared_ptr<Promise<XRGeospatialAvailability>>& value) noexcept {
+    return Result<std::shared_ptr<Promise<XRGeospatialAvailability>>>::withValue(value);
+  }
+  inline Result_std__shared_ptr_Promise_XRGeospatialAvailability___ create_Result_std__shared_ptr_Promise_XRGeospatialAvailability___(const std::exception_ptr& error) noexcept {
+    return Result<std::shared_ptr<Promise<XRGeospatialAvailability>>>::withError(error);
   }
   
   // pragma MARK: std::optional<XRSessionMode>
@@ -401,6 +510,47 @@ namespace margelo::nitro::munimxr::bridge::swift {
     return optional.has_value();
   }
   inline XRContinuousHitTest get_std__optional_XRContinuousHitTest_(const std::optional<XRContinuousHitTest>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::vector<XRDetectionObject>
+  /**
+   * Specialized version of `std::vector<XRDetectionObject>`.
+   */
+  using std__vector_XRDetectionObject_ = std::vector<XRDetectionObject>;
+  inline std::vector<XRDetectionObject> create_std__vector_XRDetectionObject_(size_t size) noexcept {
+    std::vector<XRDetectionObject> vector;
+    vector.reserve(size);
+    return vector;
+  }
+  
+  // pragma MARK: std::optional<std::vector<XRDetectionObject>>
+  /**
+   * Specialized version of `std::optional<std::vector<XRDetectionObject>>`.
+   */
+  using std__optional_std__vector_XRDetectionObject__ = std::optional<std::vector<XRDetectionObject>>;
+  inline std::optional<std::vector<XRDetectionObject>> create_std__optional_std__vector_XRDetectionObject__(const std::vector<XRDetectionObject>& value) noexcept {
+    return std::optional<std::vector<XRDetectionObject>>(value);
+  }
+  inline bool has_value_std__optional_std__vector_XRDetectionObject__(const std::optional<std::vector<XRDetectionObject>>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline std::vector<XRDetectionObject> get_std__optional_std__vector_XRDetectionObject__(const std::optional<std::vector<XRDetectionObject>>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::optional<XRCoachingGoal>
+  /**
+   * Specialized version of `std::optional<XRCoachingGoal>`.
+   */
+  using std__optional_XRCoachingGoal_ = std::optional<XRCoachingGoal>;
+  inline std::optional<XRCoachingGoal> create_std__optional_XRCoachingGoal_(const XRCoachingGoal& value) noexcept {
+    return std::optional<XRCoachingGoal>(value);
+  }
+  inline bool has_value_std__optional_XRCoachingGoal_(const std::optional<XRCoachingGoal>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline XRCoachingGoal get_std__optional_XRCoachingGoal_(const std::optional<XRCoachingGoal>& optional) noexcept {
     return optional.value();
   }
   
@@ -756,6 +906,21 @@ namespace margelo::nitro::munimxr::bridge::swift {
     return vector;
   }
   
+  // pragma MARK: std::optional<XRPose>
+  /**
+   * Specialized version of `std::optional<XRPose>`.
+   */
+  using std__optional_XRPose_ = std::optional<XRPose>;
+  inline std::optional<XRPose> create_std__optional_XRPose_(const XRPose& value) noexcept {
+    return std::optional<XRPose>(value);
+  }
+  inline bool has_value_std__optional_XRPose_(const std::optional<XRPose>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline XRPose get_std__optional_XRPose_(const std::optional<XRPose>& optional) noexcept {
+    return optional.value();
+  }
+  
   // pragma MARK: std::function<void(const XRFace& /* face */)>
   /**
    * Specialized version of `std::function<void(const XRFace&)>`.
@@ -934,6 +1099,303 @@ namespace margelo::nitro::munimxr::bridge::swift {
     return optional.value();
   }
   
+  // pragma MARK: std::function<void(const XRObjectAnchor& /* anchor */)>
+  /**
+   * Specialized version of `std::function<void(const XRObjectAnchor&)>`.
+   */
+  using Func_void_XRObjectAnchor = std::function<void(const XRObjectAnchor& /* anchor */)>;
+  /**
+   * Wrapper class for a `std::function<void(const XRObjectAnchor& / * anchor * /)>`, this can be used from Swift.
+   */
+  class Func_void_XRObjectAnchor_Wrapper final {
+  public:
+    explicit Func_void_XRObjectAnchor_Wrapper(std::function<void(const XRObjectAnchor& /* anchor */)>&& func): _function(std::make_unique<std::function<void(const XRObjectAnchor& /* anchor */)>>(std::move(func))) {}
+    inline void call(XRObjectAnchor anchor) const noexcept {
+      _function->operator()(anchor);
+    }
+  private:
+    std::unique_ptr<std::function<void(const XRObjectAnchor& /* anchor */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_XRObjectAnchor create_Func_void_XRObjectAnchor(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_XRObjectAnchor_Wrapper wrap_Func_void_XRObjectAnchor(Func_void_XRObjectAnchor value) noexcept {
+    return Func_void_XRObjectAnchor_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>>
+  /**
+   * Specialized version of `std::optional<std::function<void(const XRObjectAnchor& / * anchor * /)>>`.
+   */
+  using std__optional_std__function_void_const_XRObjectAnchor_____anchor______ = std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>>;
+  inline std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>> create_std__optional_std__function_void_const_XRObjectAnchor_____anchor______(const std::function<void(const XRObjectAnchor& /* anchor */)>& value) noexcept {
+    return std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>>(value);
+  }
+  inline bool has_value_std__optional_std__function_void_const_XRObjectAnchor_____anchor______(const std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline std::function<void(const XRObjectAnchor& /* anchor */)> get_std__optional_std__function_void_const_XRObjectAnchor_____anchor______(const std::optional<std::function<void(const XRObjectAnchor& /* anchor */)>>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::optional<std::function<void(const std::string& /* anchorId */)>>
+  /**
+   * Specialized version of `std::optional<std::function<void(const std::string& / * anchorId * /)>>`.
+   */
+  using std__optional_std__function_void_const_std__string_____anchorId______ = std::optional<std::function<void(const std::string& /* anchorId */)>>;
+  inline std::optional<std::function<void(const std::string& /* anchorId */)>> create_std__optional_std__function_void_const_std__string_____anchorId______(const std::function<void(const std::string& /* anchorId */)>& value) noexcept {
+    return std::optional<std::function<void(const std::string& /* anchorId */)>>(value);
+  }
+  inline bool has_value_std__optional_std__function_void_const_std__string_____anchorId______(const std::optional<std::function<void(const std::string& /* anchorId */)>>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline std::function<void(const std::string& /* anchorId */)> get_std__optional_std__function_void_const_std__string_____anchorId______(const std::optional<std::function<void(const std::string& /* anchorId */)>>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::optional<std::function<void(bool /* active */)>>
+  /**
+   * Specialized version of `std::optional<std::function<void(bool / * active * /)>>`.
+   */
+  using std__optional_std__function_void_bool____active______ = std::optional<std::function<void(bool /* active */)>>;
+  inline std::optional<std::function<void(bool /* active */)>> create_std__optional_std__function_void_bool____active______(const std::function<void(bool /* active */)>& value) noexcept {
+    return std::optional<std::function<void(bool /* active */)>>(value);
+  }
+  inline bool has_value_std__optional_std__function_void_bool____active______(const std::optional<std::function<void(bool /* active */)>>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline std::function<void(bool /* active */)> get_std__optional_std__function_void_bool____active______(const std::optional<std::function<void(bool /* active */)>>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>
+  /**
+   * Specialized version of `std::function<void(const std::string&, const std::vector<XRHitResult>&)>`.
+   */
+  using Func_void_std__string_std__vector_XRHitResult_ = std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>;
+  /**
+   * Wrapper class for a `std::function<void(const std::string& / * raycastId * /, const std::vector<XRHitResult>& / * hits * /)>`, this can be used from Swift.
+   */
+  class Func_void_std__string_std__vector_XRHitResult__Wrapper final {
+  public:
+    explicit Func_void_std__string_std__vector_XRHitResult__Wrapper(std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>&& func): _function(std::make_unique<std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>>(std::move(func))) {}
+    inline void call(std::string raycastId, std::vector<XRHitResult> hits) const noexcept {
+      _function->operator()(raycastId, hits);
+    }
+  private:
+    std::unique_ptr<std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_std__string_std__vector_XRHitResult_ create_Func_void_std__string_std__vector_XRHitResult_(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_std__string_std__vector_XRHitResult__Wrapper wrap_Func_void_std__string_std__vector_XRHitResult_(Func_void_std__string_std__vector_XRHitResult_ value) noexcept {
+    return Func_void_std__string_std__vector_XRHitResult__Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::optional<std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>>
+  /**
+   * Specialized version of `std::optional<std::function<void(const std::string& / * raycastId * /, const std::vector<XRHitResult>& / * hits * /)>>`.
+   */
+  using std__optional_std__function_void_const_std__string_____raycastId_____const_std__vector_XRHitResult______hits______ = std::optional<std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>>;
+  inline std::optional<std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>> create_std__optional_std__function_void_const_std__string_____raycastId_____const_std__vector_XRHitResult______hits______(const std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>& value) noexcept {
+    return std::optional<std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>>(value);
+  }
+  inline bool has_value_std__optional_std__function_void_const_std__string_____raycastId_____const_std__vector_XRHitResult______hits______(const std::optional<std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)> get_std__optional_std__function_void_const_std__string_____raycastId_____const_std__vector_XRHitResult______hits______(const std::optional<std::function<void(const std::string& /* raycastId */, const std::vector<XRHitResult>& /* hits */)>>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::function<void(const XRGeospatialStatus& /* status */)>
+  /**
+   * Specialized version of `std::function<void(const XRGeospatialStatus&)>`.
+   */
+  using Func_void_XRGeospatialStatus = std::function<void(const XRGeospatialStatus& /* status */)>;
+  /**
+   * Wrapper class for a `std::function<void(const XRGeospatialStatus& / * status * /)>`, this can be used from Swift.
+   */
+  class Func_void_XRGeospatialStatus_Wrapper final {
+  public:
+    explicit Func_void_XRGeospatialStatus_Wrapper(std::function<void(const XRGeospatialStatus& /* status */)>&& func): _function(std::make_unique<std::function<void(const XRGeospatialStatus& /* status */)>>(std::move(func))) {}
+    inline void call(XRGeospatialStatus status) const noexcept {
+      _function->operator()(status);
+    }
+  private:
+    std::unique_ptr<std::function<void(const XRGeospatialStatus& /* status */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_XRGeospatialStatus create_Func_void_XRGeospatialStatus(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_XRGeospatialStatus_Wrapper wrap_Func_void_XRGeospatialStatus(Func_void_XRGeospatialStatus value) noexcept {
+    return Func_void_XRGeospatialStatus_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::optional<std::function<void(const XRGeospatialStatus& /* status */)>>
+  /**
+   * Specialized version of `std::optional<std::function<void(const XRGeospatialStatus& / * status * /)>>`.
+   */
+  using std__optional_std__function_void_const_XRGeospatialStatus_____status______ = std::optional<std::function<void(const XRGeospatialStatus& /* status */)>>;
+  inline std::optional<std::function<void(const XRGeospatialStatus& /* status */)>> create_std__optional_std__function_void_const_XRGeospatialStatus_____status______(const std::function<void(const XRGeospatialStatus& /* status */)>& value) noexcept {
+    return std::optional<std::function<void(const XRGeospatialStatus& /* status */)>>(value);
+  }
+  inline bool has_value_std__optional_std__function_void_const_XRGeospatialStatus_____status______(const std::optional<std::function<void(const XRGeospatialStatus& /* status */)>>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline std::function<void(const XRGeospatialStatus& /* status */)> get_std__optional_std__function_void_const_XRGeospatialStatus_____status______(const std::optional<std::function<void(const XRGeospatialStatus& /* status */)>>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::function<void(const XRStreetscapeGeometry& /* geometry */)>
+  /**
+   * Specialized version of `std::function<void(const XRStreetscapeGeometry&)>`.
+   */
+  using Func_void_XRStreetscapeGeometry = std::function<void(const XRStreetscapeGeometry& /* geometry */)>;
+  /**
+   * Wrapper class for a `std::function<void(const XRStreetscapeGeometry& / * geometry * /)>`, this can be used from Swift.
+   */
+  class Func_void_XRStreetscapeGeometry_Wrapper final {
+  public:
+    explicit Func_void_XRStreetscapeGeometry_Wrapper(std::function<void(const XRStreetscapeGeometry& /* geometry */)>&& func): _function(std::make_unique<std::function<void(const XRStreetscapeGeometry& /* geometry */)>>(std::move(func))) {}
+    inline void call(XRStreetscapeGeometry geometry) const noexcept {
+      _function->operator()(geometry);
+    }
+  private:
+    std::unique_ptr<std::function<void(const XRStreetscapeGeometry& /* geometry */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_XRStreetscapeGeometry create_Func_void_XRStreetscapeGeometry(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_XRStreetscapeGeometry_Wrapper wrap_Func_void_XRStreetscapeGeometry(Func_void_XRStreetscapeGeometry value) noexcept {
+    return Func_void_XRStreetscapeGeometry_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>>
+  /**
+   * Specialized version of `std::optional<std::function<void(const XRStreetscapeGeometry& / * geometry * /)>>`.
+   */
+  using std__optional_std__function_void_const_XRStreetscapeGeometry_____geometry______ = std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>>;
+  inline std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>> create_std__optional_std__function_void_const_XRStreetscapeGeometry_____geometry______(const std::function<void(const XRStreetscapeGeometry& /* geometry */)>& value) noexcept {
+    return std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>>(value);
+  }
+  inline bool has_value_std__optional_std__function_void_const_XRStreetscapeGeometry_____geometry______(const std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline std::function<void(const XRStreetscapeGeometry& /* geometry */)> get_std__optional_std__function_void_const_XRStreetscapeGeometry_____geometry______(const std::optional<std::function<void(const XRStreetscapeGeometry& /* geometry */)>>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::optional<std::function<void(const std::string& /* geometryId */)>>
+  /**
+   * Specialized version of `std::optional<std::function<void(const std::string& / * geometryId * /)>>`.
+   */
+  using std__optional_std__function_void_const_std__string_____geometryId______ = std::optional<std::function<void(const std::string& /* geometryId */)>>;
+  inline std::optional<std::function<void(const std::string& /* geometryId */)>> create_std__optional_std__function_void_const_std__string_____geometryId______(const std::function<void(const std::string& /* geometryId */)>& value) noexcept {
+    return std::optional<std::function<void(const std::string& /* geometryId */)>>(value);
+  }
+  inline bool has_value_std__optional_std__function_void_const_std__string_____geometryId______(const std::optional<std::function<void(const std::string& /* geometryId */)>>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline std::function<void(const std::string& /* geometryId */)> get_std__optional_std__function_void_const_std__string_____geometryId______(const std::optional<std::function<void(const std::string& /* geometryId */)>>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>
+  /**
+   * Specialized version of `std::function<void(const std::shared_ptr<ArrayBuffer>&, bool)>`.
+   */
+  using Func_void_std__shared_ptr_ArrayBuffer__bool = std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>;
+  /**
+   * Wrapper class for a `std::function<void(const std::shared_ptr<ArrayBuffer>& / * data * /, bool / * critical * /)>`, this can be used from Swift.
+   */
+  class Func_void_std__shared_ptr_ArrayBuffer__bool_Wrapper final {
+  public:
+    explicit Func_void_std__shared_ptr_ArrayBuffer__bool_Wrapper(std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>&& func): _function(std::make_unique<std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>>(std::move(func))) {}
+    inline void call(ArrayBufferHolder data, bool critical) const noexcept {
+      _function->operator()(data.getArrayBuffer(), critical);
+    }
+  private:
+    std::unique_ptr<std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_std__shared_ptr_ArrayBuffer__bool create_Func_void_std__shared_ptr_ArrayBuffer__bool(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_std__shared_ptr_ArrayBuffer__bool_Wrapper wrap_Func_void_std__shared_ptr_ArrayBuffer__bool(Func_void_std__shared_ptr_ArrayBuffer__bool value) noexcept {
+    return Func_void_std__shared_ptr_ArrayBuffer__bool_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::optional<std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>>
+  /**
+   * Specialized version of `std::optional<std::function<void(const std::shared_ptr<ArrayBuffer>& / * data * /, bool / * critical * /)>>`.
+   */
+  using std__optional_std__function_void_const_std__shared_ptr_ArrayBuffer______data_____bool____critical______ = std::optional<std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>>;
+  inline std::optional<std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>> create_std__optional_std__function_void_const_std__shared_ptr_ArrayBuffer______data_____bool____critical______(const std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>& value) noexcept {
+    return std::optional<std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>>(value);
+  }
+  inline bool has_value_std__optional_std__function_void_const_std__shared_ptr_ArrayBuffer______data_____bool____critical______(const std::optional<std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)> get_std__optional_std__function_void_const_std__shared_ptr_ArrayBuffer______data_____bool____critical______(const std::optional<std::function<void(const std::shared_ptr<ArrayBuffer>& /* data */, bool /* critical */)>>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::function<void(const XRAnchor& /* participant */)>
+  /**
+   * Specialized version of `std::function<void(const XRAnchor&)>`.
+   */
+  using Func_void_XRAnchor = std::function<void(const XRAnchor& /* participant */)>;
+  /**
+   * Wrapper class for a `std::function<void(const XRAnchor& / * participant * /)>`, this can be used from Swift.
+   */
+  class Func_void_XRAnchor_Wrapper final {
+  public:
+    explicit Func_void_XRAnchor_Wrapper(std::function<void(const XRAnchor& /* participant */)>&& func): _function(std::make_unique<std::function<void(const XRAnchor& /* participant */)>>(std::move(func))) {}
+    inline void call(XRAnchor participant) const noexcept {
+      _function->operator()(participant);
+    }
+  private:
+    std::unique_ptr<std::function<void(const XRAnchor& /* participant */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_XRAnchor create_Func_void_XRAnchor(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_XRAnchor_Wrapper wrap_Func_void_XRAnchor(Func_void_XRAnchor value) noexcept {
+    return Func_void_XRAnchor_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::optional<std::function<void(const XRAnchor& /* participant */)>>
+  /**
+   * Specialized version of `std::optional<std::function<void(const XRAnchor& / * participant * /)>>`.
+   */
+  using std__optional_std__function_void_const_XRAnchor_____participant______ = std::optional<std::function<void(const XRAnchor& /* participant */)>>;
+  inline std::optional<std::function<void(const XRAnchor& /* participant */)>> create_std__optional_std__function_void_const_XRAnchor_____participant______(const std::function<void(const XRAnchor& /* participant */)>& value) noexcept {
+    return std::optional<std::function<void(const XRAnchor& /* participant */)>>(value);
+  }
+  inline bool has_value_std__optional_std__function_void_const_XRAnchor_____participant______(const std::optional<std::function<void(const XRAnchor& /* participant */)>>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline std::function<void(const XRAnchor& /* participant */)> get_std__optional_std__function_void_const_XRAnchor_____participant______(const std::optional<std::function<void(const XRAnchor& /* participant */)>>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::optional<std::function<void(const std::string& /* participantId */)>>
+  /**
+   * Specialized version of `std::optional<std::function<void(const std::string& / * participantId * /)>>`.
+   */
+  using std__optional_std__function_void_const_std__string_____participantId______ = std::optional<std::function<void(const std::string& /* participantId */)>>;
+  inline std::optional<std::function<void(const std::string& /* participantId */)>> create_std__optional_std__function_void_const_std__string_____participantId______(const std::function<void(const std::string& /* participantId */)>& value) noexcept {
+    return std::optional<std::function<void(const std::string& /* participantId */)>>(value);
+  }
+  inline bool has_value_std__optional_std__function_void_const_std__string_____participantId______(const std::optional<std::function<void(const std::string& /* participantId */)>>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline std::function<void(const std::string& /* participantId */)> get_std__optional_std__function_void_const_std__string_____participantId______(const std::optional<std::function<void(const std::string& /* participantId */)>>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::optional<std::function<void(const XRAnchor& /* anchor */)>>
+  /**
+   * Specialized version of `std::optional<std::function<void(const XRAnchor& / * anchor * /)>>`.
+   */
+  using std__optional_std__function_void_const_XRAnchor_____anchor______ = std::optional<std::function<void(const XRAnchor& /* anchor */)>>;
+  inline std::optional<std::function<void(const XRAnchor& /* anchor */)>> create_std__optional_std__function_void_const_XRAnchor_____anchor______(const std::function<void(const XRAnchor& /* anchor */)>& value) noexcept {
+    return std::optional<std::function<void(const XRAnchor& /* anchor */)>>(value);
+  }
+  inline bool has_value_std__optional_std__function_void_const_XRAnchor_____anchor______(const std::optional<std::function<void(const XRAnchor& /* anchor */)>>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline std::function<void(const XRAnchor& /* anchor */)> get_std__optional_std__function_void_const_XRAnchor_____anchor______(const std::optional<std::function<void(const XRAnchor& /* anchor */)>>& optional) noexcept {
+    return optional.value();
+  }
+  
   // pragma MARK: std::optional<std::function<void(const std::string& /* message */)>>
   /**
    * Specialized version of `std::optional<std::function<void(const std::string& / * message * /)>>`.
@@ -985,28 +1447,6 @@ namespace margelo::nitro::munimxr::bridge::swift {
     return PromiseHolder<XRAnchor>(std::move(promise));
   }
   
-  // pragma MARK: std::function<void(const XRAnchor& /* result */)>
-  /**
-   * Specialized version of `std::function<void(const XRAnchor&)>`.
-   */
-  using Func_void_XRAnchor = std::function<void(const XRAnchor& /* result */)>;
-  /**
-   * Wrapper class for a `std::function<void(const XRAnchor& / * result * /)>`, this can be used from Swift.
-   */
-  class Func_void_XRAnchor_Wrapper final {
-  public:
-    explicit Func_void_XRAnchor_Wrapper(std::function<void(const XRAnchor& /* result */)>&& func): _function(std::make_unique<std::function<void(const XRAnchor& /* result */)>>(std::move(func))) {}
-    inline void call(XRAnchor result) const noexcept {
-      _function->operator()(result);
-    }
-  private:
-    std::unique_ptr<std::function<void(const XRAnchor& /* result */)>> _function;
-  } SWIFT_NONCOPYABLE;
-  Func_void_XRAnchor create_Func_void_XRAnchor(void* NON_NULL swiftClosureWrapper) noexcept;
-  inline Func_void_XRAnchor_Wrapper wrap_Func_void_XRAnchor(Func_void_XRAnchor value) noexcept {
-    return Func_void_XRAnchor_Wrapper(std::move(value));
-  }
-  
   // pragma MARK: std::vector<XRAnchor>
   /**
    * Specialized version of `std::vector<XRAnchor>`.
@@ -1016,21 +1456,6 @@ namespace margelo::nitro::munimxr::bridge::swift {
     std::vector<XRAnchor> vector;
     vector.reserve(size);
     return vector;
-  }
-  
-  // pragma MARK: std::optional<XRPose>
-  /**
-   * Specialized version of `std::optional<XRPose>`.
-   */
-  using std__optional_XRPose_ = std::optional<XRPose>;
-  inline std::optional<XRPose> create_std__optional_XRPose_(const XRPose& value) noexcept {
-    return std::optional<XRPose>(value);
-  }
-  inline bool has_value_std__optional_XRPose_(const std::optional<XRPose>& optional) noexcept {
-    return optional.has_value();
-  }
-  inline XRPose get_std__optional_XRPose_(const std::optional<XRPose>& optional) noexcept {
-    return optional.value();
   }
   
   // pragma MARK: std::shared_ptr<Promise<XRCamera>>
@@ -1162,6 +1587,285 @@ namespace margelo::nitro::munimxr::bridge::swift {
     return Func_void_XRDepthFrame_Wrapper(std::move(value));
   }
   
+  // pragma MARK: std::shared_ptr<Promise<XRCapturedFrame>>
+  /**
+   * Specialized version of `std::shared_ptr<Promise<XRCapturedFrame>>`.
+   */
+  using std__shared_ptr_Promise_XRCapturedFrame__ = std::shared_ptr<Promise<XRCapturedFrame>>;
+  inline std::shared_ptr<Promise<XRCapturedFrame>> create_std__shared_ptr_Promise_XRCapturedFrame__() noexcept {
+    return Promise<XRCapturedFrame>::create();
+  }
+  inline PromiseHolder<XRCapturedFrame> wrap_std__shared_ptr_Promise_XRCapturedFrame__(std::shared_ptr<Promise<XRCapturedFrame>> promise) noexcept {
+    return PromiseHolder<XRCapturedFrame>(std::move(promise));
+  }
+  
+  // pragma MARK: std::function<void(const XRCapturedFrame& /* result */)>
+  /**
+   * Specialized version of `std::function<void(const XRCapturedFrame&)>`.
+   */
+  using Func_void_XRCapturedFrame = std::function<void(const XRCapturedFrame& /* result */)>;
+  /**
+   * Wrapper class for a `std::function<void(const XRCapturedFrame& / * result * /)>`, this can be used from Swift.
+   */
+  class Func_void_XRCapturedFrame_Wrapper final {
+  public:
+    explicit Func_void_XRCapturedFrame_Wrapper(std::function<void(const XRCapturedFrame& /* result */)>&& func): _function(std::make_unique<std::function<void(const XRCapturedFrame& /* result */)>>(std::move(func))) {}
+    inline void call(XRCapturedFrame result) const noexcept {
+      _function->operator()(result);
+    }
+  private:
+    std::unique_ptr<std::function<void(const XRCapturedFrame& /* result */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_XRCapturedFrame create_Func_void_XRCapturedFrame(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_XRCapturedFrame_Wrapper wrap_Func_void_XRCapturedFrame(Func_void_XRCapturedFrame value) noexcept {
+    return Func_void_XRCapturedFrame_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::shared_ptr<Promise<XRMeshGeometry>>
+  /**
+   * Specialized version of `std::shared_ptr<Promise<XRMeshGeometry>>`.
+   */
+  using std__shared_ptr_Promise_XRMeshGeometry__ = std::shared_ptr<Promise<XRMeshGeometry>>;
+  inline std::shared_ptr<Promise<XRMeshGeometry>> create_std__shared_ptr_Promise_XRMeshGeometry__() noexcept {
+    return Promise<XRMeshGeometry>::create();
+  }
+  inline PromiseHolder<XRMeshGeometry> wrap_std__shared_ptr_Promise_XRMeshGeometry__(std::shared_ptr<Promise<XRMeshGeometry>> promise) noexcept {
+    return PromiseHolder<XRMeshGeometry>(std::move(promise));
+  }
+  
+  // pragma MARK: std::function<void(const XRMeshGeometry& /* result */)>
+  /**
+   * Specialized version of `std::function<void(const XRMeshGeometry&)>`.
+   */
+  using Func_void_XRMeshGeometry = std::function<void(const XRMeshGeometry& /* result */)>;
+  /**
+   * Wrapper class for a `std::function<void(const XRMeshGeometry& / * result * /)>`, this can be used from Swift.
+   */
+  class Func_void_XRMeshGeometry_Wrapper final {
+  public:
+    explicit Func_void_XRMeshGeometry_Wrapper(std::function<void(const XRMeshGeometry& /* result */)>&& func): _function(std::make_unique<std::function<void(const XRMeshGeometry& /* result */)>>(std::move(func))) {}
+    inline void call(XRMeshGeometry result) const noexcept {
+      _function->operator()(result);
+    }
+  private:
+    std::unique_ptr<std::function<void(const XRMeshGeometry& /* result */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_XRMeshGeometry create_Func_void_XRMeshGeometry(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_XRMeshGeometry_Wrapper wrap_Func_void_XRMeshGeometry(Func_void_XRMeshGeometry value) noexcept {
+    return Func_void_XRMeshGeometry_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::shared_ptr<Promise<XRPointCloud>>
+  /**
+   * Specialized version of `std::shared_ptr<Promise<XRPointCloud>>`.
+   */
+  using std__shared_ptr_Promise_XRPointCloud__ = std::shared_ptr<Promise<XRPointCloud>>;
+  inline std::shared_ptr<Promise<XRPointCloud>> create_std__shared_ptr_Promise_XRPointCloud__() noexcept {
+    return Promise<XRPointCloud>::create();
+  }
+  inline PromiseHolder<XRPointCloud> wrap_std__shared_ptr_Promise_XRPointCloud__(std::shared_ptr<Promise<XRPointCloud>> promise) noexcept {
+    return PromiseHolder<XRPointCloud>(std::move(promise));
+  }
+  
+  // pragma MARK: std::function<void(const XRPointCloud& /* result */)>
+  /**
+   * Specialized version of `std::function<void(const XRPointCloud&)>`.
+   */
+  using Func_void_XRPointCloud = std::function<void(const XRPointCloud& /* result */)>;
+  /**
+   * Wrapper class for a `std::function<void(const XRPointCloud& / * result * /)>`, this can be used from Swift.
+   */
+  class Func_void_XRPointCloud_Wrapper final {
+  public:
+    explicit Func_void_XRPointCloud_Wrapper(std::function<void(const XRPointCloud& /* result */)>&& func): _function(std::make_unique<std::function<void(const XRPointCloud& /* result */)>>(std::move(func))) {}
+    inline void call(XRPointCloud result) const noexcept {
+      _function->operator()(result);
+    }
+  private:
+    std::unique_ptr<std::function<void(const XRPointCloud& /* result */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_XRPointCloud create_Func_void_XRPointCloud(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_XRPointCloud_Wrapper wrap_Func_void_XRPointCloud(Func_void_XRPointCloud value) noexcept {
+    return Func_void_XRPointCloud_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::shared_ptr<Promise<XRGeospatialPose>>
+  /**
+   * Specialized version of `std::shared_ptr<Promise<XRGeospatialPose>>`.
+   */
+  using std__shared_ptr_Promise_XRGeospatialPose__ = std::shared_ptr<Promise<XRGeospatialPose>>;
+  inline std::shared_ptr<Promise<XRGeospatialPose>> create_std__shared_ptr_Promise_XRGeospatialPose__() noexcept {
+    return Promise<XRGeospatialPose>::create();
+  }
+  inline PromiseHolder<XRGeospatialPose> wrap_std__shared_ptr_Promise_XRGeospatialPose__(std::shared_ptr<Promise<XRGeospatialPose>> promise) noexcept {
+    return PromiseHolder<XRGeospatialPose>(std::move(promise));
+  }
+  
+  // pragma MARK: std::function<void(const XRGeospatialPose& /* result */)>
+  /**
+   * Specialized version of `std::function<void(const XRGeospatialPose&)>`.
+   */
+  using Func_void_XRGeospatialPose = std::function<void(const XRGeospatialPose& /* result */)>;
+  /**
+   * Wrapper class for a `std::function<void(const XRGeospatialPose& / * result * /)>`, this can be used from Swift.
+   */
+  class Func_void_XRGeospatialPose_Wrapper final {
+  public:
+    explicit Func_void_XRGeospatialPose_Wrapper(std::function<void(const XRGeospatialPose& /* result */)>&& func): _function(std::make_unique<std::function<void(const XRGeospatialPose& /* result */)>>(std::move(func))) {}
+    inline void call(XRGeospatialPose result) const noexcept {
+      _function->operator()(result);
+    }
+  private:
+    std::unique_ptr<std::function<void(const XRGeospatialPose& /* result */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_XRGeospatialPose create_Func_void_XRGeospatialPose(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_XRGeospatialPose_Wrapper wrap_Func_void_XRGeospatialPose(Func_void_XRGeospatialPose value) noexcept {
+    return Func_void_XRGeospatialPose_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::optional<XRAltitudeMode>
+  /**
+   * Specialized version of `std::optional<XRAltitudeMode>`.
+   */
+  using std__optional_XRAltitudeMode_ = std::optional<XRAltitudeMode>;
+  inline std::optional<XRAltitudeMode> create_std__optional_XRAltitudeMode_(const XRAltitudeMode& value) noexcept {
+    return std::optional<XRAltitudeMode>(value);
+  }
+  inline bool has_value_std__optional_XRAltitudeMode_(const std::optional<XRAltitudeMode>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline XRAltitudeMode get_std__optional_XRAltitudeMode_(const std::optional<XRAltitudeMode>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::optional<XRQuaternion>
+  /**
+   * Specialized version of `std::optional<XRQuaternion>`.
+   */
+  using std__optional_XRQuaternion_ = std::optional<XRQuaternion>;
+  inline std::optional<XRQuaternion> create_std__optional_XRQuaternion_(const XRQuaternion& value) noexcept {
+    return std::optional<XRQuaternion>(value);
+  }
+  inline bool has_value_std__optional_XRQuaternion_(const std::optional<XRQuaternion>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline XRQuaternion get_std__optional_XRQuaternion_(const std::optional<XRQuaternion>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::vector<XRSemanticFraction>
+  /**
+   * Specialized version of `std::vector<XRSemanticFraction>`.
+   */
+  using std__vector_XRSemanticFraction_ = std::vector<XRSemanticFraction>;
+  inline std::vector<XRSemanticFraction> create_std__vector_XRSemanticFraction_(size_t size) noexcept {
+    std::vector<XRSemanticFraction> vector;
+    vector.reserve(size);
+    return vector;
+  }
+  
+  // pragma MARK: std::shared_ptr<Promise<XRSemanticImage>>
+  /**
+   * Specialized version of `std::shared_ptr<Promise<XRSemanticImage>>`.
+   */
+  using std__shared_ptr_Promise_XRSemanticImage__ = std::shared_ptr<Promise<XRSemanticImage>>;
+  inline std::shared_ptr<Promise<XRSemanticImage>> create_std__shared_ptr_Promise_XRSemanticImage__() noexcept {
+    return Promise<XRSemanticImage>::create();
+  }
+  inline PromiseHolder<XRSemanticImage> wrap_std__shared_ptr_Promise_XRSemanticImage__(std::shared_ptr<Promise<XRSemanticImage>> promise) noexcept {
+    return PromiseHolder<XRSemanticImage>(std::move(promise));
+  }
+  
+  // pragma MARK: std::function<void(const XRSemanticImage& /* result */)>
+  /**
+   * Specialized version of `std::function<void(const XRSemanticImage&)>`.
+   */
+  using Func_void_XRSemanticImage = std::function<void(const XRSemanticImage& /* result */)>;
+  /**
+   * Wrapper class for a `std::function<void(const XRSemanticImage& / * result * /)>`, this can be used from Swift.
+   */
+  class Func_void_XRSemanticImage_Wrapper final {
+  public:
+    explicit Func_void_XRSemanticImage_Wrapper(std::function<void(const XRSemanticImage& /* result */)>&& func): _function(std::make_unique<std::function<void(const XRSemanticImage& /* result */)>>(std::move(func))) {}
+    inline void call(XRSemanticImage result) const noexcept {
+      _function->operator()(result);
+    }
+  private:
+    std::unique_ptr<std::function<void(const XRSemanticImage& /* result */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_XRSemanticImage create_Func_void_XRSemanticImage(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_XRSemanticImage_Wrapper wrap_Func_void_XRSemanticImage(Func_void_XRSemanticImage value) noexcept {
+    return Func_void_XRSemanticImage_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::shared_ptr<Promise<XRCloudAnchorQuality>>
+  /**
+   * Specialized version of `std::shared_ptr<Promise<XRCloudAnchorQuality>>`.
+   */
+  using std__shared_ptr_Promise_XRCloudAnchorQuality__ = std::shared_ptr<Promise<XRCloudAnchorQuality>>;
+  inline std::shared_ptr<Promise<XRCloudAnchorQuality>> create_std__shared_ptr_Promise_XRCloudAnchorQuality__() noexcept {
+    return Promise<XRCloudAnchorQuality>::create();
+  }
+  inline PromiseHolder<XRCloudAnchorQuality> wrap_std__shared_ptr_Promise_XRCloudAnchorQuality__(std::shared_ptr<Promise<XRCloudAnchorQuality>> promise) noexcept {
+    return PromiseHolder<XRCloudAnchorQuality>(std::move(promise));
+  }
+  
+  // pragma MARK: std::function<void(XRCloudAnchorQuality /* result */)>
+  /**
+   * Specialized version of `std::function<void(XRCloudAnchorQuality)>`.
+   */
+  using Func_void_XRCloudAnchorQuality = std::function<void(XRCloudAnchorQuality /* result */)>;
+  /**
+   * Wrapper class for a `std::function<void(XRCloudAnchorQuality / * result * /)>`, this can be used from Swift.
+   */
+  class Func_void_XRCloudAnchorQuality_Wrapper final {
+  public:
+    explicit Func_void_XRCloudAnchorQuality_Wrapper(std::function<void(XRCloudAnchorQuality /* result */)>&& func): _function(std::make_unique<std::function<void(XRCloudAnchorQuality /* result */)>>(std::move(func))) {}
+    inline void call(int result) const noexcept {
+      _function->operator()(static_cast<XRCloudAnchorQuality>(result));
+    }
+  private:
+    std::unique_ptr<std::function<void(XRCloudAnchorQuality /* result */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_XRCloudAnchorQuality create_Func_void_XRCloudAnchorQuality(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_XRCloudAnchorQuality_Wrapper wrap_Func_void_XRCloudAnchorQuality(Func_void_XRCloudAnchorQuality value) noexcept {
+    return Func_void_XRCloudAnchorQuality_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::shared_ptr<Promise<XRVideoRecording>>
+  /**
+   * Specialized version of `std::shared_ptr<Promise<XRVideoRecording>>`.
+   */
+  using std__shared_ptr_Promise_XRVideoRecording__ = std::shared_ptr<Promise<XRVideoRecording>>;
+  inline std::shared_ptr<Promise<XRVideoRecording>> create_std__shared_ptr_Promise_XRVideoRecording__() noexcept {
+    return Promise<XRVideoRecording>::create();
+  }
+  inline PromiseHolder<XRVideoRecording> wrap_std__shared_ptr_Promise_XRVideoRecording__(std::shared_ptr<Promise<XRVideoRecording>> promise) noexcept {
+    return PromiseHolder<XRVideoRecording>(std::move(promise));
+  }
+  
+  // pragma MARK: std::function<void(const XRVideoRecording& /* result */)>
+  /**
+   * Specialized version of `std::function<void(const XRVideoRecording&)>`.
+   */
+  using Func_void_XRVideoRecording = std::function<void(const XRVideoRecording& /* result */)>;
+  /**
+   * Wrapper class for a `std::function<void(const XRVideoRecording& / * result * /)>`, this can be used from Swift.
+   */
+  class Func_void_XRVideoRecording_Wrapper final {
+  public:
+    explicit Func_void_XRVideoRecording_Wrapper(std::function<void(const XRVideoRecording& /* result */)>&& func): _function(std::make_unique<std::function<void(const XRVideoRecording& /* result */)>>(std::move(func))) {}
+    inline void call(XRVideoRecording result) const noexcept {
+      _function->operator()(result);
+    }
+  private:
+    std::unique_ptr<std::function<void(const XRVideoRecording& /* result */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_XRVideoRecording create_Func_void_XRVideoRecording(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_XRVideoRecording_Wrapper wrap_Func_void_XRVideoRecording(Func_void_XRVideoRecording value) noexcept {
+    return Func_void_XRVideoRecording_Wrapper(std::move(value));
+  }
+  
   // pragma MARK: std::shared_ptr<HybridXRViewSpec>
   /**
    * Specialized version of `std::shared_ptr<HybridXRViewSpec>`.
@@ -1262,6 +1966,69 @@ namespace margelo::nitro::munimxr::bridge::swift {
   }
   inline Result_std__shared_ptr_Promise_XRDepthFrame___ create_Result_std__shared_ptr_Promise_XRDepthFrame___(const std::exception_ptr& error) noexcept {
     return Result<std::shared_ptr<Promise<XRDepthFrame>>>::withError(error);
+  }
+  
+  // pragma MARK: Result<std::shared_ptr<Promise<XRCapturedFrame>>>
+  using Result_std__shared_ptr_Promise_XRCapturedFrame___ = Result<std::shared_ptr<Promise<XRCapturedFrame>>>;
+  inline Result_std__shared_ptr_Promise_XRCapturedFrame___ create_Result_std__shared_ptr_Promise_XRCapturedFrame___(const std::shared_ptr<Promise<XRCapturedFrame>>& value) noexcept {
+    return Result<std::shared_ptr<Promise<XRCapturedFrame>>>::withValue(value);
+  }
+  inline Result_std__shared_ptr_Promise_XRCapturedFrame___ create_Result_std__shared_ptr_Promise_XRCapturedFrame___(const std::exception_ptr& error) noexcept {
+    return Result<std::shared_ptr<Promise<XRCapturedFrame>>>::withError(error);
+  }
+  
+  // pragma MARK: Result<std::shared_ptr<Promise<XRMeshGeometry>>>
+  using Result_std__shared_ptr_Promise_XRMeshGeometry___ = Result<std::shared_ptr<Promise<XRMeshGeometry>>>;
+  inline Result_std__shared_ptr_Promise_XRMeshGeometry___ create_Result_std__shared_ptr_Promise_XRMeshGeometry___(const std::shared_ptr<Promise<XRMeshGeometry>>& value) noexcept {
+    return Result<std::shared_ptr<Promise<XRMeshGeometry>>>::withValue(value);
+  }
+  inline Result_std__shared_ptr_Promise_XRMeshGeometry___ create_Result_std__shared_ptr_Promise_XRMeshGeometry___(const std::exception_ptr& error) noexcept {
+    return Result<std::shared_ptr<Promise<XRMeshGeometry>>>::withError(error);
+  }
+  
+  // pragma MARK: Result<std::shared_ptr<Promise<XRPointCloud>>>
+  using Result_std__shared_ptr_Promise_XRPointCloud___ = Result<std::shared_ptr<Promise<XRPointCloud>>>;
+  inline Result_std__shared_ptr_Promise_XRPointCloud___ create_Result_std__shared_ptr_Promise_XRPointCloud___(const std::shared_ptr<Promise<XRPointCloud>>& value) noexcept {
+    return Result<std::shared_ptr<Promise<XRPointCloud>>>::withValue(value);
+  }
+  inline Result_std__shared_ptr_Promise_XRPointCloud___ create_Result_std__shared_ptr_Promise_XRPointCloud___(const std::exception_ptr& error) noexcept {
+    return Result<std::shared_ptr<Promise<XRPointCloud>>>::withError(error);
+  }
+  
+  // pragma MARK: Result<std::shared_ptr<Promise<XRGeospatialPose>>>
+  using Result_std__shared_ptr_Promise_XRGeospatialPose___ = Result<std::shared_ptr<Promise<XRGeospatialPose>>>;
+  inline Result_std__shared_ptr_Promise_XRGeospatialPose___ create_Result_std__shared_ptr_Promise_XRGeospatialPose___(const std::shared_ptr<Promise<XRGeospatialPose>>& value) noexcept {
+    return Result<std::shared_ptr<Promise<XRGeospatialPose>>>::withValue(value);
+  }
+  inline Result_std__shared_ptr_Promise_XRGeospatialPose___ create_Result_std__shared_ptr_Promise_XRGeospatialPose___(const std::exception_ptr& error) noexcept {
+    return Result<std::shared_ptr<Promise<XRGeospatialPose>>>::withError(error);
+  }
+  
+  // pragma MARK: Result<std::shared_ptr<Promise<XRSemanticImage>>>
+  using Result_std__shared_ptr_Promise_XRSemanticImage___ = Result<std::shared_ptr<Promise<XRSemanticImage>>>;
+  inline Result_std__shared_ptr_Promise_XRSemanticImage___ create_Result_std__shared_ptr_Promise_XRSemanticImage___(const std::shared_ptr<Promise<XRSemanticImage>>& value) noexcept {
+    return Result<std::shared_ptr<Promise<XRSemanticImage>>>::withValue(value);
+  }
+  inline Result_std__shared_ptr_Promise_XRSemanticImage___ create_Result_std__shared_ptr_Promise_XRSemanticImage___(const std::exception_ptr& error) noexcept {
+    return Result<std::shared_ptr<Promise<XRSemanticImage>>>::withError(error);
+  }
+  
+  // pragma MARK: Result<std::shared_ptr<Promise<XRCloudAnchorQuality>>>
+  using Result_std__shared_ptr_Promise_XRCloudAnchorQuality___ = Result<std::shared_ptr<Promise<XRCloudAnchorQuality>>>;
+  inline Result_std__shared_ptr_Promise_XRCloudAnchorQuality___ create_Result_std__shared_ptr_Promise_XRCloudAnchorQuality___(const std::shared_ptr<Promise<XRCloudAnchorQuality>>& value) noexcept {
+    return Result<std::shared_ptr<Promise<XRCloudAnchorQuality>>>::withValue(value);
+  }
+  inline Result_std__shared_ptr_Promise_XRCloudAnchorQuality___ create_Result_std__shared_ptr_Promise_XRCloudAnchorQuality___(const std::exception_ptr& error) noexcept {
+    return Result<std::shared_ptr<Promise<XRCloudAnchorQuality>>>::withError(error);
+  }
+  
+  // pragma MARK: Result<std::shared_ptr<Promise<XRVideoRecording>>>
+  using Result_std__shared_ptr_Promise_XRVideoRecording___ = Result<std::shared_ptr<Promise<XRVideoRecording>>>;
+  inline Result_std__shared_ptr_Promise_XRVideoRecording___ create_Result_std__shared_ptr_Promise_XRVideoRecording___(const std::shared_ptr<Promise<XRVideoRecording>>& value) noexcept {
+    return Result<std::shared_ptr<Promise<XRVideoRecording>>>::withValue(value);
+  }
+  inline Result_std__shared_ptr_Promise_XRVideoRecording___ create_Result_std__shared_ptr_Promise_XRVideoRecording___(const std::exception_ptr& error) noexcept {
+    return Result<std::shared_ptr<Promise<XRVideoRecording>>>::withError(error);
   }
 
 } // namespace margelo::nitro::munimxr::bridge::swift

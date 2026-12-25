@@ -1,4 +1,6 @@
 import ARKit
+import AVFoundation
+import CoreLocation
 import NitroModules
 
 final class HybridMunimXr: HybridMunimXrSpec {
@@ -19,6 +21,30 @@ final class HybridMunimXr: HybridMunimXrSpec {
 
   func requestInstall() throws -> Promise<Bool> {
     Promise.resolved(withResult: ARWorldTrackingConfiguration.isSupported)
+  }
+
+  func checkGeospatialAvailability(
+    latitude: Double,
+    longitude: Double
+  ) throws -> Promise<XRGeospatialAvailability> {
+    guard (-90...90).contains(latitude), (-180...180).contains(longitude) else {
+      throw MunimXrError.invalidCoordinate
+    }
+    let coordinate = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+    guard ARGeoTrackingConfiguration.isSupported else {
+      return Promise.resolved(withResult: .unsupported)
+    }
+    let promise = Promise<XRGeospatialAvailability>()
+    ARGeoTrackingConfiguration.checkAvailability(at: coordinate) { available, error in
+      if available {
+        promise.resolve(withResult: .available)
+      } else if let error = error as NSError?, error.domain == NSURLErrorDomain {
+        promise.resolve(withResult: .networkError)
+      } else {
+        promise.resolve(withResult: .unavailable)
+      }
+    }
+    return promise
   }
 
   private static func isAvailable(_ feature: XRFeature?) -> Bool {
@@ -46,8 +72,27 @@ final class HybridMunimXr: HybridMunimXrSpec {
       return ARBodyTrackingConfiguration.isSupported
     case .peopleOcclusion:
       return world.isSupported && world.supportsFrameSemantics(.personSegmentationWithDepth)
-    case .worldMap:
+    case .worldMap, .objectDetection, .coachingOverlay, .collaboration:
       return world.isSupported
+    case .objectTracking:
+      #if compiler(>=6.4)
+      if #available(iOS 27.0, *) { return world.isSupported }
+      #endif
+      return false
+    case .highResolutionCapture:
+      if #available(iOS 16.0, *) { return world.isSupported }
+      return false
+    case .torch:
+      guard #available(iOS 16.0, *) else { return false }
+      return AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back)?
+        .hasTorch == true
+    case .geospatial:
+      return ARGeoTrackingConfiguration.isSupported
+    case .videoRecording:
+      return world.isSupported || ARFaceTrackingConfiguration.isSupported
+    case .streetscapeGeometry, .sceneSemantics, .cloudAnchors, .sessionRecording:
+      // ARCore-only.
+      return false
     @unknown default:
       return false
     }

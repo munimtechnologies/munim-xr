@@ -22,6 +22,8 @@
 #include "XRQuaternion.hpp"
 #include "JXRQuaternion.hpp"
 #include <vector>
+#include "XRImageTrackingMethod.hpp"
+#include "JXRImageTrackingMethod.hpp"
 
 namespace margelo::nitro::munimxr {
 
